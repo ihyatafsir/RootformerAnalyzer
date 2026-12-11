@@ -1,0 +1,16 @@
+{
+  "qiyas_only": {
+    "words": 49948,
+    "exact_pct_all": 80.26,
+    "exact_pct_encoded": 89.2,
+    "wrong_pct": 9.72,
+    "abstain_pct": 10.02
+  },
+  "qiyas_plus_sama": {
+    "words": 49948,
+    "exact_pct_all": 87.16,
+    "exact_pct_encoded": 96.87,
+    "wrong_pct": 2.81,
+    "abstain_pct": 10.02
+  }
+}

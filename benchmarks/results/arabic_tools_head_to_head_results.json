@@ -1,0 +1,976 @@
+{
+  "sarfi_active_passive_homographs_24": {
+    "total": 24,
+    "rootformer_sarfi_correct": 24,
+    "rootformer_sarfi_pct": 100.0,
+    "camel_mle_correct": 11,
+    "camel_mle_pct": 45.83,
+    "details": [
+      {
+        "sentence": "لأن مؤثر العالم تام بالذات في غيره",
+        "target": "مؤثر",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُؤَثِّر",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "مُؤَثِّرٌ"
+      },
+      {
+        "sentence": "المؤثر فيه هو الأثر المفعول الحادث",
+        "target": "المؤثر",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُؤَثَّر",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "المُؤَثِّر"
+      },
+      {
+        "sentence": "ندعي أن محدث العالم خالق فاعل بالاختيار",
+        "target": "محدث",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُحْدِث",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "مُحْدَث"
+      },
+      {
+        "sentence": "كل جسم محدث بعد العدم فهو حادث مخلوق",
+        "target": "محدث",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُحْدَث",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "مُحْدَث"
+      },
+      {
+        "sentence": "لا بد للوجود من مرجح يرجح وجوده على عدمه",
+        "target": "مرجح",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُرَجِّح",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "مُرَجِّح"
+      },
+      {
+        "sentence": "الطرف المرجح عليه هو الوجود الراجح",
+        "target": "المرجح",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُرَجَّح",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "المُرَجِّحِ"
+      },
+      {
+        "sentence": "العلة التامة موجب بالذات يقتضي معلوله",
+        "target": "موجب",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُوجِب",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "مُوجِب"
+      },
+      {
+        "sentence": "هذا الحكم موجب به في القضية الخبرية",
+        "target": "موجب",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُوجَب",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "مُوجِب"
+      },
+      {
+        "sentence": "هذا الدليل مخصص يخصص العام بالقرينة",
+        "target": "مخصص",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُخَصِّص",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "مُخَصَّصٍ"
+      },
+      {
+        "sentence": "اللفظ العام المخصص بعض أفراده باق",
+        "target": "المخصص",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُخَصَّص",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "المُخَصَّصِ"
+      },
+      {
+        "sentence": "الشرط دليل مقيد للمطلق في الخطاب",
+        "target": "مقيد",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُقَيِّد",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "مُقَيَّد"
+      },
+      {
+        "sentence": "المطلق يحمل على المقيد بالقيد والشرط",
+        "target": "المقيد",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُقَيَّد",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "المُقَيَّد"
+      },
+      {
+        "sentence": "العقل قوة مدرك للكليات بالبداهة والحس",
+        "target": "مدرك",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُدْرِك",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "مُدْرِكٌ"
+      },
+      {
+        "sentence": "المعنى المدرك بالحس معلوم في الذهن",
+        "target": "المدرك",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُدْرَك",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "المُدْرِك"
+      },
+      {
+        "sentence": "الفقيه المجتهد معلل يعلل الأحكام",
+        "target": "معلل",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُعَلِّل",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "مُعَلَّلٍ"
+      },
+      {
+        "sentence": "هذا الحكم معلل بعلة منضبطة لأجل المعلول",
+        "target": "معلل",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُعَلَّل",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "مُعَلَّلٍ"
+      },
+      {
+        "sentence": "الصانع مكون للمركب يوجد أجزاءه",
+        "target": "مكون",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُكَوِّن",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "مُكَوِّن"
+      },
+      {
+        "sentence": "الجسم المركب مكون من الأجزاء المؤتلفة",
+        "target": "مكون",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُكَوَّن",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "مُكَوِّن"
+      },
+      {
+        "sentence": "الدليل لازم مقتضي بالذات لمدلوله",
+        "target": "مقتضي",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُقْتَضٍ",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "مُقْتَضَى"
+      },
+      {
+        "sentence": "الحكم الشرعي مقتضي به ومنه في النص",
+        "target": "مقتضي",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُقْتَضًى",
+        "camel_mle_pred": "passive",
+        "camel_mle_diac": "مُقْتَضَى"
+      },
+      {
+        "sentence": "الذهن الإنساني متصور يتصور المعاني في الذهن",
+        "target": "متصور",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُتَصَوِّر",
+        "camel_mle_pred": "ambiguous",
+        "camel_mle_diac": "متصور"
+      },
+      {
+        "sentence": "المعنى المتصور بالتصور في الذهن واضح",
+        "target": "المتصور",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُتَصَوَّر",
+        "camel_mle_pred": "ambiguous",
+        "camel_mle_diac": "المتصور"
+      },
+      {
+        "sentence": "هذا العالم متخصص في العلم الشرعي",
+        "target": "متخصص",
+        "expected": "active",
+        "rootformer_pred": "active",
+        "rootformer_vocal": "مُتَخَصِّص",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "مُتَخَصِّصٍ"
+      },
+      {
+        "sentence": "هذا الفن هو المتخصص فيه عند الأصوليين",
+        "target": "المتخصص",
+        "expected": "passive",
+        "rootformer_pred": "passive",
+        "rootformer_vocal": "مُتَخَصَّص",
+        "camel_mle_pred": "active",
+        "camel_mle_diac": "المُتَخَصِّصِ"
+      }
+    ]
+  },
+  "qac_50268": {
+    "RootformerAnalyzer_v5.5": {
+      "total": 50268,
+      "predicted": 48007,
+      "abstain": 2261,
+      "abstain_pct": 4.5,
+      "true_root_correct": 43854,
+      "true_root_acc_pct": 87.24,
+      "true_gated_prec_pct": 91.35,
+      "true_wrong": 4153,
+      "true_qr": 10.56,
+      "wildcard_root_correct": 43854,
+      "wildcard_root_acc_pct": 87.24,
+      "wildcard_gated_prec_pct": 91.35,
+      "wildcard_wrong": 4153,
+      "wildcard_qr": 10.56,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 92.56,
+          "wildcard_pct": 92.56
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 78.57,
+          "wildcard_pct": 78.57
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 88.55,
+          "wildcard_pct": 88.55
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 89.7,
+          "wildcard_pct": 89.7
+        }
+      },
+      "single_core_words_per_sec": 132.5
+    },
+    "CAMeL_MLE_RawUthmani": {
+      "total": 50268,
+      "predicted": 49836,
+      "abstain": 432,
+      "abstain_pct": 0.86,
+      "true_root_correct": 21987,
+      "true_root_acc_pct": 43.74,
+      "true_gated_prec_pct": 44.12,
+      "true_wrong": 27849,
+      "true_qr": 0.79,
+      "wildcard_root_correct": 42096,
+      "wildcard_root_acc_pct": 83.74,
+      "wildcard_gated_prec_pct": 84.47,
+      "wildcard_wrong": 7740,
+      "wildcard_qr": 5.44,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 88.87,
+          "wildcard_pct": 88.87
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 0.0,
+          "wildcard_pct": 81.31
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 0.0,
+          "wildcard_pct": 68.14
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 68.56,
+          "wildcard_pct": 73.78
+        }
+      },
+      "single_core_words_per_sec": 1218.4
+    },
+    "CAMeL_MLE_ImlaeiContext": {
+      "total": 50268,
+      "predicted": 49675,
+      "abstain": 593,
+      "abstain_pct": 1.18,
+      "true_root_correct": 23132,
+      "true_root_acc_pct": 46.02,
+      "true_gated_prec_pct": 46.57,
+      "true_wrong": 26543,
+      "true_qr": 0.87,
+      "wildcard_root_correct": 44381,
+      "wildcard_root_acc_pct": 88.29,
+      "wildcard_gated_prec_pct": 89.34,
+      "wildcard_wrong": 5294,
+      "wildcard_qr": 8.38,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 93.83,
+          "wildcard_pct": 93.83
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 0.0,
+          "wildcard_pct": 83.24
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 0.0,
+          "wildcard_pct": 78.69
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 70.69,
+          "wildcard_pct": 77.52
+        }
+      },
+      "single_core_words_per_sec": 1218.4
+    },
+    "CAMeL_Analyzer_Top1_Imlaei": {
+      "total": 50268,
+      "predicted": 47936,
+      "abstain": 2332,
+      "abstain_pct": 4.64,
+      "true_root_correct": 22703,
+      "true_root_acc_pct": 45.16,
+      "true_gated_prec_pct": 47.36,
+      "true_wrong": 25233,
+      "true_qr": 0.9,
+      "wildcard_root_correct": 42119,
+      "wildcard_root_acc_pct": 83.79,
+      "wildcard_gated_prec_pct": 87.87,
+      "wildcard_wrong": 5817,
+      "wildcard_qr": 7.24,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 93.84,
+          "wildcard_pct": 93.84
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 0.0,
+          "wildcard_pct": 74.66
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 0.0,
+          "wildcard_pct": 74.97
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 61.79,
+          "wildcard_pct": 65.5
+        }
+      },
+      "single_core_words_per_sec": 1488.2
+    },
+    "CAMeL_Analyzer_OracleAnyCand_Imlaei": {
+      "true_oracle": 47.59,
+      "wildcard_oracle": 91.74
+    },
+    "Qalsadi_Top1_Imlaei": {
+      "total": 50268,
+      "predicted": 45701,
+      "abstain": 4567,
+      "abstain_pct": 9.09,
+      "true_root_correct": 34437,
+      "true_root_acc_pct": 68.51,
+      "true_gated_prec_pct": 75.35,
+      "true_wrong": 11264,
+      "true_qr": 3.06,
+      "wildcard_root_correct": 34437,
+      "wildcard_root_acc_pct": 68.51,
+      "wildcard_gated_prec_pct": 75.35,
+      "wildcard_wrong": 11264,
+      "wildcard_qr": 3.06,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 90.98,
+          "wildcard_pct": 90.98
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 62.28,
+          "wildcard_pct": 62.28
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 30.95,
+          "wildcard_pct": 30.95
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 42.53,
+          "wildcard_pct": 42.53
+        }
+      },
+      "single_core_words_per_sec": 126.6
+    },
+    "Qalsadi_OracleAnyCand_Imlaei": {
+      "true_oracle": 80.71
+    },
+    "Tashaphyne_LightStemmer_Imlaei": {
+      "total": 50268,
+      "predicted": 50268,
+      "abstain": 0,
+      "abstain_pct": 0.0,
+      "true_root_correct": 30271,
+      "true_root_acc_pct": 60.22,
+      "true_gated_prec_pct": 60.22,
+      "true_wrong": 19997,
+      "true_qr": 1.51,
+      "wildcard_root_correct": 30271,
+      "wildcard_root_acc_pct": 60.22,
+      "wildcard_gated_prec_pct": 60.22,
+      "wildcard_wrong": 19997,
+      "wildcard_qr": 1.51,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 89.68,
+          "wildcard_pct": 89.68
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 37.71,
+          "wildcard_pct": 37.71
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 20.56,
+          "wildcard_pct": 20.56
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 65.21,
+          "wildcard_pct": 65.21
+        }
+      },
+      "single_core_words_per_sec": 6454.2
+    },
+    "paired_mcnemar_rf_vs_camel_mle_imlaei": {
+      "true_root": {
+        "both_correct": 21575,
+        "a_only_wins": 22279,
+        "b_only_wins": 1557,
+        "both_wrong_or_abstain": 4857,
+        "net_delta_tokens": 20722,
+        "mcnemar_p_two_sided": 0.0
+      },
+      "charitable_wildcard": {
+        "both_correct": 39531,
+        "a_only_wins": 4323,
+        "b_only_wins": 4850,
+        "both_wrong_or_abstain": 1564,
+        "net_delta_tokens": -527,
+        "mcnemar_p_two_sided": 3.974210882426234e-08
+      }
+    }
+  },
+  "classical_scholastic_gold": {
+    "content_words_17468": {
+      "RootformerAnalyzer_v5.5": {
+        "total": 17468,
+        "predicted": 17339,
+        "abstain": 129,
+        "abstain_pct": 0.74,
+        "true_root_correct": 16496,
+        "true_root_acc_pct": 94.44,
+        "true_gated_prec_pct": 95.14,
+        "true_wrong": 843,
+        "true_qr": 19.57,
+        "wildcard_root_correct": 16496,
+        "wildcard_root_acc_pct": 94.44,
+        "wildcard_gated_prec_pct": 95.14,
+        "wildcard_wrong": 843,
+        "wildcard_qr": 19.57,
+        "by_class": {
+          "sound": {
+            "total": 11802,
+            "true_pct": 96.98,
+            "wildcard_pct": 96.98
+          },
+          "weak_waw_ya": {
+            "total": 4346,
+            "true_pct": 90.34,
+            "wildcard_pct": 90.34
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1338,
+            "true_pct": 84.16,
+            "wildcard_pct": 84.16
+          }
+        },
+        "single_core_words_per_sec": 132.5
+      },
+      "CAMeL_MLE_PassageContext": {
+        "total": 17468,
+        "predicted": 17417,
+        "abstain": 51,
+        "abstain_pct": 0.29,
+        "true_root_correct": 12037,
+        "true_root_acc_pct": 68.91,
+        "true_gated_prec_pct": 69.11,
+        "true_wrong": 5380,
+        "true_qr": 2.24,
+        "wildcard_root_correct": 15984,
+        "wildcard_root_acc_pct": 91.5,
+        "wildcard_gated_prec_pct": 91.77,
+        "wildcard_wrong": 1433,
+        "wildcard_qr": 11.15,
+        "by_class": {
+          "sound": {
+            "total": 11802,
+            "true_pct": 92.56,
+            "wildcard_pct": 92.85
+          },
+          "weak_waw_ya": {
+            "total": 4346,
+            "true_pct": 0.0,
+            "wildcard_pct": 90.04
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1338,
+            "true_pct": 83.18,
+            "wildcard_pct": 83.33
+          }
+        },
+        "single_core_words_per_sec": 1218.4
+      },
+      "CAMeL_Analyzer_Top1": {
+        "total": 17468,
+        "predicted": 17357,
+        "abstain": 111,
+        "abstain_pct": 0.64,
+        "true_root_correct": 11984,
+        "true_root_acc_pct": 68.61,
+        "true_gated_prec_pct": 69.04,
+        "true_wrong": 5373,
+        "true_qr": 2.23,
+        "wildcard_root_correct": 15715,
+        "wildcard_root_acc_pct": 89.96,
+        "wildcard_gated_prec_pct": 90.54,
+        "wildcard_wrong": 1642,
+        "wildcard_qr": 9.57,
+        "by_class": {
+          "sound": {
+            "total": 11802,
+            "true_pct": 92.98,
+            "wildcard_pct": 93.26
+          },
+          "weak_waw_ya": {
+            "total": 4346,
+            "true_pct": 0.0,
+            "wildcard_pct": 85.09
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1338,
+            "true_pct": 75.49,
+            "wildcard_pct": 75.64
+          }
+        },
+        "single_core_words_per_sec": 1488.2
+      },
+      "CAMeL_Analyzer_OracleAnyCand": {
+        "true_oracle": 73.09,
+        "wildcard_oracle": 96.91
+      },
+      "Qalsadi_Top1": {
+        "total": 17468,
+        "predicted": 17237,
+        "abstain": 231,
+        "abstain_pct": 1.32,
+        "true_root_correct": 14500,
+        "true_root_acc_pct": 83.01,
+        "true_gated_prec_pct": 84.12,
+        "true_wrong": 2737,
+        "true_qr": 5.3,
+        "wildcard_root_correct": 14500,
+        "wildcard_root_acc_pct": 83.01,
+        "wildcard_gated_prec_pct": 84.12,
+        "wildcard_wrong": 2737,
+        "wildcard_qr": 5.3,
+        "by_class": {
+          "sound": {
+            "total": 11802,
+            "true_pct": 89.47,
+            "wildcard_pct": 89.47
+          },
+          "weak_waw_ya": {
+            "total": 4346,
+            "true_pct": 71.88,
+            "wildcard_pct": 71.88
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1338,
+            "true_pct": 61.36,
+            "wildcard_pct": 61.36
+          }
+        },
+        "single_core_words_per_sec": 126.6
+      },
+      "Qalsadi_OracleAnyCand": {
+        "true_oracle": 95.69
+      },
+      "Tashaphyne_LightStemmer": {
+        "total": 17468,
+        "predicted": 17468,
+        "abstain": 0,
+        "abstain_pct": 0.0,
+        "true_root_correct": 13879,
+        "true_root_acc_pct": 79.45,
+        "true_gated_prec_pct": 79.45,
+        "true_wrong": 3589,
+        "true_qr": 3.87,
+        "wildcard_root_correct": 13879,
+        "wildcard_root_acc_pct": 79.45,
+        "wildcard_gated_prec_pct": 79.45,
+        "wildcard_wrong": 3589,
+        "wildcard_qr": 3.87,
+        "by_class": {
+          "sound": {
+            "total": 11802,
+            "true_pct": 83.85,
+            "wildcard_pct": 83.85
+          },
+          "weak_waw_ya": {
+            "total": 4346,
+            "true_pct": 66.36,
+            "wildcard_pct": 66.36
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1338,
+            "true_pct": 82.14,
+            "wildcard_pct": 82.14
+          }
+        },
+        "single_core_words_per_sec": 6454.2
+      }
+    },
+    "all_attested_18433": {
+      "RootformerAnalyzer_v5.5": {
+        "total": 18433,
+        "predicted": 17339,
+        "abstain": 1094,
+        "abstain_pct": 5.94,
+        "true_root_correct": 16496,
+        "true_root_acc_pct": 89.49,
+        "true_gated_prec_pct": 95.14,
+        "true_wrong": 843,
+        "true_qr": 19.57,
+        "wildcard_root_correct": 16496,
+        "wildcard_root_acc_pct": 89.49,
+        "wildcard_gated_prec_pct": 95.14,
+        "wildcard_wrong": 843,
+        "wildcard_qr": 19.57,
+        "by_class": {
+          "sound": {
+            "total": 12002,
+            "true_pct": 95.36,
+            "wildcard_pct": 95.36
+          },
+          "weak_waw_ya": {
+            "total": 4562,
+            "true_pct": 86.06,
+            "wildcard_pct": 86.06
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1893,
+            "true_pct": 59.48,
+            "wildcard_pct": 59.48
+          }
+        },
+        "single_core_words_per_sec": 132.5
+      },
+      "CAMeL_MLE_PassageContext": {
+        "total": 18433,
+        "predicted": 18363,
+        "abstain": 70,
+        "abstain_pct": 0.38,
+        "true_root_correct": 12503,
+        "true_root_acc_pct": 67.83,
+        "true_gated_prec_pct": 68.09,
+        "true_wrong": 5860,
+        "true_qr": 2.13,
+        "wildcard_root_correct": 16455,
+        "wildcard_root_acc_pct": 89.27,
+        "wildcard_gated_prec_pct": 89.61,
+        "wildcard_wrong": 1908,
+        "wildcard_qr": 8.62,
+        "by_class": {
+          "sound": {
+            "total": 12002,
+            "true_pct": 91.02,
+            "wildcard_pct": 91.3
+          },
+          "weak_waw_ya": {
+            "total": 4562,
+            "true_pct": 0.0,
+            "wildcard_pct": 85.88
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1893,
+            "true_pct": 83.41,
+            "wildcard_pct": 83.52
+          }
+        },
+        "single_core_words_per_sec": 1218.4
+      }
+    },
+    "paired_mcnemar_content_17468_rf_vs_camel_mle": {
+      "true_root": {
+        "both_correct": 11882,
+        "a_only_wins": 4614,
+        "b_only_wins": 155,
+        "both_wrong_or_abstain": 817,
+        "net_delta_tokens": 4459,
+        "mcnemar_p_two_sided": 0.0
+      },
+      "charitable_wildcard": {
+        "both_correct": 15581,
+        "a_only_wins": 915,
+        "b_only_wins": 403,
+        "both_wrong_or_abstain": 569,
+        "net_delta_tokens": 512,
+        "mcnemar_p_two_sided": 5.3739239186946276e-45
+      }
+    },
+    "sample_rootformer_wins_over_camel_wildcard": [
+      {
+        "word": "بالبرهان",
+        "gold": "بره",
+        "rootformer": "بره",
+        "camel_mle": "برهن"
+      },
+      {
+        "word": "محال",
+        "gold": "محل",
+        "rootformer": "محل",
+        "camel_mle": "حلل"
+      },
+      {
+        "word": "المحال",
+        "gold": "محل",
+        "rootformer": "محل",
+        "camel_mle": "ح#ل"
+      },
+      {
+        "word": "فقد",
+        "gold": "فقد",
+        "rootformer": "فقد",
+        "camel_mle": "قد"
+      },
+      {
+        "word": "نهمة",
+        "gold": "نهم",
+        "rootformer": "نهم",
+        "camel_mle": "همم"
+      },
+      {
+        "word": "وهم",
+        "gold": "وهم",
+        "rootformer": "وهم",
+        "camel_mle": "ه"
+      },
+      {
+        "word": "جوهر",
+        "gold": "جهر",
+        "rootformer": "جهر",
+        "camel_mle": "ج#هر"
+      },
+      {
+        "word": "برهان",
+        "gold": "بره",
+        "rootformer": "بره",
+        "camel_mle": "برهن"
+      },
+      {
+        "word": "وضيعة",
+        "gold": "وضع",
+        "rootformer": "وضع",
+        "camel_mle": "ض#ع"
+      },
+      {
+        "word": "مقر",
+        "gold": "مقر",
+        "rootformer": "مقر",
+        "camel_mle": "قرر"
+      },
+      {
+        "word": "فهم",
+        "gold": "فهم",
+        "rootformer": "فهم",
+        "camel_mle": "ه"
+      },
+      {
+        "word": "مهراق",
+        "gold": "هرق",
+        "rootformer": "هرق",
+        "camel_mle": null
+      },
+      {
+        "word": "حوصلة",
+        "gold": "حصل",
+        "rootformer": "حصل",
+        "camel_mle": "ح#صل"
+      },
+      {
+        "word": "وجب",
+        "gold": "وجب",
+        "rootformer": "وجب",
+        "camel_mle": "جبب"
+      },
+      {
+        "word": "المحل",
+        "gold": "محل",
+        "rootformer": "محل",
+        "camel_mle": "حلل"
+      }
+    ],
+    "sample_camel_wildcard_wins_over_rootformer": [
+      {
+        "word": "صفوة",
+        "gold": "صفا",
+        "rootformer": "صفو",
+        "camel_mle": "صف#"
+      },
+      {
+        "word": "العي",
+        "gold": "عيي",
+        "rootformer": "ولع",
+        "camel_mle": "ع##"
+      },
+      {
+        "word": "خاب",
+        "gold": "خيب",
+        "rootformer": "خبب",
+        "camel_mle": "خ#ب"
+      },
+      {
+        "word": "الفائض",
+        "gold": "فوض",
+        "rootformer": "فيض",
+        "camel_mle": "ف#ض"
+      },
+      {
+        "word": "يعالج",
+        "gold": "علج",
+        "rootformer": null,
+        "camel_mle": "علج"
+      },
+      {
+        "word": "أقر",
+        "gold": "قر",
+        "rootformer": "أقر",
+        "camel_mle": "قرر"
+      },
+      {
+        "word": "القياس",
+        "gold": "قوس",
+        "rootformer": "قيس",
+        "camel_mle": "ق#س"
+      },
+      {
+        "word": "ملكوت",
+        "gold": "ملك",
+        "rootformer": "لكت",
+        "camel_mle": "ملك"
+      },
+      {
+        "word": "التفات",
+        "gold": "لفت",
+        "rootformer": "فوت",
+        "camel_mle": "لفت"
+      },
+      {
+        "word": "وفقه",
+        "gold": "فقه",
+        "rootformer": "وفق",
+        "camel_mle": "فقه"
+      },
+      {
+        "word": "عام",
+        "gold": "عوم",
+        "rootformer": "عمم",
+        "camel_mle": "ع#م"
+      },
+      {
+        "word": "جز",
+        "gold": "جزز",
+        "rootformer": "جوز",
+        "camel_mle": "جزز"
+      },
+      {
+        "word": "كمال",
+        "gold": "كمل",
+        "rootformer": "مول",
+        "camel_mle": "كمل"
+      },
+      {
+        "word": "أوجزت",
+        "gold": "وجز",
+        "rootformer": "اجز",
+        "camel_mle": "#جز"
+      },
+      {
+        "word": "نعلا",
+        "gold": "نعل",
+        "rootformer": "علا",
+        "camel_mle": "نعل"
+      }
+    ]
+  }
+}

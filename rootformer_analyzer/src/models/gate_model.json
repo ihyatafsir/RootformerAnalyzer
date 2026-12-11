@@ -1,0 +1,73 @@
+{
+  "model_name": "khalil_mizan_logistic_gate_v2",
+  "fit_timestamp": 1791575098.5577846,
+  "fit_date": "2026-10-09T21:42:26+02:00",
+  "dataset": "Quranic Arabic Corpus (QAC 50,257 content words)",
+  "split_type": "strict_root_disjoint_50_50",
+  "train_roots_n": 825,
+  "test_roots_n": 825,
+  "train_samples_n": 31531,
+  "test_samples_n": 18726,
+  "test_auc": 0.8612,
+  "test_brier": 0.1551,
+  "tau_default": 0.7,
+  "operating_point_tau_0_70": {
+    "precision": 0.8061,
+    "coverage": 0.4978,
+    "ratio": "4.2 : 1"
+  },
+  "intercept_b": -0.7537,
+  "feature_names": [
+    "n_cands",
+    "n_pairs",
+    "n_awzan",
+    "max_grade",
+    "n_att",
+    "n_lex",
+    "peel_dep",
+    "stem_len",
+    "ctx_top",
+    "ctx_margin",
+    "n_stems"
+  ],
+  "weights_w": [
+    -0.4923,
+    0.6157,
+    -0.012,
+    2.9544,
+    -0.7786,
+    -0.1113,
+    -0.2817,
+    -0.2693,
+    -0.2268,
+    -0.2704,
+    0.1167
+  ],
+  "mu": [
+    2.29244235831404,
+    3.165043925026165,
+    1.7449494148615647,
+    1.4215851067203704,
+    1.4313215565633821,
+    2.29244235831404,
+    2.0,
+    4.844660809996511,
+    0.05616000000002893,
+    0.056139999999975584,
+    2.7132663093463574
+  ],
+  "sd": [
+    2.425721827416068,
+    4.068531851421481,
+    1.6943967677035332,
+    0.8223833623119196,
+    1.5639814845874938,
+    2.425721827416068,
+    1.0,
+    1.3982363226252963,
+    1.0,
+    1.0,
+    1.6126486248682925
+  ],
+  "precision_coverage_table": {}
+}

@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+RootformerAnalyzer v5.5.0 — Sovereign Basran-Andalusian Arabic Morphological & Sarfi Engine
+===========================================================================================
+Quickstart:
+    from rootformer_analyzer import RootformerAnalyzerV5, SarfiHomographDisambiguator
+
+    analyzer = RootformerAnalyzerV5()
+    print(analyzer.analyze("يستقيمون"))   # -> {'root': 'قوم', 'wazn': ..., 'abstain': False}
+
+    sarfi = SarfiHomographDisambiguator()
+    print(sarfi.disambiguate("ندعي أن محدث العالم خالق فاعل بالاختيار")["resolutions"])
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+__version__ = "5.5.0"
+
+_PKG_DIR = Path(__file__).resolve().parent
+os.environ.setdefault("ROOTFORMER_VALIDATED_SEG", "2")
+
+for _sub in (
+    str(_PKG_DIR),
+    str(_PKG_DIR / "core"),
+    str(_PKG_DIR / "src"),
+    str(_PKG_DIR / "src" / "models"),
+    str(_PKG_DIR / "build"),
+    str(_PKG_DIR / "build" / "analyzer_tax"),
+):
+    if _sub not in sys.path:
+        sys.path.insert(0, _sub)
+
+from rootformer_analyzer.core.analyzer_v5 import RootformerAnalyzerV5, V5_CLOSED_PARTICLE_LATTICE  # noqa: E402
+from rootformer_analyzer.core.analyzer_v4 import RootformerAnalyzerV4  # noqa: E402
+from rootformer_analyzer.sarfi_homograph_disambiguator import SarfiHomographDisambiguator  # noqa: E402
+
+__all__ = [
+    "__version__",
+    "RootformerAnalyzerV5",
+    "RootformerAnalyzerV4",
+    "SarfiHomographDisambiguator",
+    "V5_CLOSED_PARTICLE_LATTICE",
+]
