@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rootformer-analyzer"
-version = "5.5.0"
+version = "5.5.1"
 description = "Sovereign Basran-Andalusian Arabic Morphological, Root & Contextual Sarfi Homograph Engine (Farahidi, Sibawayh, Ibn Jinni, Ibn Usfur, Ibn Malik)"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -31,6 +31,7 @@ dev = [
 
 [project.scripts]
 rootformer-analyze = "rootformer_analyzer.cli:main"
+rootformer-layer0-proxy = "rootformer_analyzer.layer0_proxy:main"
 
 [project.urls]
 Homepage = "https://github.com/ihyatafsir/RootformerAnalyzer"

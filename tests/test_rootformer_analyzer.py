@@ -10,7 +10,7 @@ from rootformer_analyzer import (
 
 
 def test_version():
-    assert __version__ == "5.5.0"
+    assert __version__ == "5.5.1"
 
 
 def test_hollow_weak_hamzated_and_geminate_roots():

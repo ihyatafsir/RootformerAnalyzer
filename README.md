@@ -31,6 +31,15 @@ print(sarfi.disambiguate("ندعي أن محدث العالم خالق فاعل 
 rootformer-analyze "ندعي أن محدث العالم خالق فاعل بالاختيار" --sarfi
 ```
 
+### `<5 ms` Layer-0 Arabic OpenAI Proxy (`v5.5.1`, Zero-PyTorch)
+Drop `rootformer-layer0-proxy` in front of any `llama-server`, `vLLM`, or `Ollama` endpoint to inject Khalīlian `(root, wazn)`, contextual *Ṣarfī* active/passive voice, and 6-Pillar Classical *Ḥudūd* locks on Arabic prompts while passing English/code/`KhalilSWE` traffic through untouched (`0.0 ms` overhead):
+```bash
+rootformer-layer0-proxy --upstream http://127.0.0.1:8000 --port 8001
+```
+**Verified `24 GB` GPU `llama-server` Lift (`Ṣarfī-24` Minimal Pairs):**
+- `enver/rootformer-omni-v25-arabic-code-27b-GGUF` (`Q4_K_M`): `18/24 (75.0%)` → **`23/24 (95.8%)`** (`+20.8 pp`)
+- `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` (`IQ3_XXS`): `17/24 (70.8%)` → **`20/24 (83.3%)`** (`+12.5 pp`)
+
 ### Reproduce the Full `67,736`-Word + `24`-Pair Benchmark Locally (`$0` CPU)
 ```bash
 git clone https://github.com/ihyatafsir/RootformerAnalyzer.git

@@ -19,7 +19,7 @@ import os
 import sys
 from pathlib import Path
 
-__version__ = "5.5.0"
+__version__ = "5.5.1"
 
 _PKG_DIR = Path(__file__).resolve().parent
 os.environ.setdefault("ROOTFORMER_VALIDATED_SEG", "2")
@@ -38,6 +38,7 @@ for _sub in (
 from rootformer_analyzer.core.analyzer_v5 import RootformerAnalyzerV5, V5_CLOSED_PARTICLE_LATTICE  # noqa: E402
 from rootformer_analyzer.core.analyzer_v4 import RootformerAnalyzerV4  # noqa: E402
 from rootformer_analyzer.sarfi_homograph_disambiguator import SarfiHomographDisambiguator  # noqa: E402
+from rootformer_analyzer.layer0_proxy import FastHududLexicon, Layer0ArabicGrounder  # noqa: E402
 
 __all__ = [
     "__version__",
@@ -45,4 +46,6 @@ __all__ = [
     "RootformerAnalyzerV4",
     "SarfiHomographDisambiguator",
     "V5_CLOSED_PARTICLE_LATTICE",
+    "FastHududLexicon",
+    "Layer0ArabicGrounder",
 ]
