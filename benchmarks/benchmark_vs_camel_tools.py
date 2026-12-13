@@ -4,7 +4,7 @@
 benchmarks/benchmark_vs_camel_tools.py
 ======================================
 1-Command Reproducible CPU Head-to-Head Benchmark:
-  RootformerAnalyzer v5.5 + SarfiHomographDisambiguator
+  RootformerAnalyzer v5.6 + SarfiHomographDisambiguator
     vs.
   CAMeL Tools (Calima-MSA-r13 + MLEDisambiguator), Qalsadi 0.5.1, and Tashaphyne 0.3.6
 
@@ -14,7 +14,7 @@ Evaluates across:
   - Suite 3: 24 Minimal-Pair Unvocalized Classical Active vs. Passive `مـ` Participle Sentences
 
 Usage:
-  # Run RootformerAnalyzer v5.5 standalone verification (no extra deps required):
+  # Run RootformerAnalyzer v5.6 standalone verification (no extra deps required):
   python3 benchmarks/benchmark_vs_camel_tools.py --rootformer-only
 
   # Run full 5-engine head-to-head comparison (after installing camel-tools, qalsadi, tashaphyne):
@@ -208,7 +208,7 @@ SARFI_24_PAIRS = [
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rootformer-only", action="store_true", help="Verify RootformerAnalyzer v5.5 + Sarfi without external libraries")
+    ap.add_argument("--rootformer-only", action="store_true", help="Verify RootformerAnalyzer v5.6 + Sarfi without external libraries")
     args = ap.parse_args()
 
     rf = RootformerAnalyzerV5()
@@ -257,8 +257,8 @@ def main():
         if pred == exp:
             sarfi_ok += 1
 
-    print(f"RootformerAnalyzer v5.5 QAC 50,268      : {qac_ok:,} / {len(gold_idx):,} ({qac_ok / len(gold_idx) * 100:.2f}%)")
-    print(f"RootformerAnalyzer v5.5 Classical 17,468: {cls_ok:,} / {len(content_items):,} ({cls_ok / len(content_items) * 100:.2f}%)")
+    print(f"RootformerAnalyzer v5.6 QAC 50,268      : {qac_ok:,} / {len(gold_idx):,} ({qac_ok / len(gold_idx) * 100:.2f}%)")
+    print(f"RootformerAnalyzer v5.6 Classical 17,468: {cls_ok:,} / {len(content_items):,} ({cls_ok / len(content_items) * 100:.2f}%)")
     print(f"Sarfi Active/Passive Minimal Pairs (24) : {sarfi_ok} / 24 ({sarfi_ok / 24 * 100:.2f}%)")
 
     if args.rootformer_only:

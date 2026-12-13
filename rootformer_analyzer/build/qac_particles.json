@@ -1,0 +1,2609 @@
+{
+  "إياك": {
+    "pos": "N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وإياك": {
+    "pos": "P:CONJ+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "الذين": {
+    "pos": "N:REL",
+    "count": 811,
+    "ambiguous": false
+  },
+  "عليهم": {
+    "pos": "P:P+N:PRON",
+    "count": 214,
+    "ambiguous": true,
+    "root_fallback": "علو"
+  },
+  "ولا": {
+    "pos": "P:CONJ+P:NEG",
+    "count": 658,
+    "ambiguous": false
+  },
+  "الم": {
+    "pos": "P:INL",
+    "count": 6,
+    "ambiguous": false
+  },
+  "ذلك": {
+    "pos": "N:DEM+P:DIST+P:ADDR",
+    "count": 280,
+    "ambiguous": false
+  },
+  "لا": {
+    "pos": "P:NEG",
+    "count": 812,
+    "ambiguous": false
+  },
+  "فيه": {
+    "pos": "P:P+N:PRON",
+    "count": 127,
+    "ambiguous": false
+  },
+  "ومما": {
+    "pos": "P:CONJ+P:P+N:REL",
+    "count": 11,
+    "ambiguous": false
+  },
+  "والذين": {
+    "pos": "P:CONJ+N:REL",
+    "count": 164,
+    "ambiguous": false
+  },
+  "بما": {
+    "pos": "P:P+N:REL",
+    "count": 296,
+    "ambiguous": false
+  },
+  "إليك": {
+    "pos": "P:P+N:PRON",
+    "count": 77,
+    "ambiguous": false
+  },
+  "وما": {
+    "pos": "P:CONJ+P:NEG",
+    "count": 646,
+    "ambiguous": false
+  },
+  "من": {
+    "pos": "P:P",
+    "count": 2759,
+    "ambiguous": true,
+    "root_fallback": "منن"
+  },
+  "هم": {
+    "pos": "N:PRON",
+    "count": 260,
+    "ambiguous": true,
+    "root_fallback": "همم"
+  },
+  "أولئك": {
+    "pos": "N:DEM+P:ADDR",
+    "count": 133,
+    "ambiguous": false
+  },
+  "على": {
+    "pos": "P:P",
+    "count": 685,
+    "ambiguous": true,
+    "root_fallback": "علو"
+  },
+  "وأولئك": {
+    "pos": "P:CONJ+N:DEM+P:ADDR",
+    "count": 25,
+    "ambiguous": false
+  },
+  "إن": {
+    "pos": "P:ACC",
+    "count": 966,
+    "ambiguous": false
+  },
+  "لم": {
+    "pos": "P:NEG",
+    "count": 178,
+    "ambiguous": false
+  },
+  "وعلى": {
+    "pos": "P:CONJ+P:P",
+    "count": 39,
+    "ambiguous": false
+  },
+  "ولهم": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 43,
+    "ambiguous": false
+  },
+  "ومن": {
+    "pos": "P:CONJ+N:REL",
+    "count": 342,
+    "ambiguous": false
+  },
+  "إلا": {
+    "pos": "P:RES",
+    "count": 662,
+    "ambiguous": true,
+    "root_fallback": "ألل"
+  },
+  "فى": {
+    "pos": "P:P",
+    "count": 1185,
+    "ambiguous": false
+  },
+  "وإذا": {
+    "pos": "P:CONJ+N:T",
+    "count": 134,
+    "ambiguous": false
+  },
+  "لهم": {
+    "pos": "P:P+N:PRON",
+    "count": 373,
+    "ambiguous": false
+  },
+  "إنما": {
+    "pos": "P:ACC+P:PREV",
+    "count": 113,
+    "ambiguous": false
+  },
+  "نحن": {
+    "pos": "N:PRON",
+    "count": 65,
+    "ambiguous": false
+  },
+  "ألا": {
+    "pos": "P:ATT",
+    "count": 99,
+    "ambiguous": false
+  },
+  "إنهم": {
+    "pos": "P:ACC+N:PRON",
+    "count": 63,
+    "ambiguous": false
+  },
+  "ولكن": {
+    "pos": "P:CONJ+P:AMD",
+    "count": 112,
+    "ambiguous": false
+  },
+  "كما": {
+    "pos": "P:P+P:SUB",
+    "count": 59,
+    "ambiguous": false
+  },
+  "إلى": {
+    "pos": "P:P",
+    "count": 430,
+    "ambiguous": false
+  },
+  "إنا": {
+    "pos": "P:ACC+N:PRON",
+    "count": 156,
+    "ambiguous": false
+  },
+  "معكم": {
+    "pos": "N:LOC+N:PRON",
+    "count": 26,
+    "ambiguous": false
+  },
+  "بهم": {
+    "pos": "P:P+N:PRON",
+    "count": 41,
+    "ambiguous": false
+  },
+  "فما": {
+    "pos": "P:REM+P:NEG",
+    "count": 86,
+    "ambiguous": false
+  },
+  "الذى": {
+    "pos": "N:REL",
+    "count": 268,
+    "ambiguous": false
+  },
+  "فلما": {
+    "pos": "P:REM+N:T",
+    "count": 101,
+    "ambiguous": false
+  },
+  "ما": {
+    "pos": "N:REL",
+    "count": 1010,
+    "ambiguous": false
+  },
+  "فهم": {
+    "pos": "P:REM+N:PRON",
+    "count": 41,
+    "ambiguous": false
+  },
+  "أو": {
+    "pos": "P:CONJ",
+    "count": 280,
+    "ambiguous": false
+  },
+  "ولو": {
+    "pos": "P:CONJ+P:COND",
+    "count": 111,
+    "ambiguous": false
+  },
+  "لعلكم": {
+    "pos": "P:ACC+N:PRON",
+    "count": 59,
+    "ambiguous": false
+  },
+  "لكم": {
+    "pos": "P:P+N:PRON",
+    "count": 337,
+    "ambiguous": false
+  },
+  "به": {
+    "pos": "P:P+N:PRON",
+    "count": 327,
+    "ambiguous": false
+  },
+  "فلا": {
+    "pos": "P:REM+P:NEG",
+    "count": 156,
+    "ambiguous": false
+  },
+  "وأنتم": {
+    "pos": "P:CIRC+N:PRON",
+    "count": 45,
+    "ambiguous": false
+  },
+  "وإن": {
+    "pos": "P:CONJ+P:COND",
+    "count": 254,
+    "ambiguous": false
+  },
+  "مما": {
+    "pos": "P:P+N:REL",
+    "count": 111,
+    "ambiguous": false
+  },
+  "فإن": {
+    "pos": "P:REM+P:COND",
+    "count": 168,
+    "ambiguous": false
+  },
+  "ولن": {
+    "pos": "P:CONJ+P:NEG",
+    "count": 22,
+    "ambiguous": false
+  },
+  "التى": {
+    "pos": "N:REL",
+    "count": 65,
+    "ambiguous": false
+  },
+  "أن": {
+    "pos": "P:SUB",
+    "count": 638,
+    "ambiguous": false
+  },
+  "منها": {
+    "pos": "P:P+N:PRON",
+    "count": 86,
+    "ambiguous": false
+  },
+  "هذا": {
+    "pos": "P:ATT+N:DEM",
+    "count": 190,
+    "ambiguous": false
+  },
+  "فيها": {
+    "pos": "P:P+N:PRON",
+    "count": 241,
+    "ambiguous": false
+  },
+  "وهم": {
+    "pos": "P:CIRC+N:PRON",
+    "count": 136,
+    "ambiguous": true,
+    "root_fallback": "همم"
+  },
+  "فأما": {
+    "pos": "P:REM+P:EXL",
+    "count": 22,
+    "ambiguous": false
+  },
+  "أنه": {
+    "pos": "P:ACC+N:PRON",
+    "count": 23,
+    "ambiguous": false
+  },
+  "وأما": {
+    "pos": "P:CONJ+P:EXL",
+    "count": 28,
+    "ambiguous": false
+  },
+  "ماذا": {
+    "pos": "N:INTG",
+    "count": 22,
+    "ambiguous": false
+  },
+  "بهذا": {
+    "pos": "P:P+P:ATT+N:DEM",
+    "count": 14,
+    "ambiguous": false
+  },
+  "ثم": {
+    "pos": "P:CONJ",
+    "count": 340,
+    "ambiguous": false
+  },
+  "إليه": {
+    "pos": "P:P+N:PRON",
+    "count": 76,
+    "ambiguous": false
+  },
+  "هو": {
+    "pos": "N:PRON",
+    "count": 265,
+    "ambiguous": false
+  },
+  "وهو": {
+    "pos": "P:CONJ+N:PRON",
+    "count": 171,
+    "ambiguous": false
+  },
+  "وإذ": {
+    "pos": "P:CONJ+N:T",
+    "count": 72,
+    "ambiguous": false
+  },
+  "إنى": {
+    "pos": "P:ACC+N:PRON",
+    "count": 131,
+    "ambiguous": false
+  },
+  "ونحن": {
+    "pos": "P:CIRC+N:PRON",
+    "count": 15,
+    "ambiguous": false
+  },
+  "لك": {
+    "pos": "P:P+N:PRON",
+    "count": 71,
+    "ambiguous": false
+  },
+  "هؤلاء": {
+    "pos": "P:ATT+N:DEM",
+    "count": 41,
+    "ambiguous": false
+  },
+  "لنا": {
+    "pos": "P:P+N:PRON",
+    "count": 83,
+    "ambiguous": false
+  },
+  "إنك": {
+    "pos": "P:ACC+N:PRON",
+    "count": 50,
+    "ambiguous": false
+  },
+  "أنت": {
+    "pos": "N:PRON",
+    "count": 55,
+    "ambiguous": false
+  },
+  "ألم": {
+    "pos": "N:INTG+P:NEG",
+    "count": 78,
+    "ambiguous": false
+  },
+  "هذه": {
+    "pos": "P:ATT+N:DEM",
+    "count": 46,
+    "ambiguous": false
+  },
+  "عنها": {
+    "pos": "P:P+N:PRON",
+    "count": 24,
+    "ambiguous": false
+  },
+  "ولكم": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 19,
+    "ambiguous": false
+  },
+  "عليه": {
+    "pos": "P:P+N:PRON",
+    "count": 146,
+    "ambiguous": false
+  },
+  "إنه": {
+    "pos": "P:ACC+N:PRON",
+    "count": 147,
+    "ambiguous": false
+  },
+  "فإما": {
+    "pos": "P:CONJ+P:COND",
+    "count": 7,
+    "ambiguous": false
+  },
+  "عليكم": {
+    "pos": "P:P+N:PRON",
+    "count": 164,
+    "ambiguous": false
+  },
+  "وإيى": {
+    "pos": "P:CONJ+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "لما": {
+    "pos": "P:P+N:REL",
+    "count": 73,
+    "ambiguous": true,
+    "root_fallback": "لمم"
+  },
+  "مع": {
+    "pos": "N:LOC",
+    "count": 58,
+    "ambiguous": false
+  },
+  "أفلا": {
+    "pos": "N:INTG+P:SUP+P:NEG",
+    "count": 45,
+    "ambiguous": false
+  },
+  "وإنها": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أنهم": {
+    "pos": "P:ACC+N:PRON",
+    "count": 41,
+    "ambiguous": false
+  },
+  "وأنهم": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 5,
+    "ambiguous": false
+  },
+  "وأنى": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "عن": {
+    "pos": "P:P",
+    "count": 223,
+    "ambiguous": false
+  },
+  "ذلكم": {
+    "pos": "N:DEM+P:DIST+P:ADDR",
+    "count": 44,
+    "ambiguous": false
+  },
+  "عنكم": {
+    "pos": "P:P+N:PRON",
+    "count": 24,
+    "ambiguous": false
+  },
+  "إنكم": {
+    "pos": "P:ACC+N:PRON",
+    "count": 31,
+    "ambiguous": false
+  },
+  "لن": {
+    "pos": "P:NEG",
+    "count": 59,
+    "ambiguous": false
+  },
+  "حتى": {
+    "pos": "P:P",
+    "count": 142,
+    "ambiguous": false
+  },
+  "منه": {
+    "pos": "P:P+N:PRON",
+    "count": 88,
+    "ambiguous": false
+  },
+  "بالذى": {
+    "pos": "P:P+N:REL",
+    "count": 11,
+    "ambiguous": false
+  },
+  "بأنهم": {
+    "pos": "P:P+P:ACC+N:PRON",
+    "count": 26,
+    "ambiguous": false
+  },
+  "فلهم": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "فلولا": {
+    "pos": "P:REM+P:EXH",
+    "count": 13,
+    "ambiguous": false
+  },
+  "ولقد": {
+    "pos": "P:CONJ+P:EMPH+P:CERT",
+    "count": 129,
+    "ambiguous": false
+  },
+  "منكم": {
+    "pos": "P:P+N:PRON",
+    "count": 107,
+    "ambiguous": false
+  },
+  "هى": {
+    "pos": "N:PRON",
+    "count": 47,
+    "ambiguous": false
+  },
+  "إنها": {
+    "pos": "P:ACC+N:PRON",
+    "count": 15,
+    "ambiguous": false
+  },
+  "علينا": {
+    "pos": "P:P+N:PRON",
+    "count": 51,
+    "ambiguous": false
+  },
+  "وإنا": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 33,
+    "ambiguous": false
+  },
+  "كذلك": {
+    "pos": "P:P+N:DEM+P:DIST+P:ADDR",
+    "count": 86,
+    "ambiguous": false
+  },
+  "فهى": {
+    "pos": "P:REM+N:PRON",
+    "count": 5,
+    "ambiguous": false
+  },
+  "عما": {
+    "pos": "P:P+N:REL",
+    "count": 47,
+    "ambiguous": false
+  },
+  "وقد": {
+    "pos": "P:CONJ+P:CERT",
+    "count": 43,
+    "ambiguous": false
+  },
+  "منهم": {
+    "pos": "P:P+N:PRON",
+    "count": 153,
+    "ambiguous": false
+  },
+  "أولا": {
+    "pos": "N:INTG+P:SUP+P:NEG",
+    "count": 3,
+    "ambiguous": false
+  },
+  "ومنهم": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 26,
+    "ambiguous": false
+  },
+  "فويل": {
+    "pos": "P:REM+N:LEM:وَيْل",
+    "count": 9,
+    "ambiguous": false
+  },
+  "للذين": {
+    "pos": "P:P+N:REL",
+    "count": 80,
+    "ambiguous": false
+  },
+  "وويل": {
+    "pos": "P:CONJ+N:LEM:وَيْل",
+    "count": 3,
+    "ambiguous": false
+  },
+  "فلن": {
+    "pos": "P:REM+P:NEG",
+    "count": 22,
+    "ambiguous": false
+  },
+  "بلى": {
+    "pos": "P:ANS",
+    "count": 22,
+    "ambiguous": false
+  },
+  "فأولئك": {
+    "pos": "P:REM+N:DEM+P:ADDR",
+    "count": 46,
+    "ambiguous": false
+  },
+  "وذى": {
+    "pos": "P:CONJ+N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أنتم": {
+    "pos": "N:PRON",
+    "count": 76,
+    "ambiguous": false
+  },
+  "عنهم": {
+    "pos": "P:P+N:PRON",
+    "count": 75,
+    "ambiguous": false
+  },
+  "بل": {
+    "pos": "P:RET",
+    "count": 127,
+    "ambiguous": false
+  },
+  "ولما": {
+    "pos": "P:CONJ+N:T",
+    "count": 32,
+    "ambiguous": false
+  },
+  "معهم": {
+    "pos": "N:LOC+N:PRON",
+    "count": 14,
+    "ambiguous": false
+  },
+  "فلم": {
+    "pos": "P:REM+P:NEG",
+    "count": 16,
+    "ambiguous": false
+  },
+  "لو": {
+    "pos": "P:COND",
+    "count": 79,
+    "ambiguous": false
+  },
+  "فإنه": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 15,
+    "ambiguous": false
+  },
+  "بها": {
+    "pos": "P:P+N:PRON",
+    "count": 79,
+    "ambiguous": false
+  },
+  "كأنهم": {
+    "pos": "P:ACC+N:PRON",
+    "count": 11,
+    "ambiguous": false
+  },
+  "منهما": {
+    "pos": "P:P+N:PRON",
+    "count": 10,
+    "ambiguous": false
+  },
+  "لمن": {
+    "pos": "P:P+N:REL",
+    "count": 94,
+    "ambiguous": false
+  },
+  "له": {
+    "pos": "P:P+N:PRON",
+    "count": 275,
+    "ambiguous": false
+  },
+  "ذو": {
+    "pos": "N:LEM:ذُو",
+    "count": 25,
+    "ambiguous": false
+  },
+  "فقد": {
+    "pos": "P:RSLT+P:CERT",
+    "count": 57,
+    "ambiguous": false
+  },
+  "تلك": {
+    "pos": "N:DEM+P:DIST+P:ADDR",
+    "count": 28,
+    "ambiguous": false
+  },
+  "فله": {
+    "pos": "P:RSLT+P:P+N:PRON",
+    "count": 10,
+    "ambiguous": false
+  },
+  "فيما": {
+    "pos": "P:P+N:REL",
+    "count": 24,
+    "ambiguous": false
+  },
+  "ممن": {
+    "pos": "P:P+N:REL",
+    "count": 31,
+    "ambiguous": false
+  },
+  "فأينما": {
+    "pos": "P:REM+N:COND",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فثم": {
+    "pos": "P:RSLT+N:LOC",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فإنما": {
+    "pos": "P:REM+P:ACC+P:PREV",
+    "count": 30,
+    "ambiguous": false
+  },
+  "لولا": {
+    "pos": "P:EXH",
+    "count": 38,
+    "ambiguous": false
+  },
+  "عنك": {
+    "pos": "P:P+N:PRON",
+    "count": 8,
+    "ambiguous": false
+  },
+  "ولئن": {
+    "pos": "P:CONJ+P:EMPH+P:COND",
+    "count": 33,
+    "ambiguous": false
+  },
+  "فيهم": {
+    "pos": "P:P+N:PRON",
+    "count": 16,
+    "ambiguous": false
+  },
+  "وإنه": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 24,
+    "ambiguous": false
+  },
+  "إذ": {
+    "pos": "N:T",
+    "count": 165,
+    "ambiguous": false
+  },
+  "لها": {
+    "pos": "P:P+N:PRON",
+    "count": 41,
+    "ambiguous": false
+  },
+  "إلينا": {
+    "pos": "P:P+N:PRON",
+    "count": 19,
+    "ambiguous": false
+  },
+  "ولنا": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ءأنتم": {
+    "pos": "N:INTG+N:PRON",
+    "count": 7,
+    "ambiguous": false
+  },
+  "وكذلك": {
+    "pos": "P:CONJ+P:P+N:DEM+P:DIST+P:ADDR",
+    "count": 38,
+    "ambiguous": false
+  },
+  "إذا": {
+    "pos": "N:T",
+    "count": 221,
+    "ambiguous": false
+  },
+  "أين": {
+    "pos": "N:INTG",
+    "count": 14,
+    "ambiguous": false
+  },
+  "لئلا": {
+    "pos": "P:PRP+P:NEG",
+    "count": 3,
+    "ambiguous": false
+  },
+  "ولعلكم": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 9,
+    "ambiguous": false
+  },
+  "فيكم": {
+    "pos": "P:P+N:PRON",
+    "count": 11,
+    "ambiguous": false
+  },
+  "لى": {
+    "pos": "P:P+N:PRON",
+    "count": 63,
+    "ambiguous": false
+  },
+  "بهما": {
+    "pos": "P:P+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "وأنا": {
+    "pos": "P:CONJ+N:PRON",
+    "count": 26,
+    "ambiguous": false
+  },
+  "وأن": {
+    "pos": "P:CONJ+P:ACC",
+    "count": 68,
+    "ambiguous": false
+  },
+  "أولو": {
+    "pos": "N:INTG+P:SUP+P:COND",
+    "count": 7,
+    "ambiguous": false
+  },
+  "إياه": {
+    "pos": "N:PRON",
+    "count": 8,
+    "ambiguous": false
+  },
+  "بأن": {
+    "pos": "P:P+P:ACC",
+    "count": 17,
+    "ambiguous": false
+  },
+  "لفى": {
+    "pos": "P:EMPH+P:P",
+    "count": 29,
+    "ambiguous": false
+  },
+  "ذوى": {
+    "pos": "N:LEM:ذُو",
+    "count": 2,
+    "ambiguous": false
+  },
+  "يأولى": {
+    "pos": "P:VOC+N:LEM:ذُو",
+    "count": 5,
+    "ambiguous": false
+  },
+  "فهو": {
+    "pos": "P:REM+N:PRON",
+    "count": 28,
+    "ambiguous": false
+  },
+  "عنى": {
+    "pos": "P:P+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "فإنى": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "بى": {
+    "pos": "P:P+N:PRON",
+    "count": 12,
+    "ambiguous": false
+  },
+  "لعلهم": {
+    "pos": "P:ACC+N:PRON",
+    "count": 41,
+    "ambiguous": false
+  },
+  "هن": {
+    "pos": "N:PRON",
+    "count": 7,
+    "ambiguous": false
+  },
+  "لهن": {
+    "pos": "P:P+N:PRON",
+    "count": 13,
+    "ambiguous": false
+  },
+  "أنكم": {
+    "pos": "P:ACC+N:PRON",
+    "count": 14,
+    "ambiguous": false
+  },
+  "فإذا": {
+    "pos": "P:REM+N:T",
+    "count": 87,
+    "ambiguous": false
+  },
+  "فيهن": {
+    "pos": "P:P+N:PRON",
+    "count": 9,
+    "ambiguous": false
+  },
+  "هل": {
+    "pos": "P:INTG",
+    "count": 67,
+    "ambiguous": false
+  },
+  "وإلى": {
+    "pos": "P:CONJ+P:P",
+    "count": 28,
+    "ambiguous": false
+  },
+  "كم": {
+    "pos": "N:LEM:كَم",
+    "count": 12,
+    "ambiguous": false
+  },
+  "معه": {
+    "pos": "N:LOC+N:PRON",
+    "count": 34,
+    "ambiguous": false
+  },
+  "متى": {
+    "pos": "N:INTG",
+    "count": 9,
+    "ambiguous": false
+  },
+  "فيهما": {
+    "pos": "P:P+N:PRON",
+    "count": 8,
+    "ambiguous": false
+  },
+  "أنى": {
+    "pos": "N:INTG",
+    "count": 30,
+    "ambiguous": false
+  },
+  "ولهن": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "عليهن": {
+    "pos": "P:P+N:PRON",
+    "count": 11,
+    "ambiguous": false
+  },
+  "عليهما": {
+    "pos": "P:P+N:PRON",
+    "count": 8,
+    "ambiguous": false
+  },
+  "وتلك": {
+    "pos": "P:CONJ+N:DEM+P:DIST+P:ADDR",
+    "count": 11,
+    "ambiguous": false
+  },
+  "لذو": {
+    "pos": "P:EMPH+N:LEM:ذُو",
+    "count": 8,
+    "ambiguous": false
+  },
+  "ذا": {
+    "pos": "N:LEM:ذُو",
+    "count": 16,
+    "ambiguous": false
+  },
+  "وإليه": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 22,
+    "ambiguous": false
+  },
+  "ولم": {
+    "pos": "P:CONJ+P:NEG",
+    "count": 47,
+    "ambiguous": false
+  },
+  "التابوت": {
+    "pos": "P:DET+N:LEM:تابُوت",
+    "count": 2,
+    "ambiguous": false
+  },
+  "ولولا": {
+    "pos": "P:CONJ+P:COND",
+    "count": 24,
+    "ambiguous": false
+  },
+  "عليك": {
+    "pos": "P:P+N:PRON",
+    "count": 57,
+    "ambiguous": false
+  },
+  "وإنك": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "فمنهم": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 11,
+    "ambiguous": false
+  },
+  "أنا": {
+    "pos": "N:PRON",
+    "count": 66,
+    "ambiguous": false
+  },
+  "كالذى": {
+    "pos": "P:P+N:REL",
+    "count": 5,
+    "ambiguous": false
+  },
+  "وهى": {
+    "pos": "P:CIRC+N:PRON",
+    "count": 10,
+    "ambiguous": false
+  },
+  "أولم": {
+    "pos": "N:INTG+P:SUP+P:NEG",
+    "count": 35,
+    "ambiguous": false
+  },
+  "منهن": {
+    "pos": "P:P+N:PRON",
+    "count": 7,
+    "ambiguous": false
+  },
+  "وله": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 23,
+    "ambiguous": false
+  },
+  "أولوا": {
+    "pos": "N:LEM:ذُو",
+    "count": 13,
+    "ambiguous": false
+  },
+  "إليكم": {
+    "pos": "P:P+N:PRON",
+    "count": 32,
+    "ambiguous": false
+  },
+  "فلكم": {
+    "pos": "P:RSLT+P:P+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "وإليك": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "وعليها": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "عنا": {
+    "pos": "P:P+N:PRON",
+    "count": 11,
+    "ambiguous": false
+  },
+  "لأولى": {
+    "pos": "P:P+N:LEM:ذُو",
+    "count": 9,
+    "ambiguous": false
+  },
+  "إننا": {
+    "pos": "P:ACC+N:PRON",
+    "count": 5,
+    "ambiguous": false
+  },
+  "وأولوا": {
+    "pos": "P:CONJ+N:LEM:ذُو",
+    "count": 4,
+    "ambiguous": false
+  },
+  "وإنى": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 14,
+    "ambiguous": false
+  },
+  "بك": {
+    "pos": "P:P+N:PRON",
+    "count": 10,
+    "ambiguous": false
+  },
+  "هنالك": {
+    "pos": "N:T+P:DIST+P:ADDR",
+    "count": 9,
+    "ambiguous": false
+  },
+  "لديهم": {
+    "pos": "N:LOC+N:PRON",
+    "count": 7,
+    "ambiguous": false
+  },
+  "بأنا": {
+    "pos": "P:P+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "هأنتم": {
+    "pos": "P:ATT+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "وهذا": {
+    "pos": "P:CONJ+P:ATT+N:DEM",
+    "count": 15,
+    "ambiguous": false
+  },
+  "إليهم": {
+    "pos": "P:P+N:PRON",
+    "count": 40,
+    "ambiguous": false
+  },
+  "وبما": {
+    "pos": "P:CONJ+P:P+N:REL",
+    "count": 6,
+    "ambiguous": false
+  },
+  "للذى": {
+    "pos": "P:P+N:REL",
+    "count": 4,
+    "ambiguous": false
+  },
+  "وفيكم": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "كالذين": {
+    "pos": "P:P+N:REL",
+    "count": 9,
+    "ambiguous": false
+  },
+  "ففى": {
+    "pos": "P:REM+P:P",
+    "count": 3,
+    "ambiguous": false
+  },
+  "أولاء": {
+    "pos": "N:DEM",
+    "count": 2,
+    "ambiguous": false
+  },
+  "بذات": {
+    "pos": "P:P+N:LEM:ذُو",
+    "count": 12,
+    "ambiguous": false
+  },
+  "ألن": {
+    "pos": "P:SUB+P:NEG",
+    "count": 3,
+    "ambiguous": false
+  },
+  "فإنهم": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 10,
+    "ambiguous": false
+  },
+  "أفإين": {
+    "pos": "N:INTG+P:SUP+P:COND",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وكأين": {
+    "pos": "P:CONJ+N:LEM:كَأَيِّن",
+    "count": 6,
+    "ambiguous": false
+  },
+  "ومنكم": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "لكيلا": {
+    "pos": "P:PRP+P:NEG",
+    "count": 4,
+    "ambiguous": false
+  },
+  "ههنا": {
+    "pos": "P:ATT+N:DEM",
+    "count": 4,
+    "ambiguous": false
+  },
+  "لإلى": {
+    "pos": "P:EMPH+P:P",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فبما": {
+    "pos": "P:REM+P:P+N:REL",
+    "count": 6,
+    "ambiguous": false
+  },
+  "أفمن": {
+    "pos": "N:INTG+P:SUP+N:REL",
+    "count": 17,
+    "ambiguous": false
+  },
+  "كمن": {
+    "pos": "P:P+N:REL",
+    "count": 9,
+    "ambiguous": false
+  },
+  "لقد": {
+    "pos": "P:EMPH+P:CERT",
+    "count": 54,
+    "ambiguous": false
+  },
+  "أولما": {
+    "pos": "N:INTG+P:SUP+N:T",
+    "count": 1,
+    "ambiguous": false
+  },
+  "بالذين": {
+    "pos": "P:P+N:REL",
+    "count": 6,
+    "ambiguous": false
+  },
+  "أنما": {
+    "pos": "P:ACC+P:PREV",
+    "count": 19,
+    "ambiguous": false
+  },
+  "وبالذى": {
+    "pos": "P:CONJ+P:P+N:REL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وإنما": {
+    "pos": "P:CONJ+P:ACC+P:PREV",
+    "count": 3,
+    "ambiguous": false
+  },
+  "فالذين": {
+    "pos": "P:REM+N:REL",
+    "count": 10,
+    "ambiguous": false
+  },
+  "لكن": {
+    "pos": "P:AMD",
+    "count": 6,
+    "ambiguous": false
+  },
+  "فلهن": {
+    "pos": "P:RSLT+P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فلها": {
+    "pos": "P:RSLT+P:P+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "وذلك": {
+    "pos": "P:REM+N:DEM+P:DIST+P:ADDR",
+    "count": 13,
+    "ambiguous": false
+  },
+  "والتى": {
+    "pos": "P:CONJ+N:REL",
+    "count": 4,
+    "ambiguous": false
+  },
+  "والذان": {
+    "pos": "P:CONJ+N:REL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "عنهما": {
+    "pos": "P:P+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "بهن": {
+    "pos": "P:P+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "فعليهن": {
+    "pos": "P:RSLT+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فسوف": {
+    "pos": "P:REM+P:FUT",
+    "count": 26,
+    "ambiguous": false
+  },
+  "عنه": {
+    "pos": "P:P+N:PRON",
+    "count": 37,
+    "ambiguous": false
+  },
+  "وبذى": {
+    "pos": "P:CONJ+P:P+N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ذى": {
+    "pos": "N:LEM:ذُو",
+    "count": 19,
+    "ambiguous": false
+  },
+  "وماذا": {
+    "pos": "P:REM+N:INTG",
+    "count": 1,
+    "ambiguous": false
+  },
+  "سوف": {
+    "pos": "P:FUT",
+    "count": 7,
+    "ambiguous": false
+  },
+  "وأولى": {
+    "pos": "P:CONJ+N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "كأن": {
+    "pos": "P:ACC",
+    "count": 10,
+    "ambiguous": false
+  },
+  "يليتنى": {
+    "pos": "P:VOC+P:ACC+N:PRON",
+    "count": 7,
+    "ambiguous": false
+  },
+  "أينما": {
+    "pos": "N:COND+N:REL",
+    "count": 3,
+    "ambiguous": false
+  },
+  "فمال": {
+    "pos": "P:REM+N:INTG+P:P",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وأولئكم": {
+    "pos": "P:REM+N:DEM+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فيم": {
+    "pos": "P:P+N:INTG",
+    "count": 2,
+    "ambiguous": false
+  },
+  "معك": {
+    "pos": "N:LOC+N:PRON",
+    "count": 11,
+    "ambiguous": false
+  },
+  "وإياكم": {
+    "pos": "P:CONJ+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "وسوف": {
+    "pos": "P:REM+P:FUT",
+    "count": 5,
+    "ambiguous": false
+  },
+  "فلهما": {
+    "pos": "P:RSLT+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لئن": {
+    "pos": "P:EMPH+P:COND",
+    "count": 28,
+    "ambiguous": false
+  },
+  "فإنا": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 10,
+    "ambiguous": false
+  },
+  "فإنكم": {
+    "pos": "P:RSLT+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فإنها": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "يويلتى": {
+    "pos": "P:VOC+N:LEM:وَيْل",
+    "count": 3,
+    "ambiguous": false
+  },
+  "فكأنما": {
+    "pos": "P:RSLT+P:ACC+P:PREV",
+    "count": 3,
+    "ambiguous": false
+  },
+  "أهؤلاء": {
+    "pos": "N:INTG+P:ATT+N:DEM",
+    "count": 4,
+    "ambiguous": false
+  },
+  "لمعكم": {
+    "pos": "P:EMPH+N:LOC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وعن": {
+    "pos": "P:CONJ+P:P",
+    "count": 5,
+    "ambiguous": false
+  },
+  "فهل": {
+    "pos": "P:REM+P:INTG",
+    "count": 23,
+    "ambiguous": false
+  },
+  "ذوا": {
+    "pos": "N:LEM:ذُو",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أنهما": {
+    "pos": "P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "بأننا": {
+    "pos": "P:P+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "منك": {
+    "pos": "P:P+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "وأنت": {
+    "pos": "P:CONJ+N:PRON",
+    "count": 14,
+    "ambiguous": false
+  },
+  "ءأنت": {
+    "pos": "N:INTG+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فإنك": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 9,
+    "ambiguous": false
+  },
+  "أئنكم": {
+    "pos": "N:INTG+P:ACC+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "وإننى": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "يليتنا": {
+    "pos": "P:VOC+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وإنهم": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 11,
+    "ambiguous": false
+  },
+  "فأنه": {
+    "pos": "P:RSLT+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وإما": {
+    "pos": "P:CONJ+P:EXL",
+    "count": 13,
+    "ambiguous": false
+  },
+  "فأنى": {
+    "pos": "P:REM+N:INTG",
+    "count": 11,
+    "ambiguous": false
+  },
+  "فعليها": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "أنها": {
+    "pos": "P:ACC+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "أننا": {
+    "pos": "P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أومن": {
+    "pos": "N:INTG+P:SUP+N:REL",
+    "count": 2,
+    "ambiguous": false
+  },
+  "كأنما": {
+    "pos": "P:ACC+P:PREV",
+    "count": 3,
+    "ambiguous": false
+  },
+  "أما": {
+    "pos": "P:EXL",
+    "count": 8,
+    "ambiguous": false
+  },
+  "فلو": {
+    "pos": "P:REM+P:COND",
+    "count": 3,
+    "ambiguous": false
+  },
+  "وإياهم": {
+    "pos": "P:CONJ+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "بالتى": {
+    "pos": "P:P+N:REL",
+    "count": 7,
+    "ambiguous": false
+  },
+  "إننى": {
+    "pos": "P:ACC+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "وبذلك": {
+    "pos": "P:REM+P:P+N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "المص": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وكم": {
+    "pos": "P:CONJ+N:LEM:كَم",
+    "count": 9,
+    "ambiguous": false
+  },
+  "لهما": {
+    "pos": "P:P+N:PRON",
+    "count": 10,
+    "ambiguous": false
+  },
+  "لكما": {
+    "pos": "P:P+N:PRON",
+    "count": 7,
+    "ambiguous": false
+  },
+  "تلكما": {
+    "pos": "N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وفيها": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "ومنها": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 8,
+    "ambiguous": false
+  },
+  "إما": {
+    "pos": "P:EXL",
+    "count": 9,
+    "ambiguous": false
+  },
+  "لهذا": {
+    "pos": "P:P+P:ATT+N:DEM",
+    "count": 2,
+    "ambiguous": false
+  },
+  "تلكم": {
+    "pos": "N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "والذى": {
+    "pos": "P:CONJ+N:REL",
+    "count": 15,
+    "ambiguous": false
+  },
+  "ولكنى": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "معى": {
+    "pos": "N:LOC+N:PRON",
+    "count": 11,
+    "ambiguous": false
+  },
+  "فماذا": {
+    "pos": "P:REM+N:INTG",
+    "count": 3,
+    "ambiguous": false
+  },
+  "وإنكم": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "مهما": {
+    "pos": "N:COND",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وبه": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "ولعلهم": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "كأنه": {
+    "pos": "P:ACC+N:PRON",
+    "count": 5,
+    "ambiguous": false
+  },
+  "ولكنه": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وممن": {
+    "pos": "P:CONJ+P:P+N:REL",
+    "count": 5,
+    "ambiguous": false
+  },
+  "أيان": {
+    "pos": "N:INTG",
+    "count": 6,
+    "ambiguous": false
+  },
+  "كأنك": {
+    "pos": "P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "إليها": {
+    "pos": "P:P+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "ألهم": {
+    "pos": "N:INTG+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ذات": {
+    "pos": "N:LEM:ذُو",
+    "count": 17,
+    "ambiguous": false
+  },
+  "وأنه": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 13,
+    "ambiguous": false
+  },
+  "فأن": {
+    "pos": "P:REM+P:ACC",
+    "count": 2,
+    "ambiguous": false
+  },
+  "ولذى": {
+    "pos": "P:CONJ+P:P+N:LEM:ذُو",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فعليكم": {
+    "pos": "P:RSLT+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "هما": {
+    "pos": "N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "معنا": {
+    "pos": "N:LOC+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "بنا": {
+    "pos": "P:P+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "لمنكم": {
+    "pos": "P:EMPH+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ولكنهم": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "الر": {
+    "pos": "P:INL",
+    "count": 5,
+    "ambiguous": false
+  },
+  "بالأمس": {
+    "pos": "P:P+P:DET+N:LEM:أَمْس",
+    "count": 4,
+    "ambiguous": false
+  },
+  "إيانا": {
+    "pos": "N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فذلكم": {
+    "pos": "P:REM+N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أفأنت": {
+    "pos": "N:INTG+P:SUP+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "فإلينا": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أثم": {
+    "pos": "N:INTG+P:CONJ",
+    "count": 1,
+    "ambiguous": false
+  },
+  "إى": {
+    "pos": "P:ANS",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فبذلك": {
+    "pos": "P:REM+P:P+N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فعلى": {
+    "pos": "P:REM+P:P",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فعليه": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "فلعلك": {
+    "pos": "P:REM+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فإلم": {
+    "pos": "P:REM+P:COND+P:NEG",
+    "count": 1,
+    "ambiguous": false
+  },
+  "التنور": {
+    "pos": "P:DET+N:LEM:تَنُّور",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وإلا": {
+    "pos": "P:CONJ+P:COND+P:NEG",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فينا": {
+    "pos": "P:P+N:PRON",
+    "count": 5,
+    "ambiguous": false
+  },
+  "وإننا": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لأنت": {
+    "pos": "P:EMPH+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "ولذلك": {
+    "pos": "P:CONJ+P:P+N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "إليهن": {
+    "pos": "P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فذلكن": {
+    "pos": "P:REM+N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ذلكما": {
+    "pos": "N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وفيه": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لدينا": {
+    "pos": "N:LOC+N:PRON",
+    "count": 5,
+    "ambiguous": false
+  },
+  "وعليه": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "ولمن": {
+    "pos": "P:CONJ+P:P+N:REL",
+    "count": 5,
+    "ambiguous": false
+  },
+  "أءنك": {
+    "pos": "N:INTG+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أفلم": {
+    "pos": "N:INTG+P:SUP+P:NEG",
+    "count": 12,
+    "ambiguous": false
+  },
+  "المر": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أءذا": {
+    "pos": "N:INTG+N:T",
+    "count": 11,
+    "ambiguous": false
+  },
+  "أءنا": {
+    "pos": "N:INTG+P:ACC+N:PRON",
+    "count": 9,
+    "ambiguous": false
+  },
+  "وعلينا": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أفى": {
+    "pos": "N:INTG+P:P",
+    "count": 2,
+    "ambiguous": false
+  },
+  "إنهن": {
+    "pos": "P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ربما": {
+    "pos": "N:LEM:رُب+P:PREV",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ولها": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "لنحن": {
+    "pos": "P:EMPH+N:PRON",
+    "count": 5,
+    "ambiguous": false
+  },
+  "فبم": {
+    "pos": "P:REM+P:P+N:INTG",
+    "count": 1,
+    "ambiguous": false
+  },
+  "الأيكة": {
+    "pos": "P:DET+N:LEM:أَيْكَة",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وإنهما": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أنك": {
+    "pos": "P:ACC+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "ومنه": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فإيى": {
+    "pos": "P:REM+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فإليه": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لكى": {
+    "pos": "P:P+P:SUB",
+    "count": 2,
+    "ambiguous": false
+  },
+  "كالتى": {
+    "pos": "P:P+N:REL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فعليهم": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "بمن": {
+    "pos": "P:P+N:REL",
+    "count": 10,
+    "ambiguous": false
+  },
+  "للتى": {
+    "pos": "P:P+N:REL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وهؤلاء": {
+    "pos": "P:CONJ+P:ATT+N:DEM",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وذات": {
+    "pos": "P:CONJ+N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "سندس": {
+    "pos": "N:LEM:سُندُس",
+    "count": 3,
+    "ambiguous": false
+  },
+  "وإستبرق": {
+    "pos": "P:CONJ+N:LEM:إِسْتَبْرَق",
+    "count": 3,
+    "ambiguous": false
+  },
+  "يويلتنا": {
+    "pos": "P:VOC+N:LEM:وَيْل+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "يذا": {
+    "pos": "P:VOC+N:LEM:ذُو",
+    "count": 2,
+    "ambiguous": false
+  },
+  "لديه": {
+    "pos": "N:LOC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "كهيعص": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وإلينا": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "لسوف": {
+    "pos": "P:EMPH+P:FUT",
+    "count": 1,
+    "ambiguous": false
+  },
+  "طه": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وهل": {
+    "pos": "P:CONJ+P:INTG",
+    "count": 3,
+    "ambiguous": false
+  },
+  "كى": {
+    "pos": "P:SUB",
+    "count": 4,
+    "ambiguous": false
+  },
+  "لعله": {
+    "pos": "P:ACC+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "معكما": {
+    "pos": "N:LOC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ويلكم": {
+    "pos": "N:LEM:وَيْل+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "هذن": {
+    "pos": "P:ATT+N:DEM",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ولكنا": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "فكذلك": {
+    "pos": "P:CONJ+P:P+N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وأنك": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لعلك": {
+    "pos": "P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أفهم": {
+    "pos": "N:INTG+P:SUP+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "يويلنا": {
+    "pos": "P:VOC+N:LEM:وَيْل+N:PRON",
+    "count": 6,
+    "ambiguous": false
+  },
+  "الويل": {
+    "pos": "P:DET+N:LEM:وَيْل",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فذلك": {
+    "pos": "P:REM+N:DEM+P:DIST+P:ADDR",
+    "count": 3,
+    "ambiguous": false
+  },
+  "أهذا": {
+    "pos": "N:INTG+P:ATT+N:DEM",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أفأنتم": {
+    "pos": "N:INTG+P:SUP+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وذا": {
+    "pos": "P:CONJ+N:LEM:ذُو",
+    "count": 3,
+    "ambiguous": false
+  },
+  "هذان": {
+    "pos": "P:ATT+N:DEM",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فكأين": {
+    "pos": "P:CONJ+N:LEM:كَأَيِّن",
+    "count": 1,
+    "ambiguous": false
+  },
+  "هيهات": {
+    "pos": "N:NV",
+    "count": 2,
+    "ambiguous": false
+  },
+  "ولدينا": {
+    "pos": "P:CONJ+N:LOC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وأنكم": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فإذ": {
+    "pos": "P:REM+N:T",
+    "count": 2,
+    "ambiguous": false
+  },
+  "كأنها": {
+    "pos": "P:ACC+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "وعليكم": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أذلك": {
+    "pos": "N:INTG+N:DEM+P:DIST+P:ADDR",
+    "count": 2,
+    "ambiguous": false
+  },
+  "ليتنى": {
+    "pos": "P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "طسم": {
+    "pos": "P:INL",
+    "count": 2,
+    "ambiguous": false
+  },
+  "لعلنا": {
+    "pos": "P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أئن": {
+    "pos": "N:INTG+P:ACC",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فلسوف": {
+    "pos": "P:REM+P:EMPH+P:FUT",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لـيكة": {
+    "pos": "P:DET+N:LEM:أَيْكَة",
+    "count": 2,
+    "ambiguous": false
+  },
+  "طس": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لدى": {
+    "pos": "N:LOC+N:PRON",
+    "count": 5,
+    "ambiguous": false
+  },
+  "بم": {
+    "pos": "P:P+N:INTG",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أهكذا": {
+    "pos": "N:INTG+P:ATT+P:P+N:DEM",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وبمن": {
+    "pos": "P:CONJ+P:P+N:REL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فتلك": {
+    "pos": "P:REM+N:DEM+P:DIST+P:ADDR",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أئنا": {
+    "pos": "N:INTG+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أماذا": {
+    "pos": "P:CONJ",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ولك": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "هتين": {
+    "pos": "P:ATT+N:DEM",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فذنك": {
+    "pos": "P:REM+N:DEM+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "إليكما": {
+    "pos": "P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أنتما": {
+    "pos": "N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "يليت": {
+    "pos": "P:VOC+P:ACC",
+    "count": 3,
+    "ambiguous": false
+  },
+  "ويكأن": {
+    "pos": "N:NV+P:ACC",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ويكأنه": {
+    "pos": "N:NV+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لهى": {
+    "pos": "P:EMPH+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لمع": {
+    "pos": "P:EMPH+N:LOC",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فأنتم": {
+    "pos": "P:REM+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فهذا": {
+    "pos": "P:CONJ+P:ATT+N:DEM",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ولكنكم": {
+    "pos": "P:CONJ+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "الـى": {
+    "pos": "N:REL",
+    "count": 2,
+    "ambiguous": false
+  },
+  "ومنك": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "منكن": {
+    "pos": "P:P+N:PRON",
+    "count": 4,
+    "ambiguous": false
+  },
+  "لعل": {
+    "pos": "P:ACC",
+    "count": 3,
+    "ambiguous": false
+  },
+  "ذواتى": {
+    "pos": "N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "إياكم": {
+    "pos": "N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أنحن": {
+    "pos": "N:INTG+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "يس": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فمنه": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فمنها": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أهم": {
+    "pos": "N:INTG+N:PRON",
+    "count": 3,
+    "ambiguous": false
+  },
+  "كأنهن": {
+    "pos": "P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "أفما": {
+    "pos": "N:INTG+P:SUP+P:NEG",
+    "count": 1,
+    "ambiguous": false
+  },
+  "إنهما": {
+    "pos": "P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "يقطين": {
+    "pos": "N:LEM:يَقْطِين",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ص": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لأن": {
+    "pos": "P:P+P:SUB",
+    "count": 1,
+    "ambiguous": false
+  },
+  "حم": {
+    "pos": "P:INL",
+    "count": 7,
+    "ambiguous": false
+  },
+  "بأنه": {
+    "pos": "P:P+P:ACC+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وذلكم": {
+    "pos": "P:CONJ+N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وذو": {
+    "pos": "P:CONJ+N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فذو": {
+    "pos": "P:REM+N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "عسق": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فلذلك": {
+    "pos": "P:REM+P:P+N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وعليهم": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "بذلك": {
+    "pos": "P:P+N:DEM+P:DIST+P:ADDR",
+    "count": 3,
+    "ambiguous": false
+  },
+  "وهذه": {
+    "pos": "P:CONJ+P:ATT+N:DEM",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فأنا": {
+    "pos": "P:REM+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ويل": {
+    "pos": "N:LEM:وَيْل",
+    "count": 14,
+    "ambiguous": false
+  },
+  "بأنكم": {
+    "pos": "P:P+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وهما": {
+    "pos": "P:CONJ+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ويلك": {
+    "pos": "N:LEM:وَيْل+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فمنكم": {
+    "pos": "P:REM+P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "كذلكم": {
+    "pos": "P:P+N:DEM+P:DIST+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ق": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "معها": {
+    "pos": "N:LOC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ألكم": {
+    "pos": "N:INTG+P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أولئكم": {
+    "pos": "N:DEM+P:ADDR",
+    "count": 1,
+    "ambiguous": false
+  },
+  "عليكما": {
+    "pos": "P:P+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ذواتا": {
+    "pos": "N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "إستبرق": {
+    "pos": "N:LEM:إِسْتَبْرَق",
+    "count": 1,
+    "ambiguous": false
+  },
+  "الياقوت": {
+    "pos": "P:DET+N:LEM:ياقُوت",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أئذا": {
+    "pos": "N:INTG+N:T",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أفبهذا": {
+    "pos": "N:INTG+P:SUP+P:P+P:ATT+N:DEM",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لأنتم": {
+    "pos": "P:EMPH+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "والـى": {
+    "pos": "P:REM+N:REL",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وأولت": {
+    "pos": "P:REM+N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "أولت": {
+    "pos": "N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "وللذين": {
+    "pos": "P:REM+P:P+N:REL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ن": {
+    "pos": "P:INL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "يليتها": {
+    "pos": "P:VOC+P:ACC+N:PRON",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ومنا": {
+    "pos": "P:CONJ+P:P+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "وألو": {
+    "pos": "P:CONJ+P:SUB+P:COND",
+    "count": 1,
+    "ambiguous": false
+  },
+  "زنجبيلا": {
+    "pos": "N:LEM:زَنجَبِيل",
+    "count": 1,
+    "ambiguous": false
+  },
+  "عم": {
+    "pos": "P:P+N:INTG",
+    "count": 1,
+    "ambiguous": false
+  },
+  "فأنت": {
+    "pos": "P:RSLT+N:PRON",
+    "count": 2,
+    "ambiguous": false
+  },
+  "فأين": {
+    "pos": "P:REM+N:INTG",
+    "count": 1,
+    "ambiguous": false
+  },
+  "مم": {
+    "pos": "P:P+N:REL",
+    "count": 1,
+    "ambiguous": false
+  },
+  "لذى": {
+    "pos": "P:P+N:LEM:ذُو",
+    "count": 1,
+    "ambiguous": false
+  },
+  "ولسوف": {
+    "pos": "P:CONJ+P:EMPH+P:FUT",
+    "count": 2,
+    "ambiguous": false
+  },
+  "هيه": {
+    "pos": "N:PRON",
+    "count": 1,
+    "ambiguous": false
+  }
+}

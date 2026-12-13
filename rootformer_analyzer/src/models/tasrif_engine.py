@@ -34,15 +34,88 @@ sys.path.insert(0, '/nonexistent_legacy_path')
 sys.path.insert(0, '/nonexistent_legacy_path')
 
 DIAC = re.compile(r'[\u064b-\u0652\u0670\u0640\u06d6-\u06ed]')
+_DIAC_TRANS = str.maketrans('', '', ''.join(
+    chr(c) for c in (
+        list(range(0x064B, 0x0653))
+        + [0x0670, 0x0640]
+        + list(range(0x06D6, 0x06EE))
+    )
+))
 FATHA, DAMMA, KASRA, SUKUN, SHADDA = '\u064e', '\u064f', '\u0650', '\u0652', '\u0651'
 ARABIC = set('ابتثجحخدذرزسشصضطظعغفقكلمنهويءأإآؤئى')
 WEAK = set('وايى')
+HAMZA_CHARS = frozenset('ءأإآؤئ')
 SLOT = {'ف': 0, 'ع': 1, 'ل': 2}
 MUdARIA = set('يتنأ')
 
+_PATTERN_CACHE = {}
+_KLASS_CACHE = {}
+_GEN_BARE_WEAK_CACHE = {}
+
 
 def strip_diac(s):
-    return DIAC.sub('', s)
+    return s.translate(_DIAC_TRANS)
+
+
+def get_pattern(pattern_name):
+    return _get_pattern(pattern_name)[0]
+
+
+def _get_pattern(pattern_name):
+    entry = _PATTERN_CACHE.get(pattern_name)
+    if entry is not None:
+        return entry
+    pat = Pattern(pattern_name)
+    elems = pat.elems
+    first_is_mudaria = (
+        bool(elems)
+        and elems[0][0] in MUdARIA
+        and elems[0][1] != ''
+        and not (pattern_name or '').rstrip().endswith(FATHA)
+    )
+    compiled = tuple(
+        (SLOT[ch], ch, v, 'slot', SLOT[ch]) if ch in SLOT else (-1, ch, v, 'lit', None)
+        for ch, v in elems
+    )
+    salim_parts = tuple(
+        (SLOT[ch], v) if ch in SLOT else (-1, ch + v)
+        for ch, v in elems
+    )
+    bare_salim_parts = tuple(
+        (SLOT[ch], strip_diac(v)) if ch in SLOT else (-1, strip_diac(ch + v))
+        for ch, v in elems
+    )
+    # Precompute MUDAAF bare template when IdghamMumtad does NOT apply (pos[0] == 0 or no ا/و between ف and ع).
+    slot_pos = {SLOT[ch]: idx for idx, (ch, _v) in enumerate(elems) if ch in SLOT}
+    has_mumtad = (
+        0 in slot_pos and 1 in slot_pos
+        and slot_pos[0] > 0
+        and slot_pos[0] + 1 < slot_pos[1]
+        and any(elems[k][0] in 'او' for k in range(slot_pos[0] + 1, slot_pos[1]))
+    )
+    if has_mumtad:
+        bare_mudaaf_parts = None
+    else:
+        mp = []
+        i = 0
+        n_el = len(elems)
+        while i < n_el:
+            ch, v = elems[i]
+            if ch == 'ع' and i + 1 < n_el and elems[i + 1][0] == 'ل':
+                nxt_v = strip_diac(elems[i + 2][1]) if i + 2 < n_el else ''
+                mp.append((1, nxt_v))
+                i += 2
+                continue
+            if ch in SLOT:
+                mp.append((SLOT[ch], strip_diac(v)))
+            else:
+                mp.append((-1, strip_diac(ch + v)))
+            i += 1
+        bare_mudaaf_parts = tuple(mp)
+    ends_fala = strip_diac(pattern_name or '').endswith('فعلى')
+    entry = (pat, first_is_mudaria, compiled, salim_parts, bare_salim_parts, bare_mudaaf_parts, ends_fala)
+    _PATTERN_CACHE[pattern_name] = entry
+    return entry
 
 
 # ---------------------------------------------------------------------------- structure
@@ -83,16 +156,30 @@ class Root:
     @staticmethod
     def klass(r):
         r = strip_diac(r)
+        got = _KLASS_CACHE.get(r)
+        if got is not None:
+            return got
         if len(r) != 3:
-            return 'OTHER'
-        if any(c in 'ءأإآؤئ' for c in r):
-            return 'MAHMUZ'
-        w = [i for i, c in enumerate(r) if c in WEAK]
-        if len(w) >= 2:
-            return 'LAFIF'
-        if not w:
-            return 'MUDAAF' if r[1] == r[2] else 'SALIM'
-        return {0: 'MITHAL', 1: 'AJWAF', 2: 'NAQIS'}[w[0]]
+            res = 'OTHER'
+        elif r[0] in HAMZA_CHARS or r[1] in HAMZA_CHARS or r[2] in HAMZA_CHARS:
+            res = 'MAHMUZ'
+        else:
+            w0 = r[0] in WEAK
+            w1 = r[1] in WEAK
+            w2 = r[2] in WEAK
+            wn = w0 + w1 + w2
+            if wn >= 2:
+                res = 'LAFIF'
+            elif wn == 0:
+                res = 'MUDAAF' if r[1] == r[2] else 'SALIM'
+            elif w0:
+                res = 'MITHAL'
+            elif w1:
+                res = 'AJWAF'
+            else:
+                res = 'NAQIS'
+        _KLASS_CACHE[r] = res
+        return res
 
 
 # ---------------------------------------------------------------------------- operations
@@ -324,29 +411,41 @@ class TasrifEngine:
 
     # ---- forward -----------------------------------------------------------------------
     def generate(self, root, pattern_name):
-        r = strip_diac(root)
-        if len(r) != 3:
+        rklass = _KLASS_CACHE.get(root)
+        if rklass is not None:
+            r = root
+        else:
+            r = strip_diac(root)
+            if len(r) != 3:
+                return None
+            rklass = _KLASS_CACHE.get(r)
+            if rklass is None:
+                rklass = Root.klass(r)
+        if rklass == 'OTHER':
             return None
-        pat = Pattern(pattern_name)
-        if not pat.elems:
+        pat, first_is_mudaria, compiled, salim_parts, _bare_parts, _mudaaf_parts, ends_fala = _get_pattern(pattern_name)
+        if not compiled:
             return None
-        ctx = {'class': Root.klass(r), 'pattern': pat, 'root': r,
-               'pattern_first_is_mudaria': bool(pat.elems) and pat.elems[0][0] in MUdARIA
-               and pat.elems[0][1] != ''
-               # a perfect (tafa''ala, tafa'ala, af'ala) ends in fathah; only an imperfect is mudari'
-               and not pattern_name.rstrip().endswith(FATHA)}
-        state = []
-        for ch, v in pat.elems:
-            if ch in SLOT:
-                state.append([r[SLOT[ch]], v, 'slot', SLOT[ch]])
-            else:
-                state.append([ch, v, 'lit', None])
+        # Fast path for SALIM / MAHMUZ, and for MITHAL when pattern does not begin with mudari'a prefix.
+        if rklass == 'SALIM' or rklass == 'MAHMUZ' or (rklass == 'MITHAL' and not first_is_mudaria):
+            surface = ''.join(r[idx] + v if idx >= 0 else v for idx, v in salim_parts)
+            return surface, rklass
+        ctx = {
+            'class': rklass,
+            'pattern': pat,
+            'root': r,
+            'pattern_first_is_mudaria': first_is_mudaria,
+        }
+        state = [
+            [r[idx], v, role, slot] if idx >= 0 else [ch, v, role, slot]
+            for idx, ch, v, role, slot in compiled
+        ]
         for op in self.OPERATIONS:
             if op.applies(state, ctx):
                 state = op.apply(state, ctx)
         # HADHF FOR THE MEETING OF TWO SAKINS (iltiqa' al-sakinayn): a hollow verb whose lam is sakin
         # (jussive / imperative) drops its medial long vowel: yakunu -> yakun, yaqulu -> yaqul.
-        if ctx['class'] == 'AJWAF' and state and state[-1][3] == 2 and SUKUN in state[-1][1]:
+        if rklass == 'AJWAF' and state and state[-1][3] == 2 and SUKUN in state[-1][1]:
             for e in state:
                 if e[3] == 1 and e[0] in 'اوي' and not e[1]:
                     e[0] = ''
@@ -354,17 +453,49 @@ class TasrifEngine:
         surface = ''.join(c + v for c, v, _, _ in state if c)
         # QALB OF A WAW THAT IS FOURTH OR LATER (al-Mumti'): ta'alaw -> ta'ala (written with ى);
         # fu'la of lam-waw -> dunya ('ulya), written with alif after the ya'.
-        if ctx['class'] in ('NAQIS', 'LAFIF') and r[2] == 'و':
+        if (rklass == 'NAQIS' or rklass == 'LAFIF') and r[2] == 'و':
             bare_s = strip_diac(surface)
-            if bare_s[-1:] in ('و', 'ا') and len(bare_s) >= 4 and not ctx['pattern_first_is_mudaria']:
+            if bare_s[-1:] in ('و', 'ا') and len(bare_s) >= 4 and not first_is_mudaria:
                 surface = re.sub(r'[وا][\u064b-\u0652]*$', 'ى', surface)
-            if strip_diac(pattern_name).endswith('فعلى'):
+            if ends_fala:
                 surface = strip_diac(surface).replace('وى', 'يا')
         # ORTHOGRAPHY (al-Mumti', bab al-khatt): a final alif that stands for a yaa' radical is
         # written alif maqsura -- ramaya -> rama written with ى, not ا.
-        if surface.endswith('ا') and r[2] == 'ي' and ctx['class'] in ('NAQIS', 'LAFIF'):
+        if surface.endswith('ا') and r[2] == 'ي' and (rklass == 'NAQIS' or rklass == 'LAFIF'):
             surface = surface[:-1] + 'ى'
-        return surface, ctx['class']
+        return surface, rklass
+
+    def generate_bare(self, root, pattern_name):
+        """Bit-identical to strip_diac(self.generate(root, pattern_name)[0])."""
+        rklass = _KLASS_CACHE.get(root)
+        if rklass is not None:
+            r = root
+        else:
+            r = strip_diac(root)
+            if len(r) != 3:
+                return None
+            rklass = _KLASS_CACHE.get(r)
+            if rklass is None:
+                rklass = Root.klass(r)
+        if rklass == 'OTHER':
+            return None
+        _pat, first_is_mudaria, compiled, _sp, bare_parts, bare_mudaaf_parts, _ef = _get_pattern(pattern_name)
+        if not compiled:
+            return None
+        if rklass == 'SALIM' or rklass == 'MAHMUZ' or (rklass == 'MITHAL' and not first_is_mudaria):
+            return ''.join(r[idx] + v if idx >= 0 else v for idx, v in bare_parts)
+        if rklass == 'MUDAAF' and bare_mudaaf_parts is not None:
+            return ''.join(r[idx] + v if idx >= 0 else v for idx, v in bare_mudaaf_parts)
+        key = (r, pattern_name)
+        got = _GEN_BARE_WEAK_CACHE.get(key)
+        if got is not None:
+            return got
+        g = self.generate(r, pattern_name)
+        res = strip_diac(g[0]) if g else None
+        if len(_GEN_BARE_WEAK_CACHE) > 100000:
+            _GEN_BARE_WEAK_CACHE.clear()
+        _GEN_BARE_WEAK_CACHE[key] = res
+        return res
 
     # ---- inverse: analysis IS the generator, run backwards ------------------------------
     # Brute force (9,114 roots x 125 patterns) is 1.1M generations per word -- unusable. The

@@ -508,6 +508,8 @@ class KhalilMizanEngine:
             self.validator._cr_cache.clear()
         if hasattr(self.validator, '_genform_cache') and len(self.validator._genform_cache) > 50000:
             self.validator._genform_cache.clear()
+        if hasattr(self.validator, '_genform3_cache') and len(self.validator._genform3_cache) > 50000:
+            self.validator._genform3_cache.clear()
         if can_r is not None:
             grade = self.validator._real_root(can_r)
             return {

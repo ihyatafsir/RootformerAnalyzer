@@ -275,6 +275,53 @@
     "mishkal_pct": 50.0
   },
   "qac_50268": {
+    "RootformerAnalyzer_v5.6": {
+      "total": 50268,
+      "predicted": 49456,
+      "abstain": 812,
+      "abstain_pct": 1.62,
+      "true_root_correct": 46038,
+      "true_root_acc_pct": 91.59,
+      "true_gated_prec_pct": 93.09,
+      "true_wrong": 3418,
+      "true_qr": 13.47,
+      "wildcard_root_correct": 46038,
+      "wildcard_root_acc_pct": 91.59,
+      "wildcard_gated_prec_pct": 93.09,
+      "wildcard_wrong": 3418,
+      "wildcard_qr": 13.47,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 96.44,
+          "wildcard_pct": 96.44
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 84.57,
+          "wildcard_pct": 84.57
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 92.65,
+          "wildcard_pct": 92.65
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 91.54,
+          "wildcard_pct": 91.54
+        }
+      },
+      "single_core_words_per_sec": 2625.8,
+      "single_core_speed_breakdown": {
+        "strict_cold_unique_qac_1500_wps": 1830.9,
+        "strict_cold_unique_qac_3000_wps": 1731.2,
+        "strict_cold_unique_cls_1500_wps": 3077.2,
+        "corpus_stream_qac_3000_wps": 2625.8,
+        "corpus_stream_cls_3000_wps": 6387.4,
+        "full_67736_wall_seconds": 10.65
+      }
+    },
     "RootformerAnalyzer_v5.5": {
       "total": 50268,
       "predicted": 48007,
@@ -650,10 +697,79 @@
         }
       },
       "single_core_words_per_sec": 123.2
+    },
+    "paired_mcnemar_rf_v56_vs_camel_mle_imlaei": {
+      "true_root": {
+        "both_correct": 22355,
+        "a_only_wins": 23683,
+        "b_only_wins": 777,
+        "both_wrong_or_abstain": 3453,
+        "net_delta_tokens": 22906,
+        "delta_pp": 45.57,
+        "chi2": 21448.86,
+        "mcnemar_p_two_sided": 0.0
+      },
+      "charitable_wildcard": {
+        "both_correct": 41353,
+        "a_only_wins": 4685,
+        "b_only_wins": 3028,
+        "both_wrong_or_abstain": 1202,
+        "net_delta_tokens": 1657,
+        "delta_pp": 3.3,
+        "chi2": 355.55,
+        "mcnemar_p_two_sided": 2.6252599255716023e-79
+      }
     }
   },
   "classical_scholastic_gold": {
     "content_words_17468": {
+      "RootformerAnalyzer_v5.6": {
+        "total": 17468,
+        "predicted": 17407,
+        "abstain": 61,
+        "abstain_pct": 0.35,
+        "true_root_correct": 16606,
+        "true_root_acc_pct": 95.07,
+        "true_gated_prec_pct": 95.4,
+        "true_wrong": 801,
+        "true_qr": 20.73,
+        "wildcard_root_correct": 16606,
+        "wildcard_root_acc_pct": 95.07,
+        "wildcard_gated_prec_pct": 95.4,
+        "wildcard_wrong": 801,
+        "wildcard_qr": 20.73,
+        "by_class": {
+          "sound": {
+            "total": 11802,
+            "true_pct": 97.48,
+            "wildcard_pct": 97.48
+          },
+          "weak_waw_ya": {
+            "total": 4346,
+            "true_pct": 91.76,
+            "wildcard_pct": 91.76
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1338,
+            "true_pct": 83.33,
+            "wildcard_pct": 83.33
+          }
+        },
+        "single_core_words_per_sec": 6387.4,
+        "single_core_speed_breakdown": {
+          "strict_cold_unique_qac_1500_wps": 1830.9,
+          "strict_cold_unique_qac_3000_wps": 1731.2,
+          "strict_cold_unique_cls_1500_wps": 3077.2,
+          "corpus_stream_qac_3000_wps": 2625.8,
+          "corpus_stream_cls_3000_wps": 6387.4,
+          "full_67736_wall_seconds": 10.65
+        }
+      },
       "RootformerAnalyzer_v5.5": {
         "total": 17468,
         "predicted": 17339,
@@ -975,6 +1091,53 @@
       }
     },
     "all_attested_18433": {
+      "RootformerAnalyzer_v5.6": {
+        "total": 18433,
+        "predicted": 17407,
+        "abstain": 1026,
+        "abstain_pct": 5.57,
+        "true_root_correct": 16606,
+        "true_root_acc_pct": 90.09,
+        "true_gated_prec_pct": 95.4,
+        "true_wrong": 801,
+        "true_qr": 20.73,
+        "wildcard_root_correct": 16606,
+        "wildcard_root_acc_pct": 90.09,
+        "wildcard_gated_prec_pct": 95.4,
+        "wildcard_wrong": 801,
+        "wildcard_qr": 20.73,
+        "by_class": {
+          "sound": {
+            "total": 12002,
+            "true_pct": 95.85,
+            "wildcard_pct": 95.85
+          },
+          "weak_waw_ya": {
+            "total": 4562,
+            "true_pct": 87.42,
+            "wildcard_pct": 87.42
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1893,
+            "true_pct": 58.9,
+            "wildcard_pct": 58.9
+          }
+        },
+        "single_core_words_per_sec": 6387.4,
+        "single_core_speed_breakdown": {
+          "strict_cold_unique_qac_1500_wps": 1830.9,
+          "strict_cold_unique_qac_3000_wps": 1731.2,
+          "strict_cold_unique_cls_1500_wps": 3077.2,
+          "corpus_stream_qac_3000_wps": 2625.8,
+          "corpus_stream_cls_3000_wps": 6387.4,
+          "full_67736_wall_seconds": 10.65
+        }
+      },
       "RootformerAnalyzer_v5.5": {
         "total": 18433,
         "predicted": 17339,
@@ -1255,6 +1418,121 @@
         "rootformer": "علا",
         "camel_mle": "نعل"
       }
+    ],
+    "paired_mcnemar_content_17468_rf_v56_vs_camel_mle": {
+      "true_root": {
+        "both_correct": 11936,
+        "a_only_wins": 4670,
+        "b_only_wins": 101,
+        "both_wrong_or_abstain": 761,
+        "net_delta_tokens": 4569,
+        "delta_pp": 26.16,
+        "chi2": 4373.64,
+        "mcnemar_p_two_sided": 0.0
+      },
+      "charitable_wildcard": {
+        "both_correct": 15701,
+        "a_only_wins": 905,
+        "b_only_wins": 283,
+        "both_wrong_or_abstain": 579,
+        "net_delta_tokens": 622,
+        "delta_pp": 3.56,
+        "chi2": 324.61,
+        "mcnemar_p_two_sided": 1.432100311487294e-72
+      }
+    },
+    "v56_fixed_former_v55_misses": [
+      {
+        "word": "ملكوت",
+        "gold": "ملك",
+        "v55": "لكت",
+        "v56": "ملك"
+      },
+      {
+        "word": "التفات",
+        "gold": "لفت",
+        "v55": "فوت",
+        "v56": "لفت"
+      },
+      {
+        "word": "كمال",
+        "gold": "كمل",
+        "v55": "مول",
+        "v56": "كمل"
+      },
+      {
+        "word": "يعالج",
+        "gold": "علج",
+        "v55": null,
+        "v56": "علج"
+      }
+    ],
+    "sample_remaining_v56_misses_vs_camel_wildcard": [
+      {
+        "word": "خاب",
+        "gold": "خيب",
+        "v56": "خبب",
+        "camel_mle": "خ#ب"
+      },
+      {
+        "word": "أقر",
+        "gold": "قر",
+        "v56": "أقر",
+        "camel_mle": "قرر"
+      },
+      {
+        "word": "أوجزت",
+        "gold": "وجز",
+        "v56": "اجز",
+        "camel_mle": "#جز"
+      },
+      {
+        "word": "العي",
+        "gold": "عيي",
+        "v56": "ولع",
+        "camel_mle": "ع##"
+      },
+      {
+        "word": "وفقه",
+        "gold": "فقه",
+        "v56": "وفق",
+        "camel_mle": "فقه"
+      },
+      {
+        "word": "نعلا",
+        "gold": "نعل",
+        "v56": "علا",
+        "camel_mle": "نعل"
+      }
     ]
+  },
+  "benchmark_version": "5.6.0",
+  "v56_speed_single_core_cpu": {
+    "strict_cold_unique_qac_1500_wps": 1830.9,
+    "strict_cold_unique_qac_3000_wps": 1731.2,
+    "strict_cold_unique_cls_1500_wps": 3077.2,
+    "corpus_stream_qac_3000_wps": 2625.8,
+    "corpus_stream_cls_3000_wps": 6387.4,
+    "full_67736_wall_seconds": 10.65
+  },
+  "v56_vs_v55_paired_mcnemar": {
+    "qac_50268": {
+      "v55_ok": 43854,
+      "v56_ok": 46038,
+      "v56_only_wins": 2185,
+      "v55_only_wins": 1,
+      "delta_pp": 4.34,
+      "chi2": 2180.0,
+      "mcnemar_p_two_sided": 0.0
+    },
+    "classical_17468": {
+      "v55_ok": 16496,
+      "v56_ok": 16606,
+      "v56_only_wins": 131,
+      "v55_only_wins": 21,
+      "delta_pp": 0.63,
+      "chi2": 78.16,
+      "mcnemar_p_two_sided": 9.480839755490422e-19
+    }
   }
 }

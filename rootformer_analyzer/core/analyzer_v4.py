@@ -552,13 +552,16 @@ class RootformerAnalyzerV4:
                 'register': 'asl', 'inject': True, 'abstain': False
             }
 
-        # Broken Plurals: مفاعيل (مفاهيم -> فهم), فعائل (مسائل -> سأل, دلائل -> دلل)
-        if len(stem) == 6 and stem.startswith('م') and stem[2] == 'ا' and stem[4] == 'ي':
-            cand = stem[1] + stem[3] + stem[5]
+        # Broken Plurals: مفاعيل (مفاهيم -> فهم, مساكين -> سكن, موازين -> وزن)
+        # Check full pre-enclitic stem when enclitic 'ين' was greedily peeled off مفاعيل ending in ن (e.g. مساكين -> مساك + ين)
+        mafail_cand = (stem + sfx) if (sfx == 'ين' and len(stem) == 4 and stem.startswith('م') and stem[2] == 'ا') else stem
+        mafail_sfx = '' if mafail_cand != stem else sfx
+        if len(mafail_cand) == 6 and mafail_cand.startswith('م') and mafail_cand[2] == 'ا' and mafail_cand[4] == 'ي':
+            cand = mafail_cand[1] + mafail_cand[3] + mafail_cand[5]
             if self.is_attested_root(cand):
                 return {
                     'word': raw, 'clean': clean, 'root': cand, 'wazn': 'مَفَاعِيل',
-                    'prefix': pfx, 'suffix': sfx, 'confidence': 0.96,
+                    'prefix': pfx, 'suffix': mafail_sfx, 'confidence': 0.96,
                     'candidates': [(cand, 0.96, 'broken_plural_mafail')],
                     'tier': 'L6_broken_plural', 'status': 'zahir',
                     'locus': 'broken_plural_mafail', 'competitors': [],
@@ -604,17 +607,20 @@ class RootformerAnalyzerV4:
             'رق': 'ورق', 'شي': 'وشي', 'زن': 'وزن'
         }
         if (len(stem) == 3 and stem.endswith('ة')) or (len(stem) == 2 and sfx in ('ات', 'هم', 'هن', 'كم', 'نا', 'ها', 'ه', 'ك', 'ي')):
-            c12 = stem[:2]
-            if c12 in MITHAL_WAWI_STEMS:
-                cand_root = MITHAL_WAWI_STEMS[c12]
-                return {
-                    'word': raw, 'clean': clean, 'root': cand_root, 'wazn': 'فِعْلَة',
-                    'prefix': pfx, 'suffix': sfx or ('ة' if stem.endswith('ة') else ''), 'confidence': 0.96,
-                    'candidates': [(cand_root, 0.96, 'mithal_wawi_masdar')],
-                    'tier': 'L7_mithal_wawi_masdar', 'status': 'zahir',
-                    'locus': 'mithal_masdar_filah', 'competitors': [],
-                    'register': 'asl', 'inject': True, 'abstain': False
-                }
+            # Guard (Ibn ʿUṣfūr Aṣālat al-Ḥurūf): never peel a 1-letter proclitic off an intact
+            # triliteral noun + ة (e.g. فرقة -> فرق, not ف + رقة -> ورق; بصلة -> بصل; فصلة -> فصل).
+            if not (len(pfx) == 1 and not sfx and len(clean_plain) == 4 and clean_plain.endswith('ة') and self.is_attested_root(clean_plain[:-1])):
+                c12 = stem[:2]
+                if c12 in MITHAL_WAWI_STEMS:
+                    cand_root = MITHAL_WAWI_STEMS[c12]
+                    return {
+                        'word': raw, 'clean': clean, 'root': cand_root, 'wazn': 'فِعْلَة',
+                        'prefix': pfx, 'suffix': sfx or ('ة' if stem.endswith('ة') else ''), 'confidence': 0.96,
+                        'candidates': [(cand_root, 0.96, 'mithal_wawi_masdar')],
+                        'tier': 'L7_mithal_wawi_masdar', 'status': 'zahir',
+                        'locus': 'mithal_masdar_filah', 'competitors': [],
+                        'register': 'asl', 'inject': True, 'abstain': False
+                    }
 
         # -------------------------------------------------------------
         # LAYER 8: Bounded Form X Geminate Engine (Lāmiyat al-Afʿāl)

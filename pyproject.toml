@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rootformer-analyzer"
-version = "5.5.1"
-description = "Sovereign Basran-Andalusian Arabic Morphological, Root & Contextual Sarfi Homograph Engine (Farahidi, Sibawayh, Ibn Jinni, Ibn Usfur, Ibn Malik)"
+version = "5.6.0"
+description = "Sovereign Basran-Andalusian Arabic Morphological, Root, Lemmatizer & Contextual Sarfi Engine (Farahidi, Sibawayh, Ibn Jinni, Ibn Usfur, Ibn Malik)"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"

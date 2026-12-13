@@ -18,6 +18,16 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 TASHKEEL_RE = re.compile(r'[\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED]')
+_TASHKEEL_TRANS = str.maketrans('', '', ''.join(
+    chr(c) for c in (
+        list(range(0x064B, 0x0660))
+        + [0x0670]
+        + list(range(0x06D6, 0x06DD))
+        + list(range(0x06DF, 0x06E9))
+        + list(range(0x06EA, 0x06EE))
+    )
+))
+_NORM_ROOT_TRANS = str.maketrans({'إ': 'ا', 'أ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ء': 'ا', 'ى': 'ي', 'ة': 'ه'})
 
 # Closed particle set to exclude by construction from root lexicon (DSH Turn 232 Q1)
 CLOSED_PARTICLES = frozenset([
@@ -30,15 +40,12 @@ CLOSED_PARTICLES = frozenset([
 def strip_tashkeel(text: str) -> str:
     if not text:
         return ""
-    return TASHKEEL_RE.sub("", text)
+    return text.translate(_TASHKEEL_TRANS)
 
 def norm_root(r: str) -> str:
     if not r:
         return ""
-    r = re.sub(r'[إأآٱء]', 'ا', r)
-    r = re.sub(r'[ىي]', 'ي', r)
-    r = re.sub(r'[ة]', 'ه', r)
-    return r
+    return r.translate(_NORM_ROOT_TRANS)
 
 class LexiconIndex:
     """

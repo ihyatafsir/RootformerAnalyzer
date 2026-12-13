@@ -31,6 +31,15 @@ import re
 LETTERS: Set[str] = set('ابتثجحخدذرزسشصضطظعغفقكلمنهويءأإآؤئ')
 HAMZA_MAP: Dict[str, str] = {'أ': 'ء', 'إ': 'ء', 'آ': 'ء', 'ؤ': 'ء', 'ئ': 'ء'}
 DIAC_RE = re.compile(r'[\u064b-\u0652\u0670\u0640\u06d6-\u06ed]')
+_DIAC_CHARS = ''.join(
+    chr(c) for c in (
+        list(range(0x064B, 0x0653))
+        + [0x0670, 0x0640]
+        + list(range(0x06D6, 0x06EE))
+    )
+)
+_DIAC_TRANS = str.maketrans('', '', _DIAC_CHARS)
+_NORM_TRANS = str.maketrans({**HAMZA_MAP, **{c: None for c in _DIAC_CHARS}})
 
 # :158 The Jawf Hayyiz (حروف الجوف)
 JAWF_LETTERS: Set[str] = set('اوي')
@@ -71,15 +80,14 @@ DHALQ_EXCEPTIONS: Set[str] = {
 
 def strip_diac(text: str) -> str:
     """Strip Arabic short vowels, tanwin, tatweel, and Quranic marks."""
-    return DIAC_RE.sub('', text)
+    return text.translate(_DIAC_TRANS)
 
 
 def normalise(text: str, keep_hamza_carrier: bool = False) -> str:
     """Normalise consonants while preserving radical integrity (D5)."""
-    s = strip_diac(text).strip()
     if keep_hamza_carrier:
-        return s
-    return ''.join(HAMZA_MAP.get(c, c) for c in s)
+        return text.translate(_DIAC_TRANS).strip()
+    return text.translate(_NORM_TRANS).strip()
 
 
 def minimal_building(stem: str) -> str:
@@ -89,7 +97,25 @@ def minimal_building(stem: str) -> str:
 
 def orbit(radicals: str) -> Set[str]:
     """:164 The permutation orbit (Taqalib): n! orders, deduplicated for geminates."""
+    if len(radicals) == 3:
+        a, b, c = radicals[0], radicals[1], radicals[2]
+        return {
+            a + b + c, a + c + b,
+            b + a + c, b + c + a,
+            c + a + b, c + b + a,
+        }
     return {''.join(p) for p in itertools.permutations(radicals)}
+
+
+def _licit_clean(clean: str) -> bool:
+    """Fast boolean check matching licit(clean)[0] for already-stripped strings."""
+    if clean in FOREIGN_LICIT:
+        return True
+    if 'ق' in clean and 'ك' in clean:
+        return False
+    if 'جق' in clean or 'قج' in clean:
+        return False
+    return True
 
 
 def licit(root: str) -> Tuple[bool, str]:
@@ -102,14 +128,14 @@ def licit(root: str) -> Tuple[bool, str]:
         return True, 'foreign-word exception :19594'
 
     # (a) Q+K is forbidden word-wide (:19594)
-    for a, b in BAN_WORDWIDE:
-        if a in clean and b in clean:
-            return False, f'{a}+{b} forbidden word-wide :19594'
+    if 'ق' in clean and 'ك' in clean:
+        return False, 'ق+ك forbidden word-wide :19594'
 
     # (b) J+Q is forbidden strictly when adjacent without separator (:19594)
-    for a, b in BAN_ADJACENT:
-        if (a + b) in clean:
-            return False, f'{a}+{b} adjacent without separator :19594'
+    if 'جق' in clean:
+        return False, 'ج+ق adjacent without separator :19594'
+    if 'قج' in clean:
+        return False, 'ق+ج adjacent without separator :19594'
 
     # (c) Dhalq tendency for quad/quinquiliterals (:74, :85, :86) - WARNING ONLY
     if len(clean) >= 4 and not (set(clean) & DHALQ_LETTERS) and clean not in DHALQ_EXCEPTIONS:
@@ -140,8 +166,7 @@ def calculate_roots(word: str, n: int = 3) -> Set[str]:
 
     # Stage 2: Permutation orbit of surface radicals (always n!)
     for r in orbit(s):
-        is_ok, _ = licit(r)
-        if is_ok:
+        if _licit_clean(r):
             candidates.add(r)
 
     # Stage 3a: QALB -- weak radical in root position branches to underlying waw/ya
@@ -150,8 +175,7 @@ def calculate_roots(word: str, n: int = 3) -> Set[str]:
         for w in alternates:
             branched = s[:i] + w + s[i + 1:]
             for r in orbit(branched):
-                is_ok, _ = licit(r)
-                if is_ok:
+                if _licit_clean(r):
                     candidates.add(r)
 
     # Stage 3b: RESTORATION -- ONLY when surface is DEFICIENT (|s| < n)
@@ -167,8 +191,7 @@ def calculate_roots(word: str, n: int = 3) -> Set[str]:
                 for j, at in enumerate(sorted(pos)):
                     base.insert(at, combo[j])
                 for r in orbit(''.join(base)):
-                    is_ok, _ = licit(r)
-                    if is_ok:
+                    if _licit_clean(r):
                         candidates.add(r)
 
     return candidates

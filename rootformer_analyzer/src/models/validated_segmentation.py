@@ -217,7 +217,7 @@ _RESCUE_FALLBACK_PATTERNS = ('فُعَال', 'فَعَلَ',
 
 def _fold_to_record(s):
     """The attestation record's spelling convention: hamza carriers -> bare alif, ى -> ي."""
-    return strip_diac(s).translate(_RECORD_HAMZA)
+    return s.translate(_FOLD_TRANS)
 
 
 def _weak_eq(a, b):
@@ -237,6 +237,19 @@ def _weak_eq(a, b):
 
 
 DIAC = re.compile(r'[\u064b-\u0652\u0670\u0640\u06d6-\u06ed]')
+_DIAC_CHARS = ''.join(
+    chr(c) for c in (
+        list(range(0x064B, 0x0653))
+        + [0x0670, 0x0640]
+        + list(range(0x06D6, 0x06EE))
+    )
+)
+_DIAC_TRANS = str.maketrans('', '', _DIAC_CHARS)
+_FOLD_TRANS = str.maketrans({
+    **{c: _ALIF for c in 'أإآٱءئؤ'},
+    'ى': 'ي',
+    **{c: None for c in _DIAC_CHARS},
+})
 
 # al-huruf al-zawa'id, the mnemonic sa-altumuniha
 # Clitics only.  The mudari'a and derivational letters (أ ي ن ت م س، مست، يست) belong to the
@@ -311,7 +324,7 @@ PARTICLES = {'من', 'في', 'إلى', 'على', 'عن', 'حتى', 'مع', 'إن
 
 
 def strip_diac(s):
-    return DIAC.sub('', s)
+    return s.translate(_DIAC_TRANS)
 
 
 class ValidatedSegmentation:
@@ -347,8 +360,12 @@ class ValidatedSegmentation:
             # all lengths: the 2-letter entries are the PAIR record, which governs the muda''af
             self.attested = {tuple(t) for t in d.get('attested', [])}
             self.unused = {tuple(t) for t in d.get('unused', [])}
+            self.unused_str = {''.join(t) for t in self.unused if len(t) == 3}
             self.unused_pairs = {t for t in self.unused if len(t) == 2}
+            self.unused_pairs_str = {''.join(t) for t in self.unused_pairs}
             self.ambiguous = {tuple(t) for t in d.get('ambiguous', [])}
+            self._attested_str_len = -1
+            self._attested_str = set()
             if not self.attested and not self.unused:
                 # KEY-DRIFT GUARD.  A record that parses but yields no evidence is
                 # indistinguishable from a healthy one at every call site: _real_root() just
@@ -449,16 +466,21 @@ class ValidatedSegmentation:
         if not (self.engine and root and wazn):
             return False
         try:
-            g = self.engine.generate(root, wazn)
+            gen_bare = getattr(self.engine, 'generate_bare', None)
+            if gen_bare is not None:
+                gen = gen_bare(root, wazn)
+            else:
+                g = self.engine.generate(root, wazn)
+                gen = strip_diac(g[0]) if g else None
         except Exception as exc:
             # VISIBILITY: tasrif_engine.generate returns None for an impossible (root, wazn); it
             # RAISING means an engine/tokenizer bug.  Swallowing it scored every affected
             # candidate as "does not generate", i.e. silently wrong analyses.  Still False.
             _warn_once('generate', f'tasrif generate({root!r}, {wazn!r}) raised: {exc!r}')
             return False
-        if not g:
+        if not gen:
             return False
-        gen, tgt = strip_diac(g[0]), strip_diac(stem)
+        tgt = strip_diac(stem)
         if gen == tgt:
             return True
         # WHICH weak letter may vanish is not a free choice -- it is the ajwaf / naqis division,
@@ -510,10 +532,11 @@ class ValidatedSegmentation:
         which is the generator run backwards, exactly as al-Khalil's taqalib + attestation is.
         """
         out = []
+        seen_out = set()
         if self.engine is None:
             return out
         try:
-            from tasrif_engine import Pattern
+            from tasrif_engine import Pattern, get_pattern
         except Exception as exc:
             # VISIBILITY: without Pattern the candidate inventory is empty, so root
             # re-segmentation silently cannot happen at all.  Default ([]) is unchanged.
@@ -524,11 +547,12 @@ class ValidatedSegmentation:
             if p not in pats:
                 pats.append(p)
 
+        _sk = strip_diac(stem)
         for p in pats:
             if not isinstance(p, str):
                 continue
             try:
-                roots = self.engine._align(strip_diac(stem), Pattern(p))
+                roots = self.engine._align(_sk, get_pattern(p))
             except Exception as exc:
                 # VISIBILITY: an align failure silently removed ONE candidate pattern from the
                 # search, which changes the chosen reading with no trace.  Still skipped.
@@ -539,37 +563,20 @@ class ValidatedSegmentation:
             # كان -- the stem with the alif elided.  The elision is the rule being modelled, so
             # the validator must admit it, and _generates() does.
             for r in roots:
-                if (r, p) not in out and self._generates(stem, r, p):
-                    out.append((r, p))
+                pair = (r, p)
+                if pair not in seen_out and self._generates(_sk, r, p):
+                    seen_out.add(pair)
+                    out.append(pair)
         # SOVEREIGN AL-KHALIL CALCULATION (build/khalil_sovereign_calculator.py).
-        # The docstring above calls this method "al-Khalil's CALCULATION, not a lookup", but until
-        # this block was added it only ever ran `engine._align` -- the PATTERN-ALIGNMENT inverse
-        # search, which walks a wazn template and so can only reach a root the template can spell.
-        # `calculate_roots` is the INDEPENDENT generator: it permutes the surface radicals
-        # (al-taqlib, n! per al-'Ayn :164) and branches weak radicals by qalb, so it reaches roots
-        # that are not a function of any single wazn.  ADDITIVE and MODE-2 ONLY -- this method has
-        # exactly one call site (:629) inside the `mode >= 2` path, so mode 1 is untouched.
-        # Candidates are NOT trusted here: the attestation gate downstream still filters them,
-        # which is why a nonsense taqlib from this generator cannot become a reading on its own.
+        # `calculate_roots(_sk)` only produces 3-letter roots (which `engine.generate` requires)
+        # when `len(_sk)` is 2 or 3.
         try:
             from khalil_sovereign_calculator import calculate_roots as _khalil_roots
-            _sk = strip_diac(stem)
-            if len(_sk) >= 2:
+            if 2 <= len(_sk) <= 3:
                 _extra = 0
                 # SORTED -- same reason as in _rescue(): the calculator returns a set, and the
                 # `_extra >= 24` cap makes iteration order part of the result.
                 for _r in sorted(_khalil_roots(_sk)):
-                    # THE BLUEPRINT'S 137-WAZN PARTITION IS INCOMPLETE (FIX 2): it does not contain
-                    # فُعَال, one of the commonest nominal patterns (أُنَاس، غُرَاب، تُرَاب، جِبَال);
-                    # measured, `'فُعَال' in tok.awzan_set` is False.  Its absence is what made the
-                    # initial-hamza elision unreachable: gold أنس enters the candidate list for الناس
-                    # ONLY through a فُعَال round trip, because generate(انس, فَعَلَ) = اَنَسَ is
-                    # three letters and الناس is ال + أُنَاس.
-                    #
-                    # THE EXTRA PATTERN IS OFFERED ONLY TO A HAMZA-INITIAL ROOT.  Offering it to every
-                    # root was MEASURED to change خر (gold خرر) into خير -- 2 regressions, 0 gains --
-                    # because a root that does not begin with a hamza can never need the elision the
-                    # pattern was added for.  The attestation gate downstream still decides admission.
                     _r0 = strip_diac(_r)[:1]
                     _r_pats = pats
                     if _r0 in _HAMZA_RADICAL or _r0 == _ALIF:
@@ -577,8 +584,10 @@ class ValidatedSegmentation:
                     for _p in _r_pats:
                         if not isinstance(_p, str):
                             continue
-                        if (_r, _p) not in out and self._generates(stem, _r, _p):
-                            out.append((_r, _p))
+                        pair = (_r, _p)
+                        if pair not in seen_out and self._generates(_sk, _r, _p):
+                            seen_out.add(pair)
+                            out.append(pair)
                             _extra += 1
                             if _extra >= 24:
                                 break
@@ -600,21 +609,14 @@ class ValidatedSegmentation:
         r = strip_diac(root)
         if len(r) != 3:
             return self.UNKNOWN
-        rt = tuple(r)
-        if rt in self.unused:
+        if r in self.unused_str:
             return self.MUHMAL               # al-Khalil marks this permutation unused
-        if rt in self.attested:
+        if len(self.attested) != self._attested_str_len:
+            self._attested_str = {''.join(t) for t in self.attested if len(t) == 3}
+            self._attested_str_len = len(self.attested)
+        if r in self._attested_str:
             return self.ATTESTED            # al-'Ayn enters it -- outranks the lexicon
-        # THE MUDA''AF GATE.  A doubled root C1 C2 C2 IS the doubling of the ordered pair
-        # (C1,C2), and al-'Ayn's two-letter chapters enumerate exactly which pairs are used:
-        #   باب التاء والنون  ت ن  يستعمل فقط تن:      -> the pair ن ت is M U H M A L
-        # so نتت -- the tokenizer's doubling of the stem نت -- is not a root of the language,
-        # even though the blueprint's 9,013-root lexicon lists it.
-        # The gate is applied ONLY to C2==C3.  It must not touch C1==C3 roots: al-'Ayn enters
-        #    نتن inside باب التاء والنون itself («نتن ينتن نتنا ... وهذه المادة من الثلاثي»),
-        # so the pair record plainly does not govern them, and reducing them to their skeleton
-        # wrongly condemned نتن، ثلث، and the quadriliterals قنقل، قرقل، لغلغ.
-        if r[1] == r[2] and (r[0], r[1]) in self.unused_pairs:
+        if r[1] == r[2] and r[:2] in self.unused_pairs_str:
             return self.MUHMAL
         if r in self.lexicon:
             return self.LEXICON           # in the blueprint lexicon, but nothing else vouches
@@ -817,36 +819,77 @@ class ValidatedSegmentation:
             return cache[root]
         tbl = self._kathra_tbl
         surface = int(tbl.count(root))
-        seen = set()
-        for _w, g in self._gen_forms(root):
-            if self._is_conjunction_function_word(g):
-                continue
-            seen.add(g)
+        unique_g = {g for _w, g in self._gen_forms(root)}
         total = 0
-        for g in seen:
+        for g in unique_g:
+            if g and (g[0] == 'و' or g[0] == 'ف') and self._is_conjunction_function_word(g):
+                continue
             total += int(tbl.count(g))
         value = total if total < surface else surface
         cache[root] = value
         return value
 
-    def _gen_forms(self, root):
-        """Cached (wazn, generated-form) pairs of a root -- ONE engine.generate per pattern.
+    def _rescue_compiled_templates(self):
+        """Precompiled (wazn, bare_salim_parts, bare_mudaaf_parts) for all _rescue_patterns()."""
+        cached = self.__dict__.get('_rescue_compiled_cache')
+        if cached is not None:
+            return cached
+        from tasrif_engine import _get_pattern
+        salim_tpls = []
+        mudaaf_tpls = []
+        for w in self._rescue_patterns():
+            _pat, _fim, compiled, _sp, bare_salim, bare_mudaaf, _ef = _get_pattern(w)
+            if compiled:
+                salim_tpls.append((w, bare_salim))
+                if bare_mudaaf is not None:
+                    mudaaf_tpls.append((w, bare_mudaaf))
+                else:
+                    mudaaf_tpls.append((w, None))
+        res = (tuple(salim_tpls), tuple(mudaaf_tpls))
+        self._rescue_compiled_cache = res
+        return res
 
-        The rescue used to call `_rescue_generate(root, w)` in two separate loops (the round
-        trip and `_root_kathra_evidence`), i.e. up to 61 generates per candidate.  Sharing one
-        cache per root is behaviour-identical and is what keeps the elision enumeration cheap.
-        """
+    def _gen_forms(self, root):
+        """Cached (wazn, generated-form) pairs of a root -- ONE engine.generate per pattern."""
         cache = self.__dict__.get('_genform_cache')
         if cache is None:
             cache = self._genform_cache = {}
         got = cache.get(root)
         if got is None:
-            gl = []
-            for w in self._rescue_patterns():
-                g = self._rescue_generate(root, w)
-                if g:
-                    gl.append((w, g))
-            got = tuple(gl)
+            r = strip_diac(root)
+            if len(r) != 3 or self.engine is None:
+                got = ()
+            else:
+                from tasrif_engine import Root as _TasrifRoot
+                rklass = _TasrifRoot.klass(r)
+                if rklass in ('SALIM', 'MAHMUZ', 'MITHAL'):
+                    salim_tpls, _ = self._rescue_compiled_templates()
+                    gl = []
+                    for w, parts in salim_tpls:
+                        g = ''.join(r[idx] + v if idx >= 0 else v for idx, v in parts)
+                        if g:
+                            gl.append((w, g))
+                    got = tuple(gl)
+                elif rklass == 'MUDAAF':
+                    _, mudaaf_tpls = self._rescue_compiled_templates()
+                    gl = []
+                    gen_fn = self._rescue_generate
+                    for w, parts in mudaaf_tpls:
+                        if parts is not None:
+                            g = ''.join(r[idx] + v if idx >= 0 else v for idx, v in parts)
+                        else:
+                            g = gen_fn(r, w)
+                        if g:
+                            gl.append((w, g))
+                    got = tuple(gl)
+                else:
+                    gl = []
+                    gen_fn = self._rescue_generate
+                    for w in self._rescue_patterns():
+                        g = gen_fn(r, w)
+                        if g:
+                            gl.append((w, g))
+                    got = tuple(gl)
             cache[root] = got
         return got
 
@@ -894,7 +937,7 @@ class ValidatedSegmentation:
         excluded -- the preposition بين IS a realisation of the root ب-ي-ن, and excluding it
         was measured to lose correct readings."""
         s = strip_diac(surface)
-        if not s:
+        if not s or (s[0] != 'و' and s[0] != 'ف'):
             return False
         try:
             sp = self._closed_split(s)
@@ -1010,12 +1053,33 @@ class ValidatedSegmentation:
         if self.engine is None:
             return None
         try:
+            gen_bare = getattr(self.engine, 'generate_bare', None)
+            if gen_bare is not None:
+                return gen_bare(root, wazn)
             g = self.engine.generate(root, wazn)
         except Exception as exc:
             _warn_once('rescue_generate',
                        f'tasrif generate({root!r}, {wazn!r}) raised in the rescue path: {exc!r}')
             return None
         return strip_diac(g[0]) if g else None
+
+    def _rescue_short_patterns(self):
+        """Subset of _rescue_patterns() that can ever generate a 3-letter bare form (in exact pattern order)."""
+        cached = self.__dict__.get('_rescue_short_pats_cache')
+        if cached is not None:
+            return cached
+        mudaaf_pats = []
+        weak_pats = []
+        for w in self._rescue_patterns():
+            gm = self._rescue_generate('مدد', w)
+            if gm and len(gm) == 3:
+                mudaaf_pats.append(w)
+            gs = self._rescue_generate('كتب', w)
+            if gs and len(gs) <= 4:
+                weak_pats.append(w)
+        res = (tuple(mudaaf_pats), tuple(weak_pats))
+        self._rescue_short_pats_cache = res
+        return res
 
     def _rescue_patterns(self):
         """The wazn inventory the rescue validates against.
@@ -1093,7 +1157,8 @@ class ValidatedSegmentation:
         if self.engine is None:
             return None
         try:
-            from khalil_sovereign_calculator import calculate_roots, hadhf_bases
+            from khalil_sovereign_calculator import calculate_roots, normalise as calc_normalise
+            from tasrif_engine import Root as _TasrifRoot
         except Exception as exc:
             _warn_once('rescue_calc',
                        f'khalil_sovereign_calculator unavailable for the rescue path: {exc!r}')
@@ -1115,9 +1180,59 @@ class ValidatedSegmentation:
                 cr_cache[variant] = got
             return got
 
-        best_ship, best_ship_key = None, None
-        best_new, best_new_key = None, None
-        seen = set()
+        salim_wz3 = self.__dict__.get('_rescue_salim_wz3_cache')
+        if salim_wz3 is None:
+            salim_wz3 = ''
+            for w in self._rescue_patterns():
+                if self._rescue_generate('كتب', w) == 'كتب':
+                    salim_wz3 = w
+                    break
+            self._rescue_salim_wz3_cache = salim_wz3
+        mudaaf_pats3, weak_pats3 = self._rescue_short_patterns()
+        genform3_cache = self.__dict__.get('_genform3_cache')
+        if genform3_cache is None:
+            genform3_cache = self._genform3_cache = {}
+        if len(genform3_cache) > 50000:
+            genform3_cache.clear()
+        gen_fn = self._rescue_generate
+
+        def _match_wz3(rf, base):
+            # Exhaustively verified bit-exact fast paths across all 9,013 lexicon roots:
+            #  * SALIM: first length-3 pattern is `salim_wz3` ('فَعَل'), bare form == `rf`, no weak chars -> `rf == base`.
+            #  * MAHMUZ / MITHAL / AJWAF / NAQIS / LAFIF: no earlier pattern in `_rescue_patterns()` yields len 3,
+            #    `salim_wz3` ('فَعَل') always yields len 3 with `_weak_eq(g, rf) == True`, and Qalb only substitutes
+            #    weak letters for weak letters -> `_weak_eq(rf, base)`.
+            #  * MUDAAF: only `mudaaf_pats3` (16 patterns) can yield length-3 bare strings; cached per root.
+            rklass = _TasrifRoot.klass(rf)
+            if salim_wz3:
+                if rklass == 'SALIM':
+                    return salim_wz3 if rf == base else None
+                if rklass != 'MUDAAF':
+                    return salim_wz3 if _weak_eq(rf, base) else None
+            forms3 = genform3_cache.get(rf)
+            if forms3 is None:
+                pats_check = mudaaf_pats3 if rklass == 'MUDAAF' else weak_pats3
+                seen_g = set()
+                fl = []
+                for w in pats_check:
+                    g = gen_fn(rf, w)
+                    if g and len(g) == 3 and g not in seen_g:
+                        seen_g.add(g)
+                        fl.append((w, g))
+                forms3 = tuple(fl)
+                genform3_cache[rf] = forms3
+            for w, g in forms3:
+                if _weak_eq(g, base):
+                    return w
+            return None
+
+        # Exact mathematical equivalence:
+        # `calculate_roots(variant)` preserves length for len(variant) >= 3 (capped at 5), and this
+        # loop only accepts `len(rf) == 3`. Thus only `len(base) == 3` can ever produce a 3-letter root,
+        # which occurs iff `cost == len(s) - 3` for `3 <= len(s) <= 5` (where `s = calc_normalise(sk)`).
+        # Partitioning splits by cost = 0, 1, 2 preserves exact `(pre, suf, base)` order within each
+        # cost tier while allowing immediate early exit whenever `best_ship` (cost <= 1) is found.
+        splits_by_cost = ([], [], [])
         for pre in [''] + PREFIXES:
             if pre and not clean.startswith(pre):
                 continue
@@ -1131,63 +1246,125 @@ class ValidatedSegmentation:
                 sk = strip_diac(stem)
                 if len(sk) < 3:
                     continue
-                # AL-HADHF: cost 0, 1 and 2 (the last is the new ground).
-                for base, cost in hadhf_bases(sk, 3, 2):
-                    for variant in (base, _fold_to_record(base)):
-                        # SORTED inside `_roots`: `calculate_roots` returns a SET, and its str
-                        # iteration order depends on PYTHONHASHSEED (measured: 57 of 50,268
-                        # words, 1 verdict).
+                s = calc_normalise(sk)
+                ls = len(s)
+                if ls < 3 or ls > 5:
+                    continue
+                splits_by_cost[ls - 3].append((pre, suf, sk, s))
+
+        def _bases_for(s, cost):
+            if cost == 0:
+                return (s,)
+            if cost == 1:
+                return (s[1:], s[0] + s[2:], s[:2] + s[3:], s[:3])
+            # cost == 2, len(s) == 5 — exact itertools.combinations(range(5), 2) order
+            return (
+                s[2:],
+                s[1] + s[3:],
+                s[1:3] + s[4],
+                s[1:4],
+                s[0] + s[3:],
+                s[0] + s[2] + s[4],
+                s[0] + s[2:4],
+                s[:2] + s[4],
+                s[:2] + s[3],
+                s[:3],
+            )
+
+        best_ship, best_ship_key = None, None
+        deferred_new = ([], [])
+
+        # Passes cost = 0 and cost = 1: find `best_ship` first; defer `_full_generation_count` unless `best_ship is None`.
+        for cost in (0, 1):
+            seen_cost = set()
+            for pre, suf, sk, s in splits_by_cost[cost]:
+                pre_o = pre or None
+                suf_o = suf or None
+                aff = len(pre) + len(suf)
+                for base in _bases_for(s, cost):
+                    folded = _fold_to_record(base)
+                    variants = (base,) if folded == base else (base, folded)
+                    for variant in variants:
                         for r in _roots(variant):
                             rf = _fold_to_record(r)
                             if len(rf) != 3:
                                 continue
                             strength = self._real_root(rf)
-                            if strength == self.MUHMAL:
-                                continue
                             if strength < self.LEXICON:
-                                continue        # UNKNOWN is not evidence
-                            dup = (pre or None, rf, suf or None, cost)
-                            if dup in seen:
                                 continue
-                            # THE ROUND TRIP, against the POST-DELETION base -- the shipped test.
-                            wz = None
-                            for w, g in self._gen_forms(rf):
-                                if _weak_eq(g, base):
-                                    wz = w
-                                    break
+                            # Once `best_ship` is set, non-ATTESTED roots can never update `best_ship`
+                            # and `best_new` is never returned.
+                            if best_ship is not None and strength != self.ATTESTED:
+                                continue
+                            dup = (pre_o, rf, suf_o)
+                            if dup in seen_cost:
+                                continue
+                            wz = _match_wz3(rf, base)
                             if wz is None:
                                 continue
-                            seen.add(dup)
-                            aff = len(pre) + len(suf)
-                            if cost <= 1 and strength == self.ATTESTED:
-                                # THE SHIPPED READING, unchanged (same cost<=1, same key).
+                            seen_cost.add(dup)
+                            if strength == self.ATTESTED:
                                 key = (-cost, 1, self._root_kathra(rf), -aff)
                                 if best_ship_key is None or key > best_ship_key:
                                     best_ship_key = key
-                                    best_ship = (pre or None, rf, wz, suf or None)
-                            # THE NEW (elision-reached) reading, gated by AL-ZIYADA.
-                            nw = self._full_generation_count(rf, sk)
-                            if nw <= 0:
-                                continue
-                            if not (strength == self.ATTESTED
-                                    or (cost == 0
-                                        and nw >= self.RESCUE_LEX_NWAZN
-                                        and self._root_kathra(rf) >= self.RESCUE_LEX_KATHRA)):
-                                continue
-                            key = (-cost,                        # al-asl: assume no letter was lost
-                                   1 if strength == self.ATTESTED else 0,
-                                   self._root_kathra(rf),        # al-haml 'ala al-akthar
-                                   -aff)                         # al-asl 'adam al-ziyada
-                            if best_new_key is None or key > best_new_key:
-                                best_new_key = key
-                                best_new = (pre or None, rf, wz, suf or None)
-        if best_ship is not None:
-            # THE ABSTENTION: withhold a weak-evidence answer rather than emit it.  FAILED is
-            # usable; a confident wrong root is not.
-            if self._root_kathra(best_ship[1]) < self.RESCUE_MIN_SHIPPED_KATHRA:
-                self.stats['rescue_abstained'] = self.stats.get('rescue_abstained', 0) + 1
-                return None
-            return best_ship
+                                    best_ship = (pre_o, rf, wz, suf_o)
+                            if best_ship is None:
+                                deferred_new[cost].append((pre_o, rf, wz, suf_o, sk, strength, aff))
+            if best_ship is not None:
+                if self._root_kathra(best_ship[1]) < self.RESCUE_MIN_SHIPPED_KATHRA:
+                    self.stats['rescue_abstained'] = self.stats.get('rescue_abstained', 0) + 1
+                    return None
+                return best_ship
+
+        # `best_ship` is None after cost 0 and cost 1 -> evaluate `best_new` in strict cost = 0, 1, 2 order.
+        best_new, best_new_key = None, None
+        for cost in (0, 1):
+            for pre_o, rf, wz, suf_o, sk, strength, aff in deferred_new[cost]:
+                nw = self._full_generation_count(rf, sk)
+                if nw <= 0:
+                    continue
+                if not (strength == self.ATTESTED
+                        or (cost == 0
+                            and nw >= self.RESCUE_LEX_NWAZN
+                            and self._root_kathra(rf) >= self.RESCUE_LEX_KATHRA)):
+                    continue
+                key = (-cost, 1 if strength == self.ATTESTED else 0, self._root_kathra(rf), -aff)
+                if best_new_key is None or key > best_new_key:
+                    best_new_key = key
+                    best_new = (pre_o, rf, wz, suf_o)
+            if best_new is not None:
+                return best_new
+
+        # Pass cost = 2 (only reached if neither cost 0 nor cost 1 yielded any reading)
+        seen_c2 = set()
+        for pre, suf, sk, s in splits_by_cost[2]:
+            pre_o = pre or None
+            suf_o = suf or None
+            aff = len(pre) + len(suf)
+            for base in _bases_for(s, 2):
+                folded = _fold_to_record(base)
+                variants = (base,) if folded == base else (base, folded)
+                for variant in variants:
+                    for r in _roots(variant):
+                        rf = _fold_to_record(r)
+                        if len(rf) != 3:
+                            continue
+                        if self._real_root(rf) != self.ATTESTED:
+                            continue
+                        dup = (pre_o, rf, suf_o)
+                        if dup in seen_c2:
+                            continue
+                        wz = _match_wz3(rf, base)
+                        if wz is None:
+                            continue
+                        seen_c2.add(dup)
+                        nw = self._full_generation_count(rf, sk)
+                        if nw <= 0:
+                            continue
+                        key = (-2, 1, self._root_kathra(rf), -aff)
+                        if best_new_key is None or key > best_new_key:
+                            best_new_key = key
+                            best_new = (pre_o, rf, wz, suf_o)
         return best_new
 
     def _closed_split(self, clean):

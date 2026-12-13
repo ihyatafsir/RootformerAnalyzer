@@ -1,0 +1,141 @@
+{
+  "version": "5.6.0",
+  "speed_single_core_cpu": {
+    "strict_cold_unique_qac_1500_wps": 1830.9,
+    "strict_cold_unique_qac_3000_wps": 1731.2,
+    "strict_cold_unique_cls_1500_wps": 3077.2,
+    "corpus_stream_qac_3000_wps": 2625.8,
+    "corpus_stream_cls_3000_wps": 6387.4,
+    "full_67736_wall_seconds": 10.65
+  },
+  "suite1_qac_50268": {
+    "n": 50268,
+    "v55_ok": 43854,
+    "v55_acc": 87.24,
+    "v56_ok": 46038,
+    "v56_acc": 91.59,
+    "delta_pp": 4.34,
+    "abstain": 812,
+    "wrong": 3418,
+    "gated_precision": 93.09,
+    "quality_ratio": 13.47,
+    "mcnemar_wins": 2185,
+    "mcnemar_losses": 1,
+    "mcnemar_chi2": 2180.0,
+    "mcnemar_p": 0.0,
+    "by_class": {
+      "sound": {
+        "n": 20999,
+        "v55_acc": 92.58,
+        "v56_acc": 96.46
+      },
+      "weak_waw_ya": {
+        "n": 18207,
+        "v55_acc": 78.57,
+        "v56_acc": 84.57
+      },
+      "hamzated": {
+        "n": 10223,
+        "v55_acc": 88.52,
+        "v56_acc": 92.61
+      },
+      "geminate": {
+        "n": 4845,
+        "v55_acc": 89.68,
+        "v56_acc": 91.52
+      }
+    },
+    "top_losses": [
+      [
+        [
+          "فدية",
+          "ودي",
+          "فدد",
+          "ودي"
+        ],
+        1
+      ]
+    ]
+  },
+  "suite2_classical_17468": {
+    "n": 17468,
+    "v55_ok": 16496,
+    "v55_acc": 94.44,
+    "v56_ok": 16606,
+    "v56_acc": 95.07,
+    "delta_pp": 0.63,
+    "abstain": 61,
+    "wrong": 801,
+    "gated_precision": 95.4,
+    "quality_ratio": 20.73,
+    "mcnemar_wins": 131,
+    "mcnemar_losses": 21,
+    "mcnemar_chi2": 78.16,
+    "mcnemar_p": 9.480839755490422e-19,
+    "by_class": {
+      "sound": {
+        "n": 11764,
+        "v55_acc": 97.26,
+        "v56_acc": 97.76
+      },
+      "weak_waw_ya": {
+        "n": 4346,
+        "v55_acc": 90.34,
+        "v56_acc": 91.76
+      },
+      "hamzated": {
+        "n": 38,
+        "v55_acc": 7.89,
+        "v56_acc": 7.89
+      },
+      "geminate": {
+        "n": 1338,
+        "v55_acc": 84.16,
+        "v56_acc": 83.33
+      }
+    },
+    "top_losses": [
+      [
+        [
+          "كن",
+          "كنن",
+          "كون",
+          "كنن"
+        ],
+        13
+      ],
+      [
+        [
+          "وقل",
+          "وقل",
+          "قول",
+          "وقل"
+        ],
+        6
+      ],
+      [
+        [
+          "التماس",
+          "مسس",
+          "لمس",
+          "مسس"
+        ],
+        1
+      ],
+      [
+        [
+          "تك",
+          "تكك",
+          "كون",
+          "تكك"
+        ],
+        1
+      ]
+    ]
+  },
+  "suite3_sarfi_24": {
+    "direct_ok": 24,
+    "analyze_sentence_ok": 24,
+    "total": 24
+  }
+}

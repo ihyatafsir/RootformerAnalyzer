@@ -845,7 +845,7 @@ V5_LAFIF_AND_NAQIS_STEMS: Dict[str, Tuple[str, str]] = {
     "انتهى": ("نهي", "اِفْتَعَلَ"), "ينتهي": ("نهي", "يَفْتَعِلُ"), "انتهاء": ("نهي", "اِفْتِعَال"), "منتهى": ("نهي", "مُفْتَعًى"), "متناهي": ("نهي", "مُتَفَاعِي"), "نهى": ("نهي", "فَعَلَ"), "ينهى": ("نهي", "يَفْعَى"),
     "انتفى": ("نفي", "اِفْتَعَلَ"), "ينتفي": ("نفي", "يَفْتَعِلُ"), "انتفاء": ("نفي", "اِفْتِعَال"), "إنتفاء": ("نفي", "اِفْتِعَال"), "نفى": ("نفي", "فَعَلَ"), "ينفي": ("نفي", "يَفْعِي"),
     "ابتغى": ("بغي", "اِفْتَعَلَ"), "يبتغي": ("بغي", "يَفْتَعِلُ"), "ابتغاء": ("بغي", "اِفْتِعَال"), "ينبغي": ("بغي", "يَنْفَعِلُ"), "بغى": ("بغي", "فَعَلَ"), "بغي": ("بغي", "فَعْل"),
-    "ادعى": ("دعو", "اِفْتَعَلَ"), "يدعي": ("دعو", "يَفْتَعِلُ"), "ادعاء": ("دعو", "اِفْتِعَال"), "مدعي": ("دعو", "مُفْتَعِي"),
+    "ادعى": ("دعو", "اِفْتَعَلَ"), "يدعي": ("دعو", "يَفْتَعِلُ"), "تدعي": ("دعو", "تَفْتَعِلُ"), "ندعي": ("دعو", "نَفْتَعِلُ"), "أدعي": ("دعو", "أَفْتَعِلُ"), "ادعاء": ("دعو", "اِفْتِعَال"), "مدعي": ("دعو", "مُفْتَعِي"),
     "تمنى": ("مني", "تَفَعَّلَ"), "يتمنى": ("مني", "يَتَفَعَّلُ"), "تمني": ("مني", "تَفَعِّي"), "أمنية": ("مني", "أُفْعُولَة"), "أماني": ("مني", "أَفَاعِيل"),
     "تسمى": ("سمو", "تَفَعَّلَ"), "يتسمى": ("سمو", "يَتَفَعَّلُ"), "مسمى": ("سمو", "مُفَعًّى"), "اسم": ("سمو", "اِفْع"), "أسماء": ("سمو", "أَفْعَال"), "سما": ("سمو", "فَعَلَ"), "يسمو": ("سمو", "يَفْعُو"),
     "تعدى": ("عدو", "تَفَعَّلَ"), "يتعدى": ("عدو", "يَتَفَعَّلُ"), "متعدي": ("عدو", "مُتَفَعِّي"),
@@ -991,6 +991,17 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
         self.uthmani_strip_re = re.compile(
             r"[\u0610-\u061a\u064b-\u065f\u0670\u0640\u06d6-\u06ed]"
         )
+        self._vow_strip_trans = str.maketrans("", "", "".join(
+            chr(c) for c in (
+                list(range(0x0610, 0x061B))
+                + list(range(0x064B, 0x0660))
+                + [0x0640]
+                + list(range(0x06D6, 0x06EE))
+            )
+        ))
+        self._re_ya_before_diac = re.compile(r"\u0649(?=[\u064b-\u0652\u06df\u06e6ء])")
+        self._re_dagger_collapse = re.compile(r"([ىا])([\u064b-\u065f]*)\u0670")
+        self._re_init_hamza_alif = re.compile(r"^(ال|وال|فال|بال|كال|ولل|فلل|لل|[وفبلكأ])?ءا")
 
     def clean_uthmani(self, raw: str) -> Tuple[str, str]:
         """
@@ -1001,46 +1012,59 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
         """
         s = raw.replace("ٱ", "ا").replace("ـٔ", "ء")
         # Uthmānī dotless yāʾ (`ى` \u0649) representing standard `ي` (\u064a):
-        # 1) preceded by kasra (`ـِى` -> `ـِي`)
-        s = re.sub(r"\u0650\u0649", "\u0650ي", s)
-        # 2) followed by a vowel, sukūn, shadda, small yāʾ, or hamza (`ىَ / ىُ / ىِ / ىْ / ىّ / ىۦ / ىء`)
-        s = re.sub(r"\u0649(?=[\u064b-\u0652\u06df\u06e6ء])", "ي", s)
-        # 3) Collapse dagger alif over/after alif maqṣūrah `ىٰ` or `اٰ` so `هدىٰ -> هدى` (never `هدىا`)
-        s = re.sub(r"([ىا])([\u064b-\u065f]*)\u0670", r"\1\2", s)
+        if "\u0649" in s:
+            if "\u0650\u0649" in s:
+                s = s.replace("\u0650\u0649", "\u0650ي")
+            s = self._re_ya_before_diac.sub("ي", s)
+        # Collapse dagger alif over/after alif maqṣūrah `ىٰ` or `اٰ` so `هدىٰ -> هدى` (never `هدىا`)
+        has_dagger = "\u0670" in s
+        if has_dagger and ("ى" in s or "ا" in s):
+            s = self._re_dagger_collapse.sub(r"\1\2", s)
         # Strip all vowel/cantillation marks except dagger alif first
-        s_no_vow = re.sub(r"[\u0610-\u061a\u064b-\u065f\u0640\u06d6-\u06ed]", "", s)
-        # Normalize Uthmānī detached/seat hamza orthography (`ءا -> آ`, `سءل -> سأل`, `سيءات -> سيئات`, `رءا -> رأى`)
-        for src_u, dst_u in (
-            ("ءا", "آ"),
-            ("سءل", "سأل"),
-            ("يسءل", "يسأل"),
-            ("تسءل", "تسأل"),
-            ("سيءات", "سيئات"),
-            ("سيءة", "سيئة"),
-            ("خطيءات", "خطيئات"),
-            ("خطيءة", "خطيئة"),
-            ("رءا", "رأى"),
-            ("رءي", "رأي"),
-            ("يستهزءون", "يستهزئون"),
-            ("مستهزءون", "مستهزئون"),
-            ("الءن", "الآن"),
-            ("الءان", "الآن"),
-            ("شءن", "شأن"),
-            ("ملء", "ملأ"),
-            ("متكءين", "متكئين"),
-            ("متكءون", "متكئون"),
-            ("الأفءدة", "الأفئدة"),
-            ("افءدة", "أفئدة"),
-            ("أفءدة", "أفئدة"),
-            ("فءاد", "فؤاد"),
-            ("الفءاد", "الفؤاد"),
-            ("يءوده", "يؤوده"),
-            ("مءصد", "مؤصد"),
-            ("بءس", "بئس"),
-        ):
-            s_no_vow = s_no_vow.replace(src_u, dst_u)
-        clean_dagger = s_no_vow.replace("\u0670", "ا").strip()
-        clean_bare = s_no_vow.replace("\u0670", "").strip()
+        s_no_vow = s.translate(self._vow_strip_trans)
+        # Normalize Uthmānī detached/seat hamza orthography BEFORE general stem-initial `ءا -> آ`
+        # so accusative tanwīn (`سوءا`), plurals (`سيءات`), and `رءا` are never corrupted into `سوآ`/`سيآت`/`رآ`.
+        if "ء" in s_no_vow:
+            for src_u, dst_u in (
+                ("سءل", "سأل"),
+                ("يسءل", "يسأل"),
+                ("تسءل", "تسأل"),
+                ("أسءل", "أسأل"),
+                ("نسءل", "نسأل"),
+                ("سيءات", "سيئات"),
+                ("سيءة", "سيئة"),
+                ("خطيءات", "خطيئات"),
+                ("خطيءة", "خطيئة"),
+                ("رءا", "رأى"),
+                ("رءي", "رأي"),
+                ("يستهزءون", "يستهزئون"),
+                ("مستهزءون", "مستهزئون"),
+                ("الءن", "الآن"),
+                ("الءان", "الآن"),
+                ("شءن", "شأن"),
+                ("ملء", "ملأ"),
+                ("متكءين", "متكئين"),
+                ("متكءون", "متكئون"),
+                ("الأفءدة", "الأفئدة"),
+                ("افءدة", "أفئدة"),
+                ("أفءدة", "أفئدة"),
+                ("فءاد", "فؤاد"),
+                ("الفءاد", "الفؤاد"),
+                ("يءوده", "يؤوده"),
+                ("مءصد", "مؤصد"),
+                ("بءس", "بئس"),
+                ("مءاب", "مآب"),
+            ):
+                if src_u in s_no_vow:
+                    s_no_vow = s_no_vow.replace(src_u, dst_u)
+            if "ءا" in s_no_vow:
+                s_no_vow = self._re_init_hamza_alif.sub(r"\1آ", s_no_vow)
+        if has_dagger and "\u0670" in s_no_vow:
+            clean_dagger = s_no_vow.replace("\u0670", "ا").strip()
+            clean_bare = s_no_vow.replace("\u0670", "").strip()
+        else:
+            clean_bare = s_no_vow.strip()
+            clean_dagger = clean_bare
         return clean_dagger, clean_bare
 
     def _is_lam_root(self, r: str) -> bool:
@@ -1089,6 +1113,8 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                     continue
                 if s == "نا" and surface in ("حقنا", "فإننا", "إننا", "أننا", "لأننا", "كأننا", "لكننا", "معنى", "مبنى", "أدنى", "أغنى", "أثنى", "أفنى", "استثنى", "استغنى", "تمنى"):
                     continue
+                if s == "ك" and len(surface) == 4 and surface[1] == "ا" and self.is_attested_root(surface[0] + surface[2] + "ك"):
+                    continue
                 candidates.append(("", stem_cand, s))
 
         proclitic_And_enclitic: List[Tuple[str, str, str]] = []
@@ -1111,9 +1137,12 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                         cand_lam_r = "ل" + c2 + ("ي" if c3 in ("ى", "ي", "ا", "ء") else c3)
                         if self._is_lam_root(cand_lam_r):
                             continue
-                # Guard against peeling radical ك from كون / كل / كان / كيد
-                if p == "ك" and surface.startswith(("كون", "كل", "كان", "كائ", "كلي", "كيد", "كذ", "كف", "كسب", "كتب", "كبر", "كثر", "كرم")):
-                    continue
+                # Guard against peeling radical ك from كون / كل / كان / كيد or intact فَعَال nouns (كمال -> كمل, كرام -> كرم)
+                if p == "ك":
+                    if surface.startswith(("كون", "كل", "كان", "كائ", "كلي", "كيد", "كذ", "كف", "كسب", "كتب", "كبر", "كثر", "كرم")):
+                        continue
+                    if len(surface) >= 4 and surface[2] == "ا" and self.is_attested_root("ك" + surface[1] + surface[3]):
+                        continue
                 # Guard against peeling radical و from يوم / وجد / وقع / ولي / وحي / وحد / وصف / وعد / واحد / وعيد / وكيل
                 if p == "و" and (
                     surface in ("يوم", "يوما", "يومئذ", "وجد", "وقع", "واقع", "ولي", "وحي", "وحيا", "وحد", "وصف", "وعد", "واحد", "واحدة", "وحيد", "وحيدا", "وعيد", "وليد", "وكيل", "وكيلا", "والد", "واسع", "واسعا", "واجب", "واضح")
@@ -1152,7 +1181,7 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
         (Ajwaf maʿa ḍamīr al-rafʿ al-mutaḥarrik: -tu, -ta, -ti, -tum, -tunna, -na, -tuma).
         Guarded against geminates (shadda in `raw` or `GENUINE_GEMINATE_3FS_STEMS`) and nouns with tanwīn.
         """
-        if "\u0651" in raw or re.search(r"[\u064b\u064c\u064d]", raw):
+        if "\u0651" in raw or "\u064b" in raw or "\u064c" in raw or "\u064d" in raw:
             return None
 
         pfx = ""
@@ -1214,48 +1243,43 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
             }
 
         clean_dagger, clean_bare = self.clean_uthmani(raw)
-        has_tanwin = bool(re.search(r"[\u064b\u064c\u064d]", raw))
+        has_tanwin = ("\u064b" in raw) or ("\u064c" in raw) or ("\u064d" in raw)
         has_shadda = "\u0651" in raw
 
         # -------------------------------------------------------------
         # LAYER 0a: Vocalized Homograph Disambiguation (Sībawayh & Ibn Jinnī)
-        # Disambiguates vocalized open-class words that share unvocalized rasm with particles/verbs:
-        #   - مَنَّ / فَمَنَّ -> منن (verb مَنَّ, not particle مَنْ)
-        #   - أُمّ / أُمِّهِ / أُمُّهُ / لِأُمِّهِ -> أمم (noun أُمّ, not particle أَمْ)
-        #   - قُدَّ -> قدد (passive verb قُدَّ, not particle قَدْ)
-        #   - وَهَنَ -> وهن (verb وَهَنَ, not pronoun وَهُنَّ)
-        #   - فَأَسْرِ / أَسْرِ -> سري (imperative of أَسْرَى, not root أسر)
-        #   - يَسْتَخْفُونَ -> خفي (Form X of خَفِيَ, not خفف)
         # -------------------------------------------------------------
-        if re.search(r"م\u064eن\u0651", raw):
-            return {
-                "word": raw, "clean": clean_bare, "root": "منن", "wazn": "فَعَلَ",
-                "prefix": "ف" if clean_bare.startswith("ف") else ("و" if clean_bare.startswith("و") else ""),
-                "suffix": "", "confidence": 0.99,
-                "candidates": [("منن", 0.99, "khalil_mudaaf_manna")],
-                "tier": "L1_5_heritage_grammarian_canon", "status": "nass",
-                "locus": "khalil_mudaaf_manna", "competitors": [],
-                "register": "asl", "inject": True, "abstain": False,
-            }
-        if re.search(r"أ\u064fم\u0651", raw):
-            return {
-                "word": raw, "clean": clean_bare, "root": "أمم", "wazn": "فُعْل",
-                "prefix": "", "suffix": "", "confidence": 0.99,
-                "candidates": [("أمم", 0.99, "khalil_mudaaf_umm")],
-                "tier": "L1_5_heritage_grammarian_canon", "status": "nass",
-                "locus": "khalil_mudaaf_umm", "competitors": [],
-                "register": "asl", "inject": True, "abstain": False,
-            }
-        if re.search(r"ق\u064fد\u0651", raw):
-            return {
-                "word": raw, "clean": clean_bare, "root": "قدد", "wazn": "فُعِلَ",
-                "prefix": "", "suffix": "", "confidence": 0.99,
-                "candidates": [("قدد", 0.99, "khalil_mudaaf_qudda")],
-                "tier": "L1_5_heritage_grammarian_canon", "status": "nass",
-                "locus": "khalil_mudaaf_qudda", "competitors": [],
-                "register": "asl", "inject": True, "abstain": False,
-            }
-        if re.search(r"و\u064eه\u064eن\u064e", raw):
+        if has_shadda:
+            # Anchor مَنَّ (`منن`) at stem start (optionally preceded by و/ف/ل), never matching mid-word آمَنَّا (`أمن`).
+            if "م\u064eن\u0651" in raw and (clean_bare in ("من", "فمن", "ومن", "لمن", "مننا", "فمننا", "ومننا") or (clean_bare.startswith(("من", "فمن", "ومن")) and not clean_bare.startswith(("منع", "منح", "مني", "منذ")))):
+                return {
+                    "word": raw, "clean": clean_bare, "root": "منن", "wazn": "فَعَلَ",
+                    "prefix": "ف" if clean_bare.startswith("ف") else ("و" if clean_bare.startswith("و") else ""),
+                    "suffix": "", "confidence": 0.99,
+                    "candidates": [("منن", 0.99, "khalil_mudaaf_manna")],
+                    "tier": "L1_5_heritage_grammarian_canon", "status": "nass",
+                    "locus": "khalil_mudaaf_manna", "competitors": [],
+                    "register": "asl", "inject": True, "abstain": False,
+                }
+            if "أ\u064fم\u0651" in raw:
+                return {
+                    "word": raw, "clean": clean_bare, "root": "أمم", "wazn": "فُعْل",
+                    "prefix": "", "suffix": "", "confidence": 0.99,
+                    "candidates": [("أمم", 0.99, "khalil_mudaaf_umm")],
+                    "tier": "L1_5_heritage_grammarian_canon", "status": "nass",
+                    "locus": "khalil_mudaaf_umm", "competitors": [],
+                    "register": "asl", "inject": True, "abstain": False,
+                }
+            if "ق\u064fد\u0651" in raw:
+                return {
+                    "word": raw, "clean": clean_bare, "root": "قدد", "wazn": "فُعِلَ",
+                    "prefix": "", "suffix": "", "confidence": 0.99,
+                    "candidates": [("قدد", 0.99, "khalil_mudaaf_qudda")],
+                    "tier": "L1_5_heritage_grammarian_canon", "status": "nass",
+                    "locus": "khalil_mudaaf_qudda", "competitors": [],
+                    "register": "asl", "inject": True, "abstain": False,
+                }
+        if "و\u064eه\u064eن\u064e" in raw:
             return {
                 "word": raw, "clean": clean_bare, "root": "وهن", "wazn": "فَعَلَ",
                 "prefix": "", "suffix": "", "confidence": 0.99,
@@ -1264,7 +1288,7 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                 "locus": "sibawayh_mithal_wahana", "competitors": [],
                 "register": "asl", "inject": True, "abstain": False,
             }
-        if clean_bare in ("فأسر", "أسر") and re.search(r"أ\u064eس\u0652ر\u0650", raw):
+        if clean_bare in ("فأسر", "أسر") and "أ\u064eس\u0652ر\u0650" in raw:
             return {
                 "word": raw, "clean": clean_bare, "root": "سري", "wazn": "أَفْعِلْ",
                 "prefix": "ف" if clean_bare.startswith("ف") else "", "suffix": "", "confidence": 0.99,
@@ -1285,10 +1309,6 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
 
         # -------------------------------------------------------------
         # LAYER 0: Closed Particle Lattice (Ibn Hishām, Mughnī al-Labīb)
-        # Note:
-        #   - الأولى is explicitly excluded from L0 because it is فُعْلَى from أ-و-ل.
-        #   - Words bearing tanwīn (except إذا/إذن/وكأين) or internal dagger alif (`عَٰلِيَهَا -> عاليها`)
-        #     are open-class nominals, never closed particles.
         # -------------------------------------------------------------
         is_tanwin_nominal = has_tanwin and clean_bare not in ("إذا", "اذا", "إذن", "اذن", "وإذا", "فإذا", "وكأين")
         is_dagger_nominal = (clean_dagger != clean_bare) and (clean_dagger not in V5_CLOSED_PARTICLE_LATTICE)
@@ -1302,12 +1322,78 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                     "register": "harf", "inject": False, "abstain": True,
                 }
 
+        # Deduplicate variants and compute clitic peels ONCE per variant for this word
+        variants_df = (clean_dagger,) if clean_dagger == clean_bare else (clean_dagger, clean_bare)
+        variants_order = variants_df if is_dagger_nominal else (
+            (clean_bare,) if clean_dagger == clean_bare else (clean_bare, clean_dagger)
+        )
+        _peels_cache: Dict[str, List[Tuple[str, str, str]]] = {}
+
+        def _get_peels(v: str) -> List[Tuple[str, str, str]]:
+            p_list = _peels_cache.get(v)
+            if p_list is None:
+                p_list = self._peel_clitics_v5(v)
+                _peels_cache[v] = p_list
+            return p_list
+
         # -------------------------------------------------------------
         # LAYER 1: Ibn Mālik Closed Kāna & Kawn Paradigm (with proclitics & enclitics)
-        # Handles كان, يكون, كون, كونه, لكونه, بكونه, وكونه, فكان
+        # Handles كان, يكون, كون, كونه, لكونه, بكونه, وكونه, فكان, plus apocopated jussive/imperative (كن, يك, تك, نك, أك)
         # -------------------------------------------------------------
-        for variant in (clean_dagger, clean_bare):
-            for pfx, stem, sfx in self._peel_clitics_v5(variant):
+        if not has_tanwin:
+            for variant in variants_df:
+                # Imperative كُن (وكن / فكن) and Alfiyyah apocopated jussives (يك / تك / نك / أك) — guarded against shadda
+                if not has_shadda:
+                    _kan_apoc = None
+                    _kan_pfx = ""
+                    if variant in ("كن", "يك", "تك", "نك", "أك"):
+                        _kan_apoc = variant
+                    elif len(variant) == 3 and variant[0] in ("و", "ف", "ل", "أ") and variant[1:] in ("كن", "يك", "تك", "نك", "أك"):
+                        _kan_pfx, _kan_apoc = variant[0], variant[1:]
+                    elif len(variant) == 4 and variant[:2] in ("ول", "فل", "أو", "أف") and variant[2:] in ("يك", "تك", "نك"):
+                        _kan_pfx, _kan_apoc = variant[:2], variant[2:]
+                    if _kan_apoc is not None:
+                        wz_apoc = "فُلْ" if _kan_apoc == "كن" else f"{_kan_apoc[0]}َفْعُلْ"
+                        return {
+                            "word": raw, "clean": variant, "root": "كون", "wazn": wz_apoc,
+                            "prefix": _kan_pfx, "suffix": "", "confidence": 0.99,
+                            "candidates": [("كون", 0.99, "malik_kana_apocopated")],
+                            "tier": "L1_ibn_malik_kana", "status": "nass",
+                            "locus": "malik_kana_apocopated", "competitors": [],
+                            "register": "asl", "inject": True, "abstain": False,
+                        }
+                # Interrogative / Oath proclitics on closed heritage paradigms: أليس, تالله (always shadda on اللّٰه), وقل/فقل
+                if variant in ("أليس", "أليست", "أوليس", "أفليس"):
+                    p_l = "أو" if variant.startswith("أو") else ("أف" if variant.startswith("أف") else "أ")
+                    return {
+                        "word": raw, "clean": variant, "root": "ليس", "wazn": "فَعِلَ",
+                        "prefix": p_l, "suffix": "ت" if variant.endswith("ت") else "", "confidence": 0.99,
+                        "candidates": [("ليس", 0.99, "sibawayh_interrogative_laysa")],
+                        "tier": "L1_5_heritage_grammarian_canon", "status": "nass",
+                        "locus": "sibawayh_interrogative_laysa", "competitors": [],
+                        "register": "asl", "inject": True, "abstain": False,
+                    }
+                if variant == "تالله":
+                    return {
+                        "word": raw, "clean": variant, "root": "أله", "wazn": "فَعَال",
+                        "prefix": "ت", "suffix": "", "confidence": 0.99,
+                        "candidates": [("أله", 0.99, "sibawayh_ism_jalalah")],
+                        "tier": "L1_5_heritage_grammarian_canon", "status": "nass",
+                        "locus": "sibawayh_ism_jalalah", "competitors": [],
+                        "register": "asl", "inject": True, "abstain": False,
+                    }
+                if not has_shadda and variant in ("وقل", "فقل"):
+                    return {
+                        "word": raw, "clean": variant, "root": "قول", "wazn": "فُلْ",
+                        "prefix": variant[0], "suffix": "", "confidence": 0.98,
+                        "candidates": [("قول", 0.98, "sibawayh_ajwaf_qawl")],
+                        "tier": "L1_5_heritage_grammarian_canon", "status": "nass",
+                        "locus": "sibawayh_ajwaf_qawl", "competitors": [],
+                        "register": "asl", "inject": True, "abstain": False,
+                    }
+
+        for variant in variants_df:
+            for pfx, stem, sfx in _get_peels(variant):
                 if stem in V5_KAN_STEMS:
                     # Ensure 'كون' with enclitics (كونه, لكونه) is matched here before Mīzān corrupts it to كنه/لكن
                     return {
@@ -1321,10 +1407,7 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
 
         # -------------------------------------------------------------
         # LAYER 1.5: Direct Heritage Treatise Lexicon & Clitic-Peeled Stems
-        # (Sībawayh Al-Kitāb, Ibn Jinnī Sirr al-Ṣināʿah, Ibn ʿUṣfūr Al-Mumtiʿ, Ibn Mālik Lāmiyyah)
-        # Note: Check `clean_dagger` first when dagger alif differentiates `عَٰلِيَهَا -> عاليها` from `عليها`.
         # -------------------------------------------------------------
-        variants_order = (clean_dagger, clean_bare) if is_dagger_nominal else (clean_bare, clean_dagger)
         for variant in variants_order:
             if variant in V5_HERITAGE_STEM_LEXICON:
                 r_hit, w_hit, cite_key = V5_HERITAGE_STEM_LEXICON[variant]
@@ -1338,7 +1421,7 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                     "register": "asl", "inject": True, "abstain": False,
                 }
 
-            for pfx, stem, sfx in self._peel_clitics_v5(variant):
+            for pfx, stem, sfx in _get_peels(variant):
                 # Guard: do not match `علي` (علو) when `س` + `أ` + `صلي` (`سأصليه -> صلي`)
                 if stem in V5_HERITAGE_STEM_LEXICON:
                     r_hit, w_hit, cite_key = V5_HERITAGE_STEM_LEXICON[stem]
@@ -1383,8 +1466,10 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
         # LAYER 2: Sībawayh L20365 & Ibn ʿUṣfūr L3075 Hollow Active Participle (فَاعِل / فَاعِلَة with ئ)
         # Resolves قائل, بائع, طائفة, فائدة, دائرة, قائم, خائف, زائل, عائد, هائب, سائق
         # -------------------------------------------------------------
-        for variant in (clean_dagger, clean_bare):
-            for pfx, stem, sfx in self._peel_clitics_v5(variant):
+        for variant in variants_df:
+            if "ئ" not in variant:
+                continue
+            for pfx, stem, sfx in _get_peels(variant):
                 st_core = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) == 5) else stem
                 if len(st_core) == 4 and st_core[1] == "ا" and st_core[2] == "ئ":
                     c1, c3 = st_core[0], st_core[3]
@@ -1404,8 +1489,10 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
         # -------------------------------------------------------------
         # LAYER 3: Ibn ʿUṣfūr Seat-of-Hamza Restoration before Enclitics (`ئ / ؤ -> ء / أ`)
         # -------------------------------------------------------------
-        for variant in (clean_dagger, clean_bare):
-            for pfx, stem, sfx in self._peel_clitics_v5(variant):
+        for variant in variants_df:
+            if "ئ" not in variant and "ؤ" not in variant:
+                continue
+            for pfx, stem, sfx in _get_peels(variant):
                 if sfx and len(stem) >= 3 and stem[-1] in ("ئ", "ؤ"):
                     restored_stem = stem[:-1] + "ء"
                     if restored_stem in V5_HERITAGE_STEM_LEXICON:
@@ -1474,19 +1561,22 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                     "register": "asl", "inject": True, "abstain": False,
                 }
 
-            for pfx, stem, sfx in self._peel_clitics_v5(variant):
+            for pfx, stem, sfx in _get_peels(variant):
                 # 1. Direct Lafīf / Nāqiṣ / Mahmūz Stem Hit
+                # Guard (Aṣālat al-Ḥurūf): never peel a 1-letter proclitic to hit a ي-initial weak verb stem
+                # (e.g. بيني -> ب + يني -> وني) when peeling only the enclitic yields an intact attested root (بين).
                 if stem in V5_LAFIF_AND_NAQIS_STEMS:
-                    r_hit, w_hit = V5_LAFIF_AND_NAQIS_STEMS[stem]
-                    return {
-                        "word": raw, "clean": variant, "root": r_hit, "wazn": w_hit,
-                        "prefix": pfx, "suffix": sfx, "confidence": 0.98,
-                        "candidates": [(r_hit, 0.98, "ibn_jinni_lafif")],
-                        "tier": "L3_5_dsh_heritage_clusters", "status": "nass",
-                        "locus": "ibn_jinni_lafif", "competitors": [],
-                        "citation": HERITAGE_CITATIONS["ibn_jinni_lafif"],
-                        "register": "asl", "inject": True, "abstain": False,
-                    }
+                    if not (len(pfx) == 1 and not sfx and stem.startswith("ي") and len(variant) == 4 and variant[-1] in ("ي", "ه", "ك", "ا") and self.is_attested_root(variant[:-1])):
+                        r_hit, w_hit = V5_LAFIF_AND_NAQIS_STEMS[stem]
+                        return {
+                            "word": raw, "clean": variant, "root": r_hit, "wazn": w_hit,
+                            "prefix": pfx, "suffix": sfx, "confidence": 0.98,
+                            "candidates": [(r_hit, 0.98, "ibn_jinni_lafif")],
+                            "tier": "L3_5_dsh_heritage_clusters", "status": "nass",
+                            "locus": "ibn_jinni_lafif", "competitors": [],
+                            "citation": HERITAGE_CITATIONS["ibn_jinni_lafif"],
+                            "register": "asl", "inject": True, "abstain": False,
+                        }
                 if sfx and stem.endswith("ت") and len(stem) >= 3:
                     stem_m = stem[:-1] + "ة"
                     if stem_m in V5_LAFIF_AND_NAQIS_STEMS:
@@ -1535,8 +1625,9 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                                     "locus": "khalil_mudaaf_shadda_form3", "competitors": [],
                                     "register": "asl", "inject": True, "abstain": False,
                                 }
-                    # (iii) Geminate Form IV / Imperfect / Elative / Mafʿal: [أيتنم] + C1 + C2ّ (أضل -> ضلل, أشد -> شدد, أعد -> عدد, أحل -> حلل, يحل -> حلل, يرد -> ردد, يود -> ودد, يظن -> ظنن, يمس -> مسس, يحب -> حبب, مفر -> فرر, مقر -> قرر, مضل -> ضلل)
-                    if len(st_core) == 3 and st_core[0] in ("أ", "إ", "ا", "ي", "ت", "ن", "م") and st_core[1] != st_core[2]:
+                    # (iii) Geminate Form IV / Imperfect / Elative / Mafʿal: [أيتنم] + C1 + C2ّ
+                    # Guard (Sībawayh Lām Shamsiyyah): never treat definite article `ال + sun-letter shadda` (e.g. الدِّين -> الد + ين) as `أفعل` geminate!
+                    if len(st_core) == 3 and st_core[0] in ("أ", "إ", "ا", "ي", "ت", "ن", "م") and st_core[1] != st_core[2] and not st_core.startswith("ال"):
                         c1_g, c2_g = st_core[1], st_core[2]
                         if re.search(re.escape(c2_g) + r"[\u064b-\u0650]*\u0651", raw):
                             cand_gem = c1_g + c2_g + c2_g
@@ -1571,9 +1662,10 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                                 }
 
                 # 2. Cluster B: Structural Form VIII with Lām as First Radical
-                # (التزم، يلتزم، ملتزم، التزام، الالتزام، التأم، التف، التذ، التقط، التبس)
-                st_no_al = stem[2:] if stem.startswith("ال") and len(stem) >= 6 else stem
-                pfx_eff = (pfx + "ال") if (stem.startswith("ال") and len(stem) >= 6) else pfx
+                # (التزم، يلتزم، ملتزم، التزام، الالتزام، التفات، الالتفات، التأم، التف، التذ، التقط، التبس)
+                # Only strip outer definite article `ال` when len(stem) >= 7 (e.g. الالتزام / الالتفات), never 6-letter الالت/التفات!
+                st_no_al = stem[2:] if stem.startswith("ال") and len(stem) >= 7 else stem
+                pfx_eff = (pfx + "ال") if (stem.startswith("ال") and len(stem) >= 7) else pfx
                 # Geminate Past Form VIII: التف (4) -> لفف, التذ (4) -> لذذ
                 if len(st_no_al) == 4 and st_no_al.startswith(("الت", "إلت")) and not sfx:
                     c2 = st_no_al[3]
@@ -1634,6 +1726,19 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                         }
 
                 # 2b. Structural Orthographic Seat-of-Hamza & Mahmūz/Nāqiṣ Rules (DSH Follow-Up 2)
+                # - Hamzated-lām فَعِيل pattern (C1 + C2 + ي + ء -> C1 + C2 + أ: بريء -> برأ, دنيء -> دنأ, جريء -> جرأ, بطيء -> بطأ, رديء -> ردأ)
+                if len(stem) == 4 and stem[2] == "ي" and stem[3] in ("ء", "ئ", "أ"):
+                    cand_fl = stem[0] + stem[1] + "أ"
+                    if self.is_attested_root(cand_fl) or self.is_attested_root(norm_root(cand_fl)):
+                        return {
+                            "word": raw, "clean": variant, "root": cand_fl, "wazn": "فَعِيل",
+                            "prefix": pfx, "suffix": sfx, "confidence": 0.98,
+                            "candidates": [(cand_fl, 0.98, "ibn_jinni_takhfif_al_hamza")],
+                            "tier": "L3_5_ibn_jinni_hamza_seat", "status": "nass",
+                            "locus": "ibn_jinni_mahmuz_lam_fail", "competitors": [],
+                            "citation": HERITAGE_CITATIONS["ibn_jinni_takhfif_al_hamza"],
+                            "register": "asl", "inject": True, "abstain": False,
+                        }
                 # - Seat-based triliteral restoration: ذئب -> ذأب, فأس -> فأس, بئر -> بأر, كأس -> كأس, بأس -> بأس, دأب -> دأب
                 # Guard: Only fire when medial/final hamza seat is present (`stem[1:]`), OR when `sfx` is not a 1-letter
                 # suffix (`ك/ت/ن`) peeled from a Form IV verb (`أدرك -> درك`, `أملك -> ملك`, `أهلك -> هلك`).
@@ -1762,7 +1867,7 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
                 "locus": "contracted_geminate_3fs", "competitors": [],
                 "register": "asl", "inject": True, "abstain": False,
             }
-        if not has_tanwin and len(clean_bare) == 4 and clean_bare[0] in ("و", "ف") and clean_bare.endswith("ت") and clean_bare[1:-1] in GENUINE_GEMINATE_3FS_STEMS:
+        if not has_tanwin and len(clean_bare) == 4 and clean_bare[0] in ("و", "ف") and clean_bare.endswith("ت") and clean_bare[1:-1] in GENUINE_GEMINATE_3FS_STEMS and (has_shadda or not self.is_attested_root(clean_bare[:-1])):
             g_r = GENUINE_GEMINATE_3FS_STEMS[clean_bare[1:-1]]
             return {
                 "word": raw, "clean": clean_bare, "root": g_r, "wazn": "فَعَلَ",
@@ -1774,8 +1879,54 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
             }
 
         # -------------------------------------------------------------
+        # LAYER 3.7: Sībawayh & Ibn Mālik Tanwīn Nominal Invariant (Accusative -ًا)
+        # In Arabic grammar, verbs never take tanwīn (`\u064b`). When a vocalized word carries
+        # accusative fatha tanwīn (`\u064b`) and ends in bare alif (`ا`), that final `ا` is
+        # orthographic tanwīn — never a defective radical — and initial `ن/ت/ي/أ` is never a verb prefix.
+        # -------------------------------------------------------------
+        if "\u064b" in raw:
+            for variant in variants_df:
+                if variant.endswith("ا") and len(variant) >= 4:
+                    base_tanwin = variant[:-1]
+                    if len(base_tanwin) == 3 and base_tanwin[1] != "ا" and self.is_attested_root(base_tanwin):
+                        r_tn = HAMZA_ROOT_RESTORATION_MAP.get(base_tanwin, base_tanwin)
+                        return {
+                            "word": raw, "clean": variant, "root": r_tn, "wazn": "فَعْل",
+                            "prefix": "", "suffix": "ا", "confidence": 0.98,
+                            "candidates": [(r_tn, 0.98, "ibn_malik_tanwin_nominal")],
+                            "tier": "L3_7_ibn_malik_tanwin_nominal", "status": "nass",
+                            "locus": "ibn_malik_tanwin_nominal", "competitors": [],
+                            "register": "asl", "inject": True, "abstain": False,
+                        }
+                    if len(base_tanwin) == 5 and base_tanwin[0] in ("أ", "ا") and base_tanwin[3] == "ا":
+                        cand_afal = base_tanwin[1] + base_tanwin[2] + base_tanwin[4]
+                        cand_afal = HAMZA_ROOT_RESTORATION_MAP.get(cand_afal, cand_afal)
+                        if self.is_attested_root(cand_afal) or self.is_attested_root(norm_root(cand_afal)):
+                            return {
+                                "word": raw, "clean": variant, "root": cand_afal, "wazn": "أَفْعَال",
+                                "prefix": "", "suffix": "ا", "confidence": 0.98,
+                                "candidates": [(cand_afal, 0.98, "ibn_malik_tanwin_afal")],
+                                "tier": "L3_7_ibn_malik_tanwin_nominal", "status": "nass",
+                                "locus": "ibn_malik_tanwin_afal", "competitors": [],
+                                "register": "asl", "inject": True, "abstain": False,
+                            }
+
+        # -------------------------------------------------------------
+        # LAYER 3.8: Basran-Andalusian v5.6 Morphophonological Invariants
+        #   - Mithāl Wāwī مِفْعَال (و -> ي after kasrah: ميثاق -> وثق, ميزان -> وزن, ميقات -> وقت)
+        #   - Mithāl Wāwī مَفْعِل / مَفْعَل (موقع -> وقع, موعد -> وعد, موضع -> وضع, موقف -> وقف)
+        #   - Classical intensive nominal suffix -ūt (فَعَلُوت: ملكوت -> ملك, جبروت -> جبر, طاغوت -> طغي)
+        #   - Vocalized Form II hollow imperfect/participle with shadda on medial glide (يُبَيِّنُ -> بين, يُصَوِّرُ -> صور)
+        #   - Vocalized geminate past plural + وا with shadda (ظَنُّوا -> ظنن, ضَلُّوا -> ضلل, رَدُّوا -> ردد)
+        #   - Unambiguous Form IV past أَفْعَلَ + verbal person/plural/object clitics (أشركوا -> شرك, أنفقوا -> نفق, أنزلناه -> نزل, أرسلناك -> رسل)
+        # -------------------------------------------------------------
+        res_38 = self._resolve_basran_v56_invariants(raw, variants_df, has_shadda, has_tanwin, _get_peels)
+        if res_38 is not None:
+            return res_38
+
+        # -------------------------------------------------------------
         # LAYER 4: Delegate to RootformerAnalyzerV4 (Clean Wazn + Form VIII/VI/X + Mode 2 Mīzān)
-        # + Ibn Jinnī Radical Hamza Restoration (`HAMZA_ROOT_RESTORATION_MAP`)
+        # + Ibn ʿUṣfūr Medial-Alif Repair & Ibn Jinnī Radical Hamza Restoration
         # -------------------------------------------------------------
         res_v4 = super().analyze(raw)
         if res_v4 and not res_v4.get("abstain") and res_v4.get("root"):
@@ -1793,62 +1944,664 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
             elif pred_r == "تول" and "تول" in clean_bare:
                 pred_r = "ولي"
                 res_v4["wazn"] = "تَفَعَّلَ"
-            # Apply Ibn Jinnī Radical Hamza Restoration (`امن -> أمن`, `قرا -> قرأ`, `راس -> رأس`, `بار -> بأر`)
+            # Apply Ibn Jinnī Radical Hamza Restoration FIRST (`راف -> رأف`, `راس -> رأس`, `سال -> سأل`, `باس -> بأس`)
+            # so Mahmūz al-ʿAyn roots spelled with bare alif are never confused with hollow medial-alif non-roots!
             if pred_r in HAMZA_ROOT_RESTORATION_MAP:
                 pred_r = HAMZA_ROOT_RESTORATION_MAP[pred_r]
+            # Ibn ʿUṣfūr Universal Law (Al-Mumtiʿ :3978): Medial alif is NEVER a root radical;
+            # it is always transposed from underlying و or ي (e.g. ثاب -> ثوب, قام -> قوم).
+            elif len(pred_r) == 3 and pred_r[1] == "ا" and not any(h in clean_dagger for h in ("ء", "ئ", "ؤ")):
+                repaired = self._pick_hollow_root(pred_r[0], pred_r[2], clean_dagger)
+                if repaired:
+                    pred_r = repaired
             res_v4["root"] = pred_r
             return res_v4
 
         # -------------------------------------------------------------
-        # LAYER 5: Classical Prose Derived-Form Fallback (Form VII, VIII, X, V, II Masdar & Participles)
-        # Resolves open-class classical prose forms with orthographical hamzat al-waṣl (إجتهاد، إرتحال، تنقسم، إلخ)
+        # LAYER 5: Comprehensive Basran-Andalusian Derived-Form & Compound-Clitic Fallback
+        # Runs ONLY when Layer 4 abstains -> zero regressions on resolved v5.5 words.
         # -------------------------------------------------------------
-        for variant in (clean_bare, clean_dagger):
-            v_norm = variant.replace("إ", "ا").replace("أ", "ا")
-            for pfx, stem, sfx in self._peel_clitics_v5(v_norm):
-                st_core = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) >= 5) else stem
-                # Form VIII Masdar: افتعال (اجتهاد -> جهد, ارتحال -> رحل, احتمال -> حمل)
-                if len(st_core) == 6 and st_core[0] == "ا" and st_core[2] == "ت" and st_core[4] == "ا":
-                    cand_r = st_core[1] + st_core[3] + st_core[5]
-                    cand_r = HAMZA_ROOT_RESTORATION_MAP.get(cand_r, cand_r)
-                    if self.is_attested_root(cand_r) or self.is_attested_root(norm_root(cand_r)):
+        res_l5 = self._analyze_derived_fallback_v56(raw, clean_bare, clean_dagger, has_shadda, has_tanwin, _get_peels)
+        if res_l5 is not None:
+            return res_l5
+
+        return res_v4
+
+    def _root_kathra_score(self, r: str) -> int:
+        """Returns Kitāb al-ʿAyn / Kathra frequency score for disambiguating competing attested roots."""
+        try:
+            be = self.v3_engine.baseline_engine
+            if be is not None and hasattr(be, "validator"):
+                val = be.validator
+                rf = norm_root(r)
+                return int(val._root_kathra(rf))
+        except Exception:
+            pass
+        return 0
+
+    def _is_strong_root(self, r: str) -> bool:
+        """True if `r` is a well-formed 3-letter root (no medial alif) attested in Kitāb al-ʿAyn or lexicon."""
+        if not r or len(r) != 3 or r[1] == "ا":
+            return False
+        rn = norm_root(r)
+        return self.is_attested_root(r) or self.is_attested_root(rn)
+
+    def _is_al_ayn_attested(self, r: str) -> bool:
+        """True iff `r` has ATTESTED grade (Kitāb al-ʿAyn entry, grade == 2) in the validator."""
+        if not r or len(r) != 3 or r[1] == "ا":
+            return False
+        try:
+            be = self.v3_engine.baseline_engine
+            if be is not None and hasattr(be, "validator"):
+                return be.validator._real_root(norm_root(r)) == be.validator.ATTESTED
+        except Exception:
+            pass
+        return self._is_strong_root(r)
+
+    def _pick_hollow_root(self, c1: str, c3: str, surface: str = "") -> Optional[str]:
+        """Selects the attested hollow root (`C1وC3` vs `C1يC3`) using surface glide evidence and Kathra."""
+        rw = HAMZA_ROOT_RESTORATION_MAP.get(c1 + "و" + c3, c1 + "و" + c3)
+        ry = HAMZA_ROOT_RESTORATION_MAP.get(c1 + "ي" + c3, c1 + "ي" + c3)
+        ok_w = self._is_strong_root(rw)
+        ok_y = self._is_strong_root(ry)
+        if ok_w and not ok_y:
+            return rw
+        if ok_y and not ok_w:
+            return ry
+        if not ok_w and not ok_y:
+            return None
+        # Both attested: honor explicit surface glide (e.g., ثواب / قوام -> و; مبيع / خيانة / بيعة -> ي)
+        has_w = "و" in surface
+        has_y = "ي" in surface
+        if has_w and not has_y:
+            return rw
+        if has_y and not has_w:
+            # Guard Form IV hollow imperfect (يطيع / يميت / يقيم / يريد / مهين / مصيبة) where ي is from kasrah, not necessarily yāʾī root
+            if not surface.startswith(("ي", "ت", "ن", "أ", "م", "وي", "وت", "ون", "وأ", "وم", "في", "فت", "فن", "فأ", "فم")):
+                return ry
+        sw = self._root_kathra_score(rw)
+        sy = self._root_kathra_score(ry)
+        return rw if sw >= sy else ry
+
+    def _pick_naqis_root(self, c1: str, c2: str, hint: str = "") -> Optional[str]:
+        """Selects the attested defective root (`C1C2و` vs `C1C2ي`) using Kitāb al-ʿAyn attestation and Kathra."""
+        rw = HAMZA_ROOT_RESTORATION_MAP.get(c1 + c2 + "و", c1 + c2 + "و")
+        ry = HAMZA_ROOT_RESTORATION_MAP.get(c1 + c2 + "ي", c1 + c2 + "ي")
+        ok_w = self._is_al_ayn_attested(rw)
+        ok_y = self._is_al_ayn_attested(ry)
+        if not ok_w and not ok_y:
+            ok_w = self._is_strong_root(rw)
+            ok_y = self._is_strong_root(ry)
+        if ok_w and not ok_y:
+            return rw
+        if ok_y and not ok_w:
+            return ry
+        if not ok_w and not ok_y:
+            return None
+        if hint == "و":
+            return rw
+        if hint == "ي":
+            return ry
+        return rw if self._root_kathra_score(rw) >= self._root_kathra_score(ry) else ry
+
+    def _resolve_basran_v56_invariants(
+        self,
+        raw: str,
+        variants_df: Tuple[str, ...],
+        has_shadda: bool,
+        has_tanwin: bool,
+        _get_peels: Any,
+    ) -> Optional[Dict[str, Any]]:
+        """
+        High-precision Basran-Andalusian morphophonological invariants (v5.6):
+        only fires on unambiguous morphological structures where greedy Mode 2 otherwise fails.
+        """
+        _V56_UT_EXCEPTIONS = {
+            "طاغوت": ("طغي", "فَلَعُوت"),
+            "لاهوت": ("أله", "فَاعُوت"),
+            "ناسوت": ("أنس", "فَاعُوت"),
+        }
+        _VERB_SFX_IV = (
+            "تموه", "تموها", "تموهم",
+            "ناهما", "ناهم", "ناكم", "ناكن", "ناه", "ناها", "ناك", "ناني",
+            "وهم", "وكم", "وهما", "وهن", "وه", "وها", "وك",
+            "تهم", "تكم", "تهما", "ته", "تها", "تك", "تني", "تنا",
+            "وا", "تما", "تم", "تن", "نا",
+        )
+        _VERB_PFX_IV = ("", "و", "ف", "ل", "أ", "أو", "أف", "ول", "فل")
+
+        for variant in variants_df:
+            # 1. Classical -ūt intensive nominal (فَعَلُوت: ملكوت -> ملك, جبروت -> جبر, رحموت -> رحم, طاغوت -> طغي)
+            # Guards:
+            #  * never match definite article `الـ` + hollow noun ending in وت (الموت, الفوت, الصوت, القوت, الحوت)
+            #  * never match `فُعُول` plural ending in يوت (لبيوت -> بيوت -> بيت)
+            #  * never match `مَفْعُول` passive participle ending in وت (موقوت -> وقت, منحوت -> نحت, مبهوت -> بهت)
+            for pfx, stem, sfx in _get_peels(variant):
+                if (
+                    len(stem) == 5
+                    and stem.endswith("وت")
+                    and not stem.startswith("ال")
+                    and not stem.endswith("يوت")
+                    and not (stem.startswith("م") and self._is_strong_root(stem[1:3] + "ت"))
+                ):
+                    if stem in _V56_UT_EXCEPTIONS:
+                        r_u, w_u = _V56_UT_EXCEPTIONS[stem]
                         return {
-                            "word": raw, "clean": variant, "root": cand_r, "wazn": "اِفْتِعَال",
-                            "prefix": pfx, "suffix": sfx, "confidence": 0.96,
-                            "candidates": [(cand_r, 0.96, "classical_form8_masdar")],
-                            "tier": "L5_classical_derived_fallback", "status": "zahir",
-                            "locus": "classical_form8_masdar", "competitors": [],
+                            "word": raw, "clean": variant, "root": r_u, "wazn": w_u,
+                            "prefix": pfx, "suffix": sfx, "confidence": 0.98,
+                            "candidates": [(r_u, 0.98, "sibawayh_falut_nominal")],
+                            "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                            "locus": "sibawayh_falut_nominal", "competitors": [],
                             "register": "asl", "inject": True, "abstain": False,
                         }
-                # Form VII Imperfect/Past/Masdar: ينفعل / تنفعل / انفعل / انفعال (تنقسم -> قسم)
-                if len(st_core) == 5 and st_core[:2] in ("ين", "تن", "ان", "من"):
-                    cand_r = st_core[2:]
-                    cand_r = HAMZA_ROOT_RESTORATION_MAP.get(cand_r, cand_r)
-                    if self.is_attested_root(cand_r) or self.is_attested_root(norm_root(cand_r)):
-                        wz_7 = "مُنْفَعِل" if st_core.startswith("م") else ("اِنْفَعَلَ" if st_core.startswith("ا") else "يَنْفَعِلُ")
+                    cand_u = HAMZA_ROOT_RESTORATION_MAP.get(stem[:3], stem[:3])
+                    if self._is_al_ayn_attested(cand_u):
                         return {
-                            "word": raw, "clean": variant, "root": cand_r, "wazn": wz_7,
-                            "prefix": pfx, "suffix": sfx, "confidence": 0.96,
-                            "candidates": [(cand_r, 0.96, "classical_form7")],
-                            "tier": "L5_classical_derived_fallback", "status": "zahir",
-                            "locus": "classical_form7", "competitors": [],
-                            "register": "asl", "inject": True, "abstain": False,
-                        }
-                # Form II Masdar: تفعيل / تفعلة (تأثير -> أثر, تشبيه -> شبه, تكملة -> كمل)
-                if len(st_core) == 5 and st_core[0] == "ت" and st_core[3] == "ي":
-                    cand_r = st_core[1] + st_core[2] + st_core[4]
-                    cand_r = HAMZA_ROOT_RESTORATION_MAP.get(cand_r, cand_r)
-                    if self.is_attested_root(cand_r) or self.is_attested_root(norm_root(cand_r)):
-                        return {
-                            "word": raw, "clean": variant, "root": cand_r, "wazn": "تَفْعِيل",
-                            "prefix": pfx, "suffix": sfx, "confidence": 0.96,
-                            "candidates": [(cand_r, 0.96, "classical_form2_masdar")],
-                            "tier": "L5_classical_derived_fallback", "status": "zahir",
-                            "locus": "classical_form2_masdar", "competitors": [],
+                            "word": raw, "clean": variant, "root": cand_u, "wazn": "فَعَلُوت",
+                            "prefix": pfx, "suffix": sfx, "confidence": 0.97,
+                            "candidates": [(cand_u, 0.97, "sibawayh_falut_nominal")],
+                            "tier": "L3_8_basran_v56_invariants", "status": "zahir",
+                            "locus": "sibawayh_falut_nominal", "competitors": [],
                             "register": "asl", "inject": True, "abstain": False,
                         }
 
-        return res_v4
+                # 2. Mithāl Wāwī مِفْعَال (Ibn ʿUṣfūr Al-Mumtiʿ: و -> ي after kasrah: ميثاق -> وثق, ميزان -> وزن, ميقات -> وقت)
+                st_mf = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) == 6) else stem
+                if len(st_mf) == 5 and st_mf[:2] == "مي" and st_mf[3] == "ا":
+                    cand_mw = "و" + st_mf[2] + st_mf[4]
+                    if self._is_al_ayn_attested(cand_mw):
+                        return {
+                            "word": raw, "clean": variant, "root": cand_mw, "wazn": "مِفْعَال",
+                            "prefix": pfx, "suffix": sfx, "confidence": 0.98,
+                            "candidates": [(cand_mw, 0.98, "ibn_usfur_mithal_mifal")],
+                            "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                            "locus": "ibn_usfur_mithal_mifal", "competitors": [],
+                            "register": "asl", "inject": True, "abstain": False,
+                        }
+
+                # 3. Mithāl Wāwī مَفْعِل / مَفْعَل (موقع -> وقع, موعد -> وعد, موضع -> وضع, موقف -> وقف, موطن -> وطن)
+                # Guard against مَفْعُول passive participles of Mithāl Wāwī (موقوت -> وقت, موجود -> وجد, موعود -> وعد).
+                st_m4 = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) == 5) else stem
+                if len(st_m4) == 4 and st_m4[:2] == "مو" and st_m4[3] not in ("ى", "ا", "ة", "ء", "و") and not (len(stem) == 5 and stem[3] == "و"):
+                    cand_mw4 = st_m4[1:]
+                    if self._is_al_ayn_attested(cand_mw4):
+                        return {
+                            "word": raw, "clean": variant, "root": cand_mw4, "wazn": "مَفْعِل",
+                            "prefix": pfx, "suffix": sfx, "confidence": 0.97,
+                            "candidates": [(cand_mw4, 0.97, "ibn_malik_mithal_mafil")],
+                            "tier": "L3_8_basran_v56_invariants", "status": "zahir",
+                            "locus": "ibn_malik_mithal_mafil", "competitors": [],
+                            "register": "asl", "inject": True, "abstain": False,
+                        }
+
+                # 4. Vocalized Form II Hollow Imperfect / Participle with Shadda on Medial Glide
+                # (يُبَيِّنُ -> بين, يُزَيِّنُ -> زين, يُصَوِّرُ -> صور, يُكَوِّنُ -> كون, مُبَيِّن -> بين)
+                if has_shadda and len(stem) == 4 and stem[0] in ("ي", "ت", "ن", "أ", "م") and stem[2] in ("ي", "و"):
+                    gch = stem[2]
+                    if (gch + "\u0651") in raw or re.search(gch + r"[\u064e-\u0650]\u0651", raw):
+                        cand_h2 = HAMZA_ROOT_RESTORATION_MAP.get(stem[1:], stem[1:])
+                        if self._is_strong_root(cand_h2):
+                            wz_h2 = "مُفَعِّل" if stem[0] == "م" else "يُفَعِّلُ"
+                            return {
+                                "word": raw, "clean": variant, "root": cand_h2, "wazn": wz_h2,
+                                "prefix": pfx, "suffix": sfx, "confidence": 0.98,
+                                "candidates": [(cand_h2, 0.98, "khalil_form2_hollow_shadda")],
+                                "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                                "locus": "khalil_form2_hollow_shadda", "competitors": [],
+                                "register": "asl", "inject": True, "abstain": False,
+                            }
+
+                # 5. Vocalized Geminate Past Plural + وا (ظَنُّوا -> ظنن, ضَلُّوا -> ضلل, رَدُّوا -> ردد, صَدُّوا -> صدد)
+                if has_shadda and not has_tanwin and sfx == "" and len(stem) == 4 and stem.endswith("وا") and pfx in ("", "و", "ف", "ل"):
+                    c1_g, c2_g = stem[0], stem[1]
+                    if c1_g != c2_g and ((c2_g + "\u0651") in raw or re.search(re.escape(c2_g) + r"[\u064b-\u0650]\u0651", raw)):
+                        cand_gm = HAMZA_ROOT_RESTORATION_MAP.get(c1_g + c2_g + c2_g, c1_g + c2_g + c2_g)
+                        if self._is_strong_root(cand_gm):
+                            return {
+                                "word": raw, "clean": variant, "root": cand_gm, "wazn": "فَعَلُوا",
+                                "prefix": pfx, "suffix": "وا", "confidence": 0.98,
+                                "candidates": [(cand_gm, 0.98, "khalil_mudaaf_past_plural")],
+                                "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                                "locus": "khalil_mudaaf_past_plural", "competitors": [],
+                                "register": "asl", "inject": True, "abstain": False,
+                            }
+
+            # 6. Unambiguous Form IV Past أَفْعَلَ + Verbal Subject/Object Clitics
+            # (أشركوا -> شرك, أنفقوا -> نفق, أنزلناه -> نزل, أرسلناك -> رسل, أحسنوا -> حسن, أخرجوا -> خرج)
+            if not has_tanwin:
+                for p4 in _VERB_PFX_IV:
+                    if p4 and not variant.startswith(p4):
+                        continue
+                    rem4 = variant[len(p4):]
+                    if len(rem4) < 6 or rem4[0] != "أ":
+                        continue
+                    for s4 in _VERB_SFX_IV:
+                        if rem4.endswith(s4) and len(rem4) - len(s4) == 4:
+                            st4 = rem4[:-len(s4)]
+                            # Guard Form VIII of Mahmūz al-Fāʾ (أتمروا -> أمر, أتمنوا -> أمن) where ت is infix, not C1.
+                            if st4.startswith("أت") and self._is_al_ayn_attested("أ" + st4[2:]):
+                                continue
+                            cand4 = HAMZA_ROOT_RESTORATION_MAP.get(st4[1:], st4[1:])
+                            if self._is_al_ayn_attested(cand4):
+                                return {
+                                    "word": raw, "clean": variant, "root": cand4, "wazn": "أَفْعَلَ",
+                                    "prefix": p4, "suffix": s4, "confidence": 0.97,
+                                    "candidates": [(cand4, 0.97, "ibn_malik_form4_past_clitic")],
+                                    "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                                    "locus": "ibn_malik_form4_past_clitic", "competitors": [],
+                                    "register": "asl", "inject": True, "abstain": False,
+                                }
+
+                # 7. Mahmūz al-Fāʾ Imperfect & Participle with ؤ-seat ([ينتأم]ؤC2C3 -> أC2C3: نؤمن -> أمن, يؤخذ -> أخذ, تؤثرون -> أثر, مؤمن -> أمن)
+                for pfx, stem, sfx in _get_peels(variant):
+                    st_mh = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) == 5) else stem
+                    if len(st_mh) == 4 and st_mh[0] in ("ي", "ت", "ن", "أ", "م") and st_mh[1] == "ؤ":
+                        cand_mh = "أ" + st_mh[2] + st_mh[3]
+                        if self._is_al_ayn_attested(cand_mh):
+                            wz_mh = "مُفْعِل" if st_mh[0] == "م" else "يُفْعِلُ"
+                            return {
+                                "word": raw, "clean": variant, "root": cand_mh, "wazn": wz_mh,
+                                "prefix": pfx, "suffix": sfx, "confidence": 0.98,
+                                "candidates": [(cand_mh, 0.98, "ibn_jinni_mahmuz_fa_waw_seat")],
+                                "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                                "locus": "ibn_jinni_mahmuz_fa_waw_seat", "competitors": [],
+                                "register": "asl", "inject": True, "abstain": False,
+                            }
+
+                # 8. Pure Sound (SALIM) Form I Past + Verbal Plural/Person Suffix (كسبوا -> كسب, وتركنا -> ترك)
+                # and Form I Imperative Plural اِفْعُلُوا (اسجدوا -> سجد, اعبدوا -> عبد, ادخلوا -> دخل, اخرجوا -> خرج)
+                for p1 in ("", "و", "ف", "ل"):
+                    if p1 and not variant.startswith(p1):
+                        continue
+                    rem1 = variant[len(p1):]
+                    for s1 in ("وا", "تم", "تن", "تما", "ناه", "ناك", "ناهم", "ناكم", "ناها", "نا"):
+                        if not rem1.endswith(s1):
+                            continue
+                        st1 = rem1[:-len(s1)]
+                        # Form I sound past: 3 pure non-weak, non-geminate consonants attested in Kitāb al-ʿAyn
+                        if (
+                            len(st1) == 3
+                            and st1[1] != st1[2]
+                            and not any(c in "اويىءأإآئؤ" for c in st1)
+                            and self._is_al_ayn_attested(st1)
+                        ):
+                            return {
+                                "word": raw, "clean": variant, "root": st1, "wazn": "فَعَلَ",
+                                "prefix": p1, "suffix": s1, "confidence": 0.97,
+                                "candidates": [(st1, 0.97, "khalil_salim_form1_past")],
+                                "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                                "locus": "khalil_salim_form1_past", "competitors": [],
+                                "register": "asl", "inject": True, "abstain": False,
+                            }
+                        # Form I sound imperative plural: ا + 3 SALIM consonants + وا (اسجدوا, اعبدوا, ادخلوا, اخرجوا)
+                        if (
+                            s1 == "وا"
+                            and len(st1) == 4
+                            and st1[0] == "ا"
+                            and st1[2] != st1[3]
+                            and not any(c in "اويىءأإآئؤ" for c in st1[1:])
+                            and self._is_al_ayn_attested(st1[1:])
+                        ):
+                            return {
+                                "word": raw, "clean": variant, "root": st1[1:], "wazn": "اِفْعُلُوا",
+                                "prefix": p1, "suffix": "وا", "confidence": 0.97,
+                                "candidates": [(st1[1:], 0.97, "khalil_salim_form1_imp")],
+                                "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                                "locus": "khalil_salim_form1_imp", "competitors": [],
+                                "register": "asl", "inject": True, "abstain": False,
+                            }
+
+                # 9. Ibn ʿUṣfūr Mithāl Wāwī vs. Nāqiṣ Imperfect Plural Disambiguation
+                # Run on `variants_df[0]` (`clean_dagger`) only so Form VI dagger-alif verbs (تَرَٰضَوْا -> تراضوا)
+                # are not misread on their bare rasm (`ترضوا`) as Mithāl Wāwī.
+                if variant == variants_df[0]:
+                    for p1 in ("", "و", "ف", "ل", "س", "فس", "وس"):
+                        if p1 and not variant.startswith(p1):
+                            continue
+                        rem1 = variant[len(p1):]
+                        for s1 in ("ون", "وا", "وه", "وها", "وهم", "وكم", "وك", "ونك", "ونه", "ونهم"):
+                            if not rem1.endswith(s1):
+                                continue
+                            st1 = rem1[:-len(s1)]
+                            if len(st1) == 3 and st1[0] in ("ي", "ت", "ن", "أ"):
+                                c1_v, c2_v = st1[1], st1[2]
+                                has_sukun_c1 = ((c1_v + "\u0652") in raw) or ((c1_v + "\u06e1") in raw)
+                                has_mudaria_vow = ((st1[0] + "\u064e") in raw) or ((st1[0] + "\u064f") in raw)
+                                has_shadda_c2 = has_shadda and (c2_v + "\u0651") in raw
+                                st1_att = self._is_al_ayn_attested(st1)
+                                cand_nq_v = self._pick_naqis_root(c1_v, c2_v, "و" if s1.startswith("و") else "")
+                                # In vocalized Arabic, `[يتنأ]َ/ُ + C1ْ + C2 + ون/وا` is unambiguously Nāqiṣ `يَفْعُونَ` (e.g. يَرْجُونَ, يَتْلُونَ, تَبْدُونَ).
+                                if has_sukun_c1 and has_mudaria_vow and cand_nq_v and self._is_al_ayn_attested(cand_nq_v):
+                                    return {
+                                        "word": raw, "clean": variant, "root": cand_nq_v, "wazn": "يَفْعُونَ",
+                                        "prefix": p1, "suffix": s1, "confidence": 0.97,
+                                        "candidates": [(cand_nq_v, 0.97, "ibn_usfur_naqis_impf_sukun")],
+                                        "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                                        "locus": "ibn_usfur_naqis_impf_sukun", "competitors": [],
+                                        "register": "asl", "inject": True, "abstain": False,
+                                    }
+                                if not st1_att:
+                                    cand_mw_v = "و" + c1_v + c2_v
+                                    ok_mw = (not has_sukun_c1) and (not has_shadda_c2) and self._is_al_ayn_attested(cand_mw_v)
+                                    if ok_mw and (not cand_nq_v or self._root_kathra_score(cand_mw_v) > self._root_kathra_score(cand_nq_v)):
+                                        return {
+                                            "word": raw, "clean": variant, "root": cand_mw_v, "wazn": "يَفْعِلُ",
+                                            "prefix": p1, "suffix": s1, "confidence": 0.97,
+                                            "candidates": [(cand_mw_v, 0.97, "ibn_usfur_mithal_impf_pl")],
+                                            "tier": "L3_8_basran_v56_invariants", "status": "nass",
+                                            "locus": "ibn_usfur_mithal_impf_pl", "competitors": [],
+                                            "register": "asl", "inject": True, "abstain": False,
+                                        }
+        return None
+
+    def _analyze_derived_fallback_v56(
+        self,
+        raw: str,
+        clean_bare: str,
+        clean_dagger: str,
+        has_shadda: bool,
+        has_tanwin: bool,
+        _get_peels: Any,
+    ) -> Optional[Dict[str, Any]]:
+        """
+        Layer 5 Comprehensive Basran-Andalusian Derived-Form & Compound-Clitic Analyzer.
+        Invoked ONLY when Layers 0–4 abstain, recovering Forms I–X, compound subject+object
+        clitics, defective/hollow/geminate plurals, and quadriliterals with zero regressions.
+        """
+        _V56_PFX = (
+            "", "وال", "فال", "بال", "كال", "ولل", "فلل", "ال", "لل",
+            "فلي", "ولي", "فلت", "ولت", "فلن", "ولن", "فس", "وس", "أو", "أف", "ول", "فل", "وب",
+            "س", "ل", "و", "ف", "ب", "ك", "أ",
+        )
+        _V56_SFX = (
+            "",
+            "تموه", "تموها", "تموهم",
+            "ناهما", "ناهم", "ناكم", "ناكن", "ناه", "ناها", "ناك", "ناني",
+            "ونكم", "ونهم", "ونها", "ونه", "ونك", "وني",
+            "وهم", "وكم", "وهما", "وهن", "وه", "وها", "وك",
+            "تهم", "تكم", "تهما", "ته", "تها", "تك", "تني", "تنا",
+            "ينكم", "ينهم", "ينها", "ينه", "ينك",
+            "تما", "هما", "كما", "وا", "ون", "ين", "ان", "ات", "تم", "تن", "نا", "ني",
+            "هم", "هن", "كم", "كن", "ها", "ه", "ك", "ي", "ت", "ا", "و",
+        )
+
+        def _ret(variant: str, root: str, wz: str, pfx: str, sfx: str, locus: str) -> Dict[str, Any]:
+            r_fin = HAMZA_ROOT_RESTORATION_MAP.get(root, root)
+            return {
+                "word": raw, "clean": variant, "root": r_fin, "wazn": wz,
+                "prefix": pfx, "suffix": sfx, "confidence": 0.94,
+                "candidates": [(r_fin, 0.94, locus)],
+                "tier": "L5_classical_derived_fallback", "status": "zahir",
+                "locus": locus, "competitors": [],
+                "register": "asl", "inject": True, "abstain": False,
+            }
+
+        def _peel_compound(surf: str) -> List[Tuple[str, str, str]]:
+            out: List[Tuple[str, str, str]] = [("", surf, "")]
+            seen_s = {("", surf, "")}
+            for p in _V56_PFX:
+                if p and not surf.startswith(p):
+                    continue
+                rem = surf[len(p):]
+                if len(rem) < 2:
+                    continue
+                # Note: for compound jussive/future proclitics `فلي / ولي / فلت / ولت / فلن / ولن`,
+                # the mudari'a prefix letter (`ي/ت/ن`) belongs to the verb stem!
+                if p in ("فلي", "ولي", "فلت", "ولت", "فلن", "ولن"):
+                    p_eff = p[:-1]
+                    rem = p[-1] + rem
+                else:
+                    p_eff = p
+                for s in _V56_SFX:
+                    if s and (not rem.endswith(s) or len(rem) - len(s) < 2):
+                        continue
+                    st = rem[:-len(s)] if s else rem
+                    tup = (p_eff, st, s)
+                    if tup not in seen_s:
+                        seen_s.add(tup)
+                        out.append(tup)
+            return out
+
+        def _norm_h(ch: str) -> str:
+            return "أ" if ch in ("أ", "إ", "آ", "ئ", "ؤ", "ء") else ch
+
+        variants = (clean_dagger,) if clean_dagger == clean_bare else (clean_dagger, clean_bare)
+
+        # First preserve original Layer 5 exact checks (Form VIII masdar, Form VII, Form II masdar)
+        for variant in ((clean_bare,) if clean_bare == clean_dagger else (clean_bare, clean_dagger)):
+            v_norm = variant.replace("إ", "ا").replace("أ", "ا")
+            for pfx, stem, sfx in _get_peels(v_norm):
+                st_core = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) >= 5) else stem
+                if len(st_core) == 6 and st_core[0] == "ا" and st_core[2] == "ت" and st_core[4] == "ا":
+                    cand_r = HAMZA_ROOT_RESTORATION_MAP.get(st_core[1] + st_core[3] + st_core[5], st_core[1] + st_core[3] + st_core[5])
+                    if self._is_strong_root(cand_r):
+                        return _ret(variant, cand_r, "اِفْتِعَال", pfx, sfx, "classical_form8_masdar")
+                if len(st_core) == 5 and st_core[:2] in ("ين", "تن", "ان", "من"):
+                    cand_r = HAMZA_ROOT_RESTORATION_MAP.get(st_core[2:], st_core[2:])
+                    if self._is_strong_root(cand_r):
+                        wz_7 = "مُنْفَعِل" if st_core.startswith("م") else ("اِنْفَعَلَ" if st_core.startswith("ا") else "يَنْفَعِلُ")
+                        return _ret(variant, cand_r, wz_7, pfx, sfx, "classical_form7")
+                if len(st_core) == 5 and st_core[0] == "ت" and st_core[3] == "ي":
+                    cand_r = HAMZA_ROOT_RESTORATION_MAP.get(st_core[1] + st_core[2] + st_core[4], st_core[1] + st_core[2] + st_core[4])
+                    if self._is_strong_root(cand_r):
+                        return _ret(variant, cand_r, "تَفْعِيل", pfx, sfx, "classical_form2_masdar")
+
+        # Comprehensive v5.6 Basran-Andalusian Derived-Form Recovery (ordered most specific -> most general)
+        for variant in variants:
+            # Direct small irregulars when Layer 4 abstained: آل -> أول, جاءو/جاءوك -> جيأ, يحي -> حيي, يشأ -> شيأ, ساغ -> سوغ
+            if variant in ("آل", "وآل", "فآل", "لآل", "بآل"):
+                return _ret(variant, "أول", "فَعَل", variant[:-2], "", "basran_v56_al_hollow")
+            if variant in ("يحي", "ويحي", "فيحي", "ليحي", "نحي", "تحي"):
+                return _ret(variant, "حيي", "يُفْعِلُ", variant[:-3], "", "basran_v56_yuhyi")
+            if variant in ("يشأ", "ويشأ", "فيشأ", "تشأ", "نشأ", "أشأ") and variant[-2:] == "شأ":
+                if variant != "نشأ":
+                    return _ret(variant, "شيأ", "يَفْعَلْ", variant[:-3], "", "basran_v56_yasha")
+
+            peels = _peel_compound(variant)
+
+            # Pass A: Re-check heritage stems (V5_HERITAGE_STEM_LEXICON & V5_LAFIF_AND_NAQIS_STEMS) under compound clitics
+            # (catches أرأيتم -> أ + رأيتم, أرأيت -> أ + رأيت, أجئتنا -> أ + جئت + نا, جاءوك -> جاء + وك, يسألونك -> يسأل + ونك)
+            for pfx, stem, sfx in peels:
+                if stem in V5_HERITAGE_STEM_LEXICON:
+                    r_h, w_h, ck = V5_HERITAGE_STEM_LEXICON[stem]
+                    return _ret(variant, r_h, w_h, pfx, sfx, f"compound_{ck}")
+                if stem in V5_LAFIF_AND_NAQIS_STEMS:
+                    r_h, w_h = V5_LAFIF_AND_NAQIS_STEMS[stem]
+                    return _ret(variant, r_h, w_h, pfx, sfx, "compound_lafif_naqis")
+
+            # Pass B: Form X (استفعل / يستفعل / مستفعل / استفعال) — sound, hollow, defective
+            for pfx, stem, sfx in peels:
+                st = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) >= 6) else stem
+                st_a = "ا" + st[1:] if st.startswith(("أ", "إ")) else st
+                if len(st_a) == 6 and st_a[:3] in ("است", "يست", "تست", "نست", "أست", "مست"):
+                    c1, c2, c3 = _norm_h(st_a[3]), _norm_h(st_a[4]), _norm_h(st_a[5])
+                    wz10 = "مُسْتَفْعِل" if st_a[0] == "م" else ("اِسْتَفْعَلَ" if st_a[0] == "ا" else "يَسْتَفْعِلُ")
+                    if c2 in ("ا", "ي"):
+                        hr = self._pick_hollow_root(c1, c3, st_a)
+                        if hr:
+                            return _ret(variant, hr, wz10, pfx, sfx, "basran_v56_form10_hollow")
+                    cand = c1 + c2 + c3
+                    if self._is_strong_root(cand):
+                        return _ret(variant, cand, wz10, pfx, sfx, "basran_v56_form10")
+                if len(st_a) == 7 and st_a.startswith("است") and st_a[5] == "ا":
+                    cand = _norm_h(st_a[3]) + _norm_h(st_a[4]) + _norm_h(st_a[6])
+                    if self._is_strong_root(cand):
+                        return _ret(variant, cand, "اِسْتِفْعَال", pfx, sfx, "basran_v56_form10_masdar")
+                if len(st_a) == 5 and st_a[:3] in ("يست", "تست", "نست", "أست", "است", "مست") and sfx in ("ون", "وا", "و", "وهم", "وكم", "وه", "وها", "وك"):
+                    nr = self._pick_naqis_root(_norm_h(st_a[3]), _norm_h(st_a[4]))
+                    if nr:
+                        wz10 = "اِسْتَفْعَلَ" if st_a[0] == "ا" else "يَسْتَفْعِلُ"
+                        return _ret(variant, nr, wz10, pfx, sfx, "basran_v56_form10_naqis")
+
+            # Pass C: Form VI (تفاعل / يتفاعل / متفاعل) including hamzated يتساءلون -> سأل
+            for pfx, stem, sfx in peels:
+                st = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) >= 6) else stem
+                if len(st) == 6 and st[:2] in ("يت", "تت", "نت", "أت", "مت") and st[3] == "ا":
+                    cand = _norm_h(st[2]) + _norm_h(st[4]) + _norm_h(st[5])
+                    if self._is_strong_root(cand):
+                        wz6 = "مُتَفَاعِل" if st[0] == "م" else "يَتَفَاعَلُ"
+                        return _ret(variant, cand, wz6, pfx, sfx, "basran_v56_form6")
+                if len(st) == 5 and st[0] == "ت" and st[2] == "ا":
+                    cand = _norm_h(st[1]) + _norm_h(st[3]) + _norm_h(st[4])
+                    if self._is_strong_root(cand):
+                        return _ret(variant, cand, "تَفَاعَلَ", pfx, sfx, "basran_v56_form6")
+
+            # Pass D: Form VIII (افتعل / يفتعل / مفتعل) — sound, hollow, defective plural (يهتدون / تهتدون / يبتغون), hamza-initial (ائتوني)
+            for pfx, stem, sfx in peels:
+                st = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) >= 5) else stem
+                st_a = "ا" + st[1:] if st.startswith(("أ", "إ")) else st
+                if len(st_a) == 5 and st_a[0] in ("ا", "ي", "ت", "ن", "أ", "م") and st_a[2] == "ت":
+                    c1, c2, c3 = _norm_h(st_a[1]), _norm_h(st_a[3]), _norm_h(st_a[4])
+                    wz8 = "مُفْتَعِل" if st_a[0] == "م" else ("اِفْتَعَلَ" if st_a[0] == "ا" else "يَفْتَعِلُ")
+                    if c2 == "ا":
+                        hr = self._pick_hollow_root(c1, c3, st_a)
+                        if hr:
+                            return _ret(variant, hr, wz8, pfx, sfx, "basran_v56_form8_hollow")
+                    if c3 in ("ى", "ي"):
+                        nr = self._pick_naqis_root(c1, c2, "ي")
+                        if nr:
+                            return _ret(variant, nr, wz8, pfx, sfx, "basran_v56_form8_naqis")
+                    cand = c1 + c2 + c3
+                    if self._is_strong_root(cand):
+                        return _ret(variant, cand, wz8, pfx, sfx, "basran_v56_form8")
+                # Defective Form VIII plural/imperfect (يهتدون -> هدي, تهتدون -> هدي, يبتغون -> بغي, اشتروا -> شري)
+                if len(st_a) == 4 and st_a[0] in ("ا", "ي", "ت", "ن", "أ", "م") and st_a[2] == "ت" and sfx in ("ون", "وا", "و", "ين", "وه", "وها", "وهم", "وكم", "ونك", "ونه", "ونهم"):
+                    nr = self._pick_naqis_root(_norm_h(st_a[1]), _norm_h(st_a[3]))
+                    if nr:
+                        wz8 = "مُفْتَعِل" if st_a[0] == "م" else ("اِفْتَعَلَ" if st_a[0] == "ا" else "يَفْتَعِلُ")
+                        return _ret(variant, nr, wz8, pfx, sfx, "basran_v56_form8_naqis_pl")
+                # Hamza-initial Form I/VIII imperative (ائتوني -> أتي)
+                if st_a == "ائت" and sfx in ("وا", "وني", "ون", "و", "وه", "وها", "وهم"):
+                    return _ret(variant, "أتي", "اِفْعِلُوا", pfx, sfx, "basran_v56_imp_ata")
+
+            # Pass E: Form V (تفعل / يتفعل / متفعل: فليتوكل -> وكل) & Quadriliteral Form II (يتسلسل -> سلسل, تغلغلوا -> غلغل)
+            for pfx, stem, sfx in peels:
+                st = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) >= 5) else stem
+                if len(st) == 5 and st[:2] in ("يت", "تت", "نت", "أت", "مت"):
+                    cand = _norm_h(st[2]) + _norm_h(st[3]) + _norm_h(st[4])
+                    if cand[2] in ("ى", "ي"):
+                        nr = self._pick_naqis_root(cand[0], cand[1], "ي")
+                        if nr:
+                            wz5 = "مُتَفَعِّل" if st[0] == "م" else "يَتَفَعَّلُ"
+                            return _ret(variant, nr, wz5, pfx, sfx, "basran_v56_form5_naqis")
+                    if self._is_strong_root(cand):
+                        wz5 = "مُتَفَعِّل" if st[0] == "م" else "يَتَفَعَّلُ"
+                        return _ret(variant, cand, wz5, pfx, sfx, "basran_v56_form5")
+                # Reduplicated quadriliteral Form II: يتC1C2C1C2 / تC1C2C1C2 (يتسلسل -> سلسل, تغلغلوا -> غلغل)
+                if len(st) == 6 and st[:2] in ("يت", "تت", "نت", "أت", "مت") and st[2:4] == st[4:6]:
+                    return _ret(variant, st[2:6], "يَتَفَعْلَلُ", pfx, sfx, "basran_v56_quad_form2")
+                if len(st) == 5 and st[0] == "ت" and st[1:3] == st[3:5]:
+                    return _ret(variant, st[1:5], "تَفَعْلَلَ", pfx, sfx, "basran_v56_quad_form2")
+
+            # Pass F: Form III (فاعل / يفاعل / مفاعل: يعالج -> علج, يغادر -> غدر, يقاتلون -> قتل, يقاتلوكم -> قتل)
+            for pfx, stem, sfx in peels:
+                st = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) >= 5) else stem
+                if len(st) == 5 and st[0] in ("ي", "ت", "ن", "أ", "م") and st[2] == "ا":
+                    cand = _norm_h(st[1]) + _norm_h(st[3]) + _norm_h(st[4])
+                    if self._is_strong_root(cand):
+                        wz3 = "مُفَاعِل" if st[0] == "م" else "يُفَاعِلُ"
+                        return _ret(variant, cand, wz3, pfx, sfx, "basran_v56_form3")
+
+            # Pass G: Form IV (أفعل / يفعل / مفعل / إفعال) & Defective Form IV (فأنجيناه -> نجو, تحصى -> حصي, إباحة -> بوح)
+            for pfx, stem, sfx in peels:
+                if len(stem) == 5 and stem[0] == "أ" and stem[4] in ("ي", "ى") and sfx:
+                    nr = self._pick_naqis_root(_norm_h(stem[1]), _norm_h(stem[2]))
+                    if nr:
+                        return _ret(variant, nr, "أَفْعَلَ", pfx, sfx, "basran_v56_form4_naqis")
+                if len(stem) == 4 and stem[0] in ("أ", "ا", "ي", "ت", "ن", "م"):
+                    if stem[3] in ("ى", "ي") and stem[0] in ("ي", "ت", "ن", "أ"):
+                        nr = self._pick_naqis_root(_norm_h(stem[1]), _norm_h(stem[2]))
+                        if nr:
+                            return _ret(variant, nr, "يُفْعَلُ", pfx, sfx, "basran_v56_form4_naqis_impf")
+                    if stem[0] in ("أ", "ا", "ي", "ت", "ن", "م"):
+                        cand = _norm_h(stem[1]) + _norm_h(stem[2]) + _norm_h(stem[3])
+                        if self._is_al_ayn_attested(cand):
+                            wz14 = (
+                                "مَفْعَل" if stem[0] == "م"
+                                else ("أَفْعَلَ" if stem[0] == "أ" else ("اِفْعَلْ" if stem[0] == "ا" else "يَفْعَلُ"))
+                            )
+                            return _ret(variant, cand, wz14, pfx, sfx, "basran_v56_form1_4_compound")
+                # Hollow Form IV masdar إِفَالَة (إباحة -> بوح, إرادة -> رود, إدارة -> دور, إثارة -> ثور)
+                if len(stem) == 5 and stem[0] in ("إ", "ا") and stem[2] == "ا" and stem[4] in ("ة", "ت"):
+                    hr = self._pick_hollow_root(_norm_h(stem[1]), _norm_h(stem[3]), stem)
+                    if hr:
+                        return _ret(variant, hr, "إِفْعَالَة", pfx, sfx, "basran_v56_form4_hollow_masdar")
+
+            # Pass H: Broken Plurals & Derived Nominals (أفعال، أفاعيل، فاعل، فعال، فعلى، مفعلة، أفعول)
+            for pfx, stem, sfx in peels:
+                st_f = stem[:-1] if (stem.endswith(("ة", "ت")) and len(stem) >= 4) else stem
+                # أَفْعَال (آذانهم -> أذن, أنباء -> نبأ, أبناء -> بني)
+                if len(st_f) == 4 and st_f[0] == "آ" and st_f[2] == "ا":
+                    cand = "أ" + _norm_h(st_f[1]) + _norm_h(st_f[3])
+                    if self._is_strong_root(cand):
+                        return _ret(variant, cand, "أَفْعَال", pfx, sfx, "basran_v56_afal_madda")
+                if len(st_f) == 5 and st_f[0] in ("أ", "ا") and st_f[3] == "ا":
+                    cand = _norm_h(st_f[1]) + _norm_h(st_f[2]) + _norm_h(st_f[4])
+                    if self._is_strong_root(cand):
+                        return _ret(variant, cand, "أَفْعَال", pfx, sfx, "basran_v56_afal")
+                # أَفَاعِل (أكابر -> كبر, أفاضل -> فضل)
+                if len(st_f) == 5 and st_f[0] in ("أ", "ا") and st_f[2] == "ا":
+                    cand = _norm_h(st_f[1]) + _norm_h(st_f[3]) + _norm_h(st_f[4])
+                    if self._is_strong_root(cand):
+                        return _ret(variant, cand, "أَفَاعِل", pfx, sfx, "basran_v56_afail")
+                # فَاعِل / فَاعِلَة (وللكافرين -> كفر, خائنة -> خون, السائبة -> سيب, شاكلته -> شكل)
+                if len(st_f) == 4 and st_f[1] == "ا":
+                    if st_f[2] in ("ئ", "ء"):
+                        hr = self._pick_hollow_root(_norm_h(st_f[0]), _norm_h(st_f[3]), st_f)
+                        if hr:
+                            return _ret(variant, hr, "فَاعِل", pfx, sfx, "basran_v56_hollow_fail")
+                    cand = _norm_h(st_f[0]) + _norm_h(st_f[2]) + _norm_h(st_f[3])
+                    if self._is_al_ayn_attested(cand):
+                        return _ret(variant, cand, "فَاعِل", pfx, sfx, "basran_v56_fail")
+                # فَعَال / فِعَال / فُعَال (ولعذاب -> عذب, فضاء -> فضو, وراء -> وري, خيانة -> خون)
+                if len(st_f) == 4 and st_f[2] == "ا":
+                    if st_f[3] == "ء":
+                        nr = self._pick_naqis_root(_norm_h(st_f[0]), _norm_h(st_f[1]))
+                        if nr:
+                            return _ret(variant, nr, "فَعَال", pfx, sfx, "basran_v56_naqis_faal")
+                    if st_f[1] == "ي":
+                        hr = self._pick_hollow_root(_norm_h(st_f[0]), _norm_h(st_f[3]), st_f)
+                        if hr:
+                            return _ret(variant, hr, "فِعَالَة", pfx, sfx, "basran_v56_hollow_fialah")
+                    cand = _norm_h(st_f[0]) + _norm_h(st_f[1]) + _norm_h(st_f[3])
+                    if self._is_al_ayn_attested(cand):
+                        return _ret(variant, cand, "فَعَال", pfx, sfx, "basran_v56_faal")
+                # فُعْلَى / فَعْلَى (أنثى -> أنث, أنثيين -> أنث)
+                if len(stem) == 4 and stem[3] in ("ى", "ي"):
+                    cand = _norm_h(stem[0]) + _norm_h(stem[1]) + _norm_h(stem[2])
+                    if self._is_strong_root(cand):
+                        return _ret(variant, cand, "فُعْلَى", pfx, sfx, "basran_v56_fula")
+                # مَفْعَل / مَفْعَلَة hollow (مآب -> أوب, المفازة -> فوز)
+                if len(st_f) == 3 and st_f[0] == "م" and st_f[1] == "آ":
+                    hr = self._pick_hollow_root("أ", _norm_h(st_f[2]), st_f)
+                    if hr:
+                        return _ret(variant, hr, "مَفْعَل", pfx, sfx, "basran_v56_mafal_madda")
+                if len(st_f) == 4 and st_f[0] == "م" and st_f[2] == "ا":
+                    hr = self._pick_hollow_root(_norm_h(st_f[1]), _norm_h(st_f[3]), st_f)
+                    if hr:
+                        return _ret(variant, hr, "مَفْعَل", pfx, sfx, "basran_v56_mafal_hollow")
+                # أُفْعُول (الأسلوب -> سلب)
+                if len(st_f) == 5 and st_f[0] in ("أ", "ا") and st_f[3] == "و":
+                    cand = _norm_h(st_f[1]) + _norm_h(st_f[2]) + _norm_h(st_f[4])
+                    if self._is_strong_root(cand):
+                        return _ret(variant, cand, "أُفْعُول", pfx, sfx, "basran_v56_uful")
+                # 3-letter hollow past (ساغ -> سوغ) or attested triliteral under compound clitics (وهنا -> وهن)
+                if len(stem) == 3 and stem[1] == "ا" and not has_tanwin:
+                    hr = self._pick_hollow_root(_norm_h(stem[0]), _norm_h(stem[2]), stem)
+                    if hr:
+                        return _ret(variant, hr, "فَعَلَ", pfx, sfx, "basran_v56_hollow_past3")
+                # Unvocalized geminate past plural (ظنوا -> ظنن, مدوا -> مدد) when Layer 4 abstained
+                if len(stem) == 2 and sfx in ("وا", "و") and stem[0] != stem[1]:
+                    cand_g = _norm_h(stem[0]) + _norm_h(stem[1]) + _norm_h(stem[1])
+                    if self._is_al_ayn_attested(cand_g):
+                        return _ret(variant, cand_g, "فَعَلُوا", pfx, sfx, "basran_v56_geminate_pl")
+                # Geminate مَفْعَلَة (مزلة -> زلل, محبة -> حبب, مودة -> ودد)
+                if len(stem) == 4 and stem[0] == "م" and stem[3] in ("ة", "ت") and stem[1] != stem[2]:
+                    cand_mg = _norm_h(stem[1]) + _norm_h(stem[2]) + _norm_h(stem[2])
+                    if self._is_al_ayn_attested(cand_mg):
+                        return _ret(variant, cand_mg, "مَفْعَلَة", pfx, sfx, "basran_v56_mafalah_gem")
+
+        return None
 
     def analyze_word(self, word: str) -> Dict[str, Any]:
         """
@@ -1879,3 +2632,26 @@ class RootformerAnalyzerV5(RootformerAnalyzerV4):
         """
         res = self.analyze_word(word)
         return (res["prefix"], res["root"], res["wazn"], res["suffix"])
+
+    def lemmatize(self, word: str, return_pos: bool = False):
+        """
+        Returns the canonical Arabic dictionary lemma for `word` derived from Khalīlian
+        `(root, wazn)` + `TasrifEngine` (or `(lemma, pos)` when `return_pos=True`).
+        """
+        from rootformer_analyzer.contextual import lemmatize_analysis
+        return lemmatize_analysis(self, word, return_pos=return_pos)
+
+    def lemmatize_text(self, text: str, return_pos: bool = False) -> List[Any]:
+        """
+        Lemmatizes every Arabic token in `text` using `lemmatize(tok, return_pos=return_pos)`.
+        """
+        from rootformer_analyzer.contextual import _ARABIC_WORD_RE, lemmatize_analysis
+        return [lemmatize_analysis(self, tok, return_pos=return_pos) for tok in _ARABIC_WORD_RE.findall(text or "")]
+
+    def analyze_sentence(self, text: str, sarfi_disambiguator: Optional[Any] = None) -> Dict[str, Any]:
+        """
+        Multi-layer contextual Arabic sentence analysis combining `RootformerAnalyzerV5`,
+        `lemmatize()`, `SarfiHomographDisambiguator`, and Classical *Naḥw* governance cues.
+        """
+        from rootformer_analyzer.contextual import analyze_sentence_contextual
+        return analyze_sentence_contextual(self, text, sarfi_disambiguator=sarfi_disambiguator)
