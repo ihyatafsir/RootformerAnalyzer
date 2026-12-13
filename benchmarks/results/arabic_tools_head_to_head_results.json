@@ -13,7 +13,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُؤَثِّر",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "مُؤَثِّرٌ"
+        "camel_mle_diac": "مُؤَثِّرٌ",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُؤَثِّرِ"
       },
       {
         "sentence": "المؤثر فيه هو الأثر المفعول الحادث",
@@ -22,7 +24,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُؤَثَّر",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "المُؤَثِّر"
+        "camel_mle_diac": "المُؤَثِّر",
+        "mishkal_pred": "active",
+        "mishkal_diac": "الْمُؤَثِّرُ"
       },
       {
         "sentence": "ندعي أن محدث العالم خالق فاعل بالاختيار",
@@ -31,7 +35,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُحْدِث",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "مُحْدَث"
+        "camel_mle_diac": "مُحْدَث",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُحَدِّثِ"
       },
       {
         "sentence": "كل جسم محدث بعد العدم فهو حادث مخلوق",
@@ -40,7 +46,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُحْدَث",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "مُحْدَث"
+        "camel_mle_diac": "مُحْدَث",
+        "mishkal_pred": "passive",
+        "mishkal_diac": "مُحْدَثِ"
       },
       {
         "sentence": "لا بد للوجود من مرجح يرجح وجوده على عدمه",
@@ -49,7 +57,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُرَجِّح",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "مُرَجِّح"
+        "camel_mle_diac": "مُرَجِّح",
+        "mishkal_pred": "passive",
+        "mishkal_diac": "مُرَجَّحٍ"
       },
       {
         "sentence": "الطرف المرجح عليه هو الوجود الراجح",
@@ -58,7 +68,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُرَجَّح",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "المُرَجِّحِ"
+        "camel_mle_diac": "المُرَجِّحِ",
+        "mishkal_pred": "passive",
+        "mishkal_diac": "الْمُرَجَّحُ"
       },
       {
         "sentence": "العلة التامة موجب بالذات يقتضي معلوله",
@@ -67,7 +79,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُوجِب",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "مُوجِب"
+        "camel_mle_diac": "مُوجِب",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُوجِبُ"
       },
       {
         "sentence": "هذا الحكم موجب به في القضية الخبرية",
@@ -76,7 +90,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُوجَب",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "مُوجِب"
+        "camel_mle_diac": "مُوجِب",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُوجِبٌ"
       },
       {
         "sentence": "هذا الدليل مخصص يخصص العام بالقرينة",
@@ -85,7 +101,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُخَصِّص",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "مُخَصَّصٍ"
+        "camel_mle_diac": "مُخَصَّصٍ",
+        "mishkal_pred": "passive",
+        "mishkal_diac": "مُخَصَّصٌ"
       },
       {
         "sentence": "اللفظ العام المخصص بعض أفراده باق",
@@ -94,7 +112,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُخَصَّص",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "المُخَصَّصِ"
+        "camel_mle_diac": "المُخَصَّصِ",
+        "mishkal_pred": "passive",
+        "mishkal_diac": "الْمُخَصَّصُ"
       },
       {
         "sentence": "الشرط دليل مقيد للمطلق في الخطاب",
@@ -103,7 +123,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُقَيِّد",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "مُقَيَّد"
+        "camel_mle_diac": "مُقَيَّد",
+        "mishkal_pred": "passive",
+        "mishkal_diac": "مُقَيَّدُ"
       },
       {
         "sentence": "المطلق يحمل على المقيد بالقيد والشرط",
@@ -112,7 +134,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُقَيَّد",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "المُقَيَّد"
+        "camel_mle_diac": "المُقَيَّد",
+        "mishkal_pred": "passive",
+        "mishkal_diac": "الْمُقَيَّدِ"
       },
       {
         "sentence": "العقل قوة مدرك للكليات بالبداهة والحس",
@@ -121,7 +145,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُدْرِك",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "مُدْرِكٌ"
+        "camel_mle_diac": "مُدْرِكٌ",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُدْرِكَ"
       },
       {
         "sentence": "المعنى المدرك بالحس معلوم في الذهن",
@@ -130,7 +156,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُدْرَك",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "المُدْرِك"
+        "camel_mle_diac": "المُدْرِك",
+        "mishkal_pred": "active",
+        "mishkal_diac": "الْمُدْرِكُ"
       },
       {
         "sentence": "الفقيه المجتهد معلل يعلل الأحكام",
@@ -139,7 +167,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُعَلِّل",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "مُعَلَّلٍ"
+        "camel_mle_diac": "مُعَلَّلٍ",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُعَلِّلٌ"
       },
       {
         "sentence": "هذا الحكم معلل بعلة منضبطة لأجل المعلول",
@@ -148,7 +178,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُعَلَّل",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "مُعَلَّلٍ"
+        "camel_mle_diac": "مُعَلَّلٍ",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُعَلِّلُ"
       },
       {
         "sentence": "الصانع مكون للمركب يوجد أجزاءه",
@@ -157,7 +189,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُكَوِّن",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "مُكَوِّن"
+        "camel_mle_diac": "مُكَوِّن",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُكَوِّنٌ"
       },
       {
         "sentence": "الجسم المركب مكون من الأجزاء المؤتلفة",
@@ -166,7 +200,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُكَوَّن",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "مُكَوِّن"
+        "camel_mle_diac": "مُكَوِّن",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُكَوِّنٌ"
       },
       {
         "sentence": "الدليل لازم مقتضي بالذات لمدلوله",
@@ -175,7 +211,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُقْتَضٍ",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "مُقْتَضَى"
+        "camel_mle_diac": "مُقْتَضَى",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مقتضِي"
       },
       {
         "sentence": "الحكم الشرعي مقتضي به ومنه في النص",
@@ -184,7 +222,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُقْتَضًى",
         "camel_mle_pred": "passive",
-        "camel_mle_diac": "مُقْتَضَى"
+        "camel_mle_diac": "مُقْتَضَى",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مقتضِي"
       },
       {
         "sentence": "الذهن الإنساني متصور يتصور المعاني في الذهن",
@@ -193,7 +233,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُتَصَوِّر",
         "camel_mle_pred": "ambiguous",
-        "camel_mle_diac": "متصور"
+        "camel_mle_diac": "متصور",
+        "mishkal_pred": "unvocalized",
+        "mishkal_diac": "متصور"
       },
       {
         "sentence": "المعنى المتصور بالتصور في الذهن واضح",
@@ -202,7 +244,9 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُتَصَوَّر",
         "camel_mle_pred": "ambiguous",
-        "camel_mle_diac": "المتصور"
+        "camel_mle_diac": "المتصور",
+        "mishkal_pred": "unvocalized",
+        "mishkal_diac": "المتصور"
       },
       {
         "sentence": "هذا العالم متخصص في العلم الشرعي",
@@ -211,7 +255,9 @@
         "rootformer_pred": "active",
         "rootformer_vocal": "مُتَخَصِّص",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "مُتَخَصِّصٍ"
+        "camel_mle_diac": "مُتَخَصِّصٍ",
+        "mishkal_pred": "active",
+        "mishkal_diac": "مُتَخَصِّصٌ"
       },
       {
         "sentence": "هذا الفن هو المتخصص فيه عند الأصوليين",
@@ -220,9 +266,13 @@
         "rootformer_pred": "passive",
         "rootformer_vocal": "مُتَخَصَّص",
         "camel_mle_pred": "active",
-        "camel_mle_diac": "المُتَخَصِّصِ"
+        "camel_mle_diac": "المُتَخَصِّصِ",
+        "mishkal_pred": "active",
+        "mishkal_diac": "الْمُتَخَصِّصِ"
       }
-    ]
+    ],
+    "mishkal_correct": 12,
+    "mishkal_pct": 50.0
   },
   "qac_50268": {
     "RootformerAnalyzer_v5.5": {
@@ -483,6 +533,123 @@
         "net_delta_tokens": -527,
         "mcnemar_p_two_sided": 3.974210882426234e-08
       }
+    },
+    "Qalsadi_Lemmatizer_Imlaei": {
+      "total": 50268,
+      "predicted": 45450,
+      "abstain": 4818,
+      "abstain_pct": 9.58,
+      "true_root_correct": 37163,
+      "true_root_acc_pct": 73.93,
+      "true_gated_prec_pct": 81.77,
+      "true_wrong": 8287,
+      "true_qr": 4.48,
+      "wildcard_root_correct": 37163,
+      "wildcard_root_acc_pct": 73.93,
+      "wildcard_gated_prec_pct": 81.77,
+      "wildcard_wrong": 8287,
+      "wildcard_qr": 4.48,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 92.32,
+          "wildcard_pct": 92.32
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 62.83,
+          "wildcard_pct": 62.83
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 40.61,
+          "wildcard_pct": 40.61
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 74.24,
+          "wildcard_pct": 74.24
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "Qalsadi_MaxFreq_Imlaei": {
+      "total": 50268,
+      "predicted": 45701,
+      "abstain": 4567,
+      "abstain_pct": 9.09,
+      "true_root_correct": 37222,
+      "true_root_acc_pct": 74.05,
+      "true_gated_prec_pct": 81.45,
+      "true_wrong": 8479,
+      "true_qr": 4.39,
+      "wildcard_root_correct": 37222,
+      "wildcard_root_acc_pct": 74.05,
+      "wildcard_gated_prec_pct": 81.45,
+      "wildcard_wrong": 8479,
+      "wildcard_qr": 4.39,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 92.51,
+          "wildcard_pct": 92.51
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 68.56,
+          "wildcard_pct": 68.56
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 34.93,
+          "wildcard_pct": 34.93
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 65.28,
+          "wildcard_pct": 65.28
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "Mishkal_Contextual_Imlaei": {
+      "total": 50268,
+      "predicted": 42349,
+      "abstain": 7919,
+      "abstain_pct": 15.75,
+      "true_root_correct": 35243,
+      "true_root_acc_pct": 70.11,
+      "true_gated_prec_pct": 83.22,
+      "true_wrong": 7106,
+      "true_qr": 4.96,
+      "wildcard_root_correct": 35243,
+      "wildcard_root_acc_pct": 70.11,
+      "wildcard_gated_prec_pct": 83.22,
+      "wildcard_wrong": 7106,
+      "wildcard_qr": 4.96,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 87.1,
+          "wildcard_pct": 87.1
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 64.18,
+          "wildcard_pct": 64.18
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 37.07,
+          "wildcard_pct": 37.07
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 62.06,
+          "wildcard_pct": 62.06
+        }
+      },
+      "single_core_words_per_sec": 123.2
     }
   },
   "classical_scholastic_gold": {
@@ -688,6 +855,123 @@
           }
         },
         "single_core_words_per_sec": 6454.2
+      },
+      "Qalsadi_Lemmatizer": {
+        "total": 17468,
+        "predicted": 17164,
+        "abstain": 304,
+        "abstain_pct": 1.74,
+        "true_root_correct": 15045,
+        "true_root_acc_pct": 86.13,
+        "true_gated_prec_pct": 87.65,
+        "true_wrong": 2119,
+        "true_qr": 7.1,
+        "wildcard_root_correct": 15045,
+        "wildcard_root_acc_pct": 86.13,
+        "wildcard_gated_prec_pct": 87.65,
+        "wildcard_wrong": 2119,
+        "wildcard_qr": 7.1,
+        "by_class": {
+          "sound": {
+            "total": 11802,
+            "true_pct": 88.93,
+            "wildcard_pct": 88.93
+          },
+          "weak_waw_ya": {
+            "total": 4346,
+            "true_pct": 83.06,
+            "wildcard_pct": 83.06
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1338,
+            "true_pct": 70.63,
+            "wildcard_pct": 70.63
+          }
+        },
+        "single_core_words_per_sec": 115.9
+      },
+      "Qalsadi_MaxFreq": {
+        "total": 17468,
+        "predicted": 17237,
+        "abstain": 231,
+        "abstain_pct": 1.32,
+        "true_root_correct": 15402,
+        "true_root_acc_pct": 88.17,
+        "true_gated_prec_pct": 89.35,
+        "true_wrong": 1835,
+        "true_qr": 8.39,
+        "wildcard_root_correct": 15402,
+        "wildcard_root_acc_pct": 88.17,
+        "wildcard_gated_prec_pct": 89.35,
+        "wildcard_wrong": 1835,
+        "wildcard_qr": 8.39,
+        "by_class": {
+          "sound": {
+            "total": 11802,
+            "true_pct": 90.09,
+            "wildcard_pct": 90.09
+          },
+          "weak_waw_ya": {
+            "total": 4346,
+            "true_pct": 84.15,
+            "wildcard_pct": 84.15
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1338,
+            "true_pct": 83.48,
+            "wildcard_pct": 83.48
+          }
+        },
+        "single_core_words_per_sec": 115.9
+      },
+      "Mishkal_Contextual": {
+        "total": 17468,
+        "predicted": 15563,
+        "abstain": 1905,
+        "abstain_pct": 10.91,
+        "true_root_correct": 14290,
+        "true_root_acc_pct": 81.81,
+        "true_gated_prec_pct": 91.82,
+        "true_wrong": 1273,
+        "true_qr": 11.23,
+        "wildcard_root_correct": 14290,
+        "wildcard_root_acc_pct": 81.81,
+        "wildcard_gated_prec_pct": 91.82,
+        "wildcard_wrong": 1273,
+        "wildcard_qr": 11.23,
+        "by_class": {
+          "sound": {
+            "total": 11802,
+            "true_pct": 87.1,
+            "wildcard_pct": 87.1
+          },
+          "weak_waw_ya": {
+            "total": 4346,
+            "true_pct": 68.25,
+            "wildcard_pct": 68.25
+          },
+          "hamzated": {
+            "total": 0,
+            "true_pct": 0.0,
+            "wildcard_pct": 0.0
+          },
+          "geminate": {
+            "total": 1338,
+            "true_pct": 78.48,
+            "wildcard_pct": 78.48
+          }
+        },
+        "single_core_words_per_sec": 123.2
       }
     },
     "all_attested_18433": {

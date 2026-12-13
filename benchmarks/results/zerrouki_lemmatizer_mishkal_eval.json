@@ -1,0 +1,538 @@
+{
+  "versions": {
+    "qalsadi": "0.5.1",
+    "mishkal": "0.4.1",
+    "arramooz_pysqlite": "0.4.2",
+    "sylajone": "0.3.1",
+    "asmai": "0.1"
+  },
+  "suite1_qac_50268": {
+    "qalsadi_analex_idx0": {
+      "total": 50268,
+      "predicted": 45701,
+      "abstain": 4567,
+      "abstain_pct": 9.09,
+      "true_root_correct": 34431,
+      "true_root_acc_pct": 68.49,
+      "true_gated_prec_pct": 75.34,
+      "true_wrong": 11270,
+      "true_qr": 3.06,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 90.98
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 62.25
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 30.95
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 42.51
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "qalsadi_lemmatizer": {
+      "total": 50268,
+      "predicted": 45450,
+      "abstain": 4818,
+      "abstain_pct": 9.58,
+      "true_root_correct": 37163,
+      "true_root_acc_pct": 73.93,
+      "true_gated_prec_pct": 81.77,
+      "true_wrong": 8287,
+      "true_qr": 4.48,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 92.32
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 62.83
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 40.61
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 74.24
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "qalsadi_max_freq": {
+      "total": 50268,
+      "predicted": 45701,
+      "abstain": 4567,
+      "abstain_pct": 9.09,
+      "true_root_correct": 37222,
+      "true_root_acc_pct": 74.05,
+      "true_gated_prec_pct": 81.45,
+      "true_wrong": 8479,
+      "true_qr": 4.39,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 92.51
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 68.56
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 34.93
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 65.28
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "qalsadi_oracle": {
+      "total": 50268,
+      "predicted": 45701,
+      "abstain": 4567,
+      "abstain_pct": 9.09,
+      "true_root_correct": 40573,
+      "true_root_acc_pct": 80.71,
+      "true_gated_prec_pct": 88.78,
+      "true_wrong": 5128,
+      "true_qr": 7.91,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 95.53
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 74.5
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 46.2
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 81.46
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "mishkal_contextual": {
+      "total": 50268,
+      "predicted": 42349,
+      "abstain": 7919,
+      "abstain_pct": 15.75,
+      "true_root_correct": 35243,
+      "true_root_acc_pct": 70.11,
+      "true_gated_prec_pct": 83.22,
+      "true_wrong": 7106,
+      "true_qr": 4.96,
+      "by_class": {
+        "sound": {
+          "total": 21003,
+          "true_pct": 87.1
+        },
+        "weak_waw_ya": {
+          "total": 18207,
+          "true_pct": 64.18
+        },
+        "hamzated": {
+          "total": 10219,
+          "true_pct": 37.07
+        },
+        "geminate": {
+          "total": 4844,
+          "true_pct": 62.06
+        }
+      },
+      "single_core_words_per_sec": 123.2
+    }
+  },
+  "suite2_classical_17468": {
+    "qalsadi_analex_idx0": {
+      "total": 17468,
+      "predicted": 17237,
+      "abstain": 231,
+      "abstain_pct": 1.32,
+      "true_root_correct": 14497,
+      "true_root_acc_pct": 82.99,
+      "true_gated_prec_pct": 84.1,
+      "true_wrong": 2740,
+      "true_qr": 5.29,
+      "by_class": {
+        "sound": {
+          "total": 11802,
+          "true_pct": 89.43
+        },
+        "weak_waw_ya": {
+          "total": 4346,
+          "true_pct": 71.91
+        },
+        "hamzated": {
+          "total": 0,
+          "true_pct": 0.0
+        },
+        "geminate": {
+          "total": 1338,
+          "true_pct": 61.36
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "qalsadi_lemmatizer": {
+      "total": 17468,
+      "predicted": 17164,
+      "abstain": 304,
+      "abstain_pct": 1.74,
+      "true_root_correct": 15045,
+      "true_root_acc_pct": 86.13,
+      "true_gated_prec_pct": 87.65,
+      "true_wrong": 2119,
+      "true_qr": 7.1,
+      "by_class": {
+        "sound": {
+          "total": 11802,
+          "true_pct": 88.93
+        },
+        "weak_waw_ya": {
+          "total": 4346,
+          "true_pct": 83.06
+        },
+        "hamzated": {
+          "total": 0,
+          "true_pct": 0.0
+        },
+        "geminate": {
+          "total": 1338,
+          "true_pct": 70.63
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "qalsadi_max_freq": {
+      "total": 17468,
+      "predicted": 17237,
+      "abstain": 231,
+      "abstain_pct": 1.32,
+      "true_root_correct": 15402,
+      "true_root_acc_pct": 88.17,
+      "true_gated_prec_pct": 89.35,
+      "true_wrong": 1835,
+      "true_qr": 8.39,
+      "by_class": {
+        "sound": {
+          "total": 11802,
+          "true_pct": 90.09
+        },
+        "weak_waw_ya": {
+          "total": 4346,
+          "true_pct": 84.15
+        },
+        "hamzated": {
+          "total": 0,
+          "true_pct": 0.0
+        },
+        "geminate": {
+          "total": 1338,
+          "true_pct": 83.48
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "qalsadi_oracle": {
+      "total": 17468,
+      "predicted": 17237,
+      "abstain": 231,
+      "abstain_pct": 1.32,
+      "true_root_correct": 16716,
+      "true_root_acc_pct": 95.69,
+      "true_gated_prec_pct": 96.98,
+      "true_wrong": 521,
+      "true_qr": 32.08,
+      "by_class": {
+        "sound": {
+          "total": 11802,
+          "true_pct": 96.87
+        },
+        "weak_waw_ya": {
+          "total": 4346,
+          "true_pct": 92.66
+        },
+        "hamzated": {
+          "total": 0,
+          "true_pct": 0.0
+        },
+        "geminate": {
+          "total": 1338,
+          "true_pct": 94.25
+        }
+      },
+      "single_core_words_per_sec": 115.9
+    },
+    "mishkal_contextual": {
+      "total": 17468,
+      "predicted": 15563,
+      "abstain": 1905,
+      "abstain_pct": 10.91,
+      "true_root_correct": 14290,
+      "true_root_acc_pct": 81.81,
+      "true_gated_prec_pct": 91.82,
+      "true_wrong": 1273,
+      "true_qr": 11.23,
+      "by_class": {
+        "sound": {
+          "total": 11802,
+          "true_pct": 87.1
+        },
+        "weak_waw_ya": {
+          "total": 4346,
+          "true_pct": 68.25
+        },
+        "hamzated": {
+          "total": 0,
+          "true_pct": 0.0
+        },
+        "geminate": {
+          "total": 1338,
+          "true_pct": 78.48
+        }
+      },
+      "single_core_words_per_sec": 123.2
+    }
+  },
+  "suite3_sarfi_24": {
+    "total": 24,
+    "mishkal_correct": 12,
+    "mishkal_pct": 50.0,
+    "elapsed_sec": 1.43,
+    "details": [
+      {
+        "sentence": "لأن مؤثر العالم تام بالذات في غيره",
+        "target": "مؤثر",
+        "expected": "active",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُؤَثِّرِ",
+        "mishkal_full": "لأَنّ مُؤَثِّرِ الْعَالَمِ تَامَّ بالذات فِي غَيْرهُ",
+        "correct": true
+      },
+      {
+        "sentence": "المؤثر فيه هو الأثر المفعول الحادث",
+        "target": "المؤثر",
+        "expected": "passive",
+        "mishkal_pred": "active",
+        "mishkal_tok": "الْمُؤَثِّرُ",
+        "mishkal_full": "الْمُؤَثِّرُ فِيهِ هُو الْأثَرِ الْمَفْعُولِ الْحَادِثِ",
+        "correct": false
+      },
+      {
+        "sentence": "ندعي أن محدث العالم خالق فاعل بالاختيار",
+        "target": "محدث",
+        "expected": "active",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُحَدِّثِ",
+        "mishkal_full": "نَدَّعِي أَنّ مُحَدِّثِ الْعَالِمِ خَالِقَ فَاعِلَ بِالْاِخْتِيَارِ",
+        "correct": true
+      },
+      {
+        "sentence": "كل جسم محدث بعد العدم فهو حادث مخلوق",
+        "target": "محدث",
+        "expected": "passive",
+        "mishkal_pred": "passive",
+        "mishkal_tok": "مُحْدَثِ",
+        "mishkal_full": "كُلّ جِسْمِ مُحْدَثِ بَعْد الْعَدَمِ فهُو حَادِثِ مَخْلُوقِ",
+        "correct": true
+      },
+      {
+        "sentence": "لا بد للوجود من مرجح يرجح وجوده على عدمه",
+        "target": "مرجح",
+        "expected": "active",
+        "mishkal_pred": "passive",
+        "mishkal_tok": "مُرَجَّحٍ",
+        "mishkal_full": "لَا بَدَّ لِلْوُجُودِ مِن مُرَجَّحٍ يُرَجِّحُ وُجُودُهُ عَلَى عَدَمِهِ",
+        "correct": false
+      },
+      {
+        "sentence": "الطرف المرجح عليه هو الوجود الراجح",
+        "target": "المرجح",
+        "expected": "passive",
+        "mishkal_pred": "passive",
+        "mishkal_tok": "الْمُرَجَّحُ",
+        "mishkal_full": "الطَّرَفُ الْمُرَجَّحُ عَلَيْهِ هُو الْوُجُودِ الرَّاجِحِ",
+        "correct": true
+      },
+      {
+        "sentence": "العلة التامة موجب بالذات يقتضي معلوله",
+        "target": "موجب",
+        "expected": "active",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُوجِبُ",
+        "mishkal_full": "الْعَلَّةُ التَّامَّةُ مُوجِبُ بالذات يَقْتَضِي مَعْلُولُهُ",
+        "correct": true
+      },
+      {
+        "sentence": "هذا الحكم موجب به في القضية الخبرية",
+        "target": "موجب",
+        "expected": "passive",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُوجِبٌ",
+        "mishkal_full": "هَذَا الْحُكْمُ مُوجِبٌ بِه فِي الْقَضِيَّةِ الْخَبَرِيَّةِ",
+        "correct": false
+      },
+      {
+        "sentence": "هذا الدليل مخصص يخصص العام بالقرينة",
+        "target": "مخصص",
+        "expected": "active",
+        "mishkal_pred": "passive",
+        "mishkal_tok": "مُخَصَّصٌ",
+        "mishkal_full": "هَذَا الدَّليلُ مُخَصَّصٌ يُخَصِّصُ الْعَامَّ بِالْقَرِينَةِ",
+        "correct": false
+      },
+      {
+        "sentence": "اللفظ العام المخصص بعض أفراده باق",
+        "target": "المخصص",
+        "expected": "passive",
+        "mishkal_pred": "passive",
+        "mishkal_tok": "الْمُخَصَّصُ",
+        "mishkal_full": "اللَّفْظُ الْعَامُّ الْمُخَصَّصُ بَعْضَ أَفْرَادِهِ بَاقٍ",
+        "correct": true
+      },
+      {
+        "sentence": "الشرط دليل مقيد للمطلق في الخطاب",
+        "target": "مقيد",
+        "expected": "active",
+        "mishkal_pred": "passive",
+        "mishkal_tok": "مُقَيَّدُ",
+        "mishkal_full": "الشَّرْطُ دَليلُ مُقَيَّدُ لِلْمُطْلَقَ فِي الْخِطَابِ",
+        "correct": false
+      },
+      {
+        "sentence": "المطلق يحمل على المقيد بالقيد والشرط",
+        "target": "المقيد",
+        "expected": "passive",
+        "mishkal_pred": "passive",
+        "mishkal_tok": "الْمُقَيَّدِ",
+        "mishkal_full": "الْمُطْلَقُ يَحْمِلُ عَلَى الْمُقَيَّدِ بِالْقَيْدِ وَالشَّرْطِ",
+        "correct": true
+      },
+      {
+        "sentence": "العقل قوة مدرك للكليات بالبداهة والحس",
+        "target": "مدرك",
+        "expected": "active",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُدْرِكَ",
+        "mishkal_full": "الْعَقْلُ قُوَّةَ مُدْرِكَ لِلْكُلِّيَّاتِ بِالْبَدَاهَةِ وَالْحِسِّ",
+        "correct": true
+      },
+      {
+        "sentence": "المعنى المدرك بالحس معلوم في الذهن",
+        "target": "المدرك",
+        "expected": "passive",
+        "mishkal_pred": "active",
+        "mishkal_tok": "الْمُدْرِكُ",
+        "mishkal_full": "الْمُعَنَّى الْمُدْرِكُ بِالْحِسِّ مَعْلُومٌ فِي الذِّهْنِ",
+        "correct": false
+      },
+      {
+        "sentence": "الفقيه المجتهد معلل يعلل الأحكام",
+        "target": "معلل",
+        "expected": "active",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُعَلِّلٌ",
+        "mishkal_full": "الْفَقِيهُ الْمُجْتَهِدُ مُعَلِّلٌ يُعَلِّلُ الْأَحْكَامُ",
+        "correct": true
+      },
+      {
+        "sentence": "هذا الحكم معلل بعلة منضبطة لأجل المعلول",
+        "target": "معلل",
+        "expected": "passive",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُعَلِّلُ",
+        "mishkal_full": "هَذَا الْحُكْمُ مُعَلِّلُ بَعْلَةٍ مُنْضَبِطَةٍ لِأَجَّلَ الْمَعْلُولُ",
+        "correct": false
+      },
+      {
+        "sentence": "الصانع مكون للمركب يوجد أجزاءه",
+        "target": "مكون",
+        "expected": "active",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُكَوِّنٌ",
+        "mishkal_full": "الصَّانِعُ مُكَوِّنٌ لِلْمَرْكَبَ يُوجِدُ أَجْزَاءَهُ",
+        "correct": true
+      },
+      {
+        "sentence": "الجسم المركب مكون من الأجزاء المؤتلفة",
+        "target": "مكون",
+        "expected": "passive",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُكَوِّنٌ",
+        "mishkal_full": "الْجِسْمُ الْمُرَكَّبُ مُكَوِّنٌ مِن الْأَجْزَاءِ الْمُؤْتَلِفَةِ",
+        "correct": false
+      },
+      {
+        "sentence": "الدليل لازم مقتضي بالذات لمدلوله",
+        "target": "مقتضي",
+        "expected": "active",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مقتضِي",
+        "mishkal_full": "الدَّليلُ لَازِمُ مقتضِي بالذات لِمَدْلُولَهُ",
+        "correct": true
+      },
+      {
+        "sentence": "الحكم الشرعي مقتضي به ومنه في النص",
+        "target": "مقتضي",
+        "expected": "passive",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مقتضِي",
+        "mishkal_full": "الْحُكْمِ الشَّرْعِيِّ مقتضِي بِه ومِنهُ فِي النَّصِّ",
+        "correct": false
+      },
+      {
+        "sentence": "الذهن الإنساني متصور يتصور المعاني في الذهن",
+        "target": "متصور",
+        "expected": "active",
+        "mishkal_pred": "unvocalized",
+        "mishkal_tok": "متصور",
+        "mishkal_full": "الذِّهْنُ الْإِنْسَانِيُّ متصور يَتَصَوَّرُ الْمَعَانِي فِي الذِّهْنِ",
+        "correct": false
+      },
+      {
+        "sentence": "المعنى المتصور بالتصور في الذهن واضح",
+        "target": "المتصور",
+        "expected": "passive",
+        "mishkal_pred": "unvocalized",
+        "mishkal_tok": "المتصور",
+        "mishkal_full": "الْمُعَنَّى المتصور بِالتَّصَوُّرِ فِي الذِّهْنِ وَاضِحٌ",
+        "correct": false
+      },
+      {
+        "sentence": "هذا العالم متخصص في العلم الشرعي",
+        "target": "متخصص",
+        "expected": "active",
+        "mishkal_pred": "active",
+        "mishkal_tok": "مُتَخَصِّصٌ",
+        "mishkal_full": "هَذَا الْعَالَمُ مُتَخَصِّصٌ فِي الْعِلْمِ الشَّرْعِيِّ",
+        "correct": true
+      },
+      {
+        "sentence": "هذا الفن هو المتخصص فيه عند الأصوليين",
+        "target": "المتخصص",
+        "expected": "passive",
+        "mishkal_pred": "active",
+        "mishkal_tok": "الْمُتَخَصِّصِ",
+        "mishkal_full": "هَذَا الْفَنِّ هُو الْمُتَخَصِّصِ فِيهِ عِنْد الأصوليين",
+        "correct": false
+      }
+    ]
+  },
+  "total_wall_sec": 208.03
+}
