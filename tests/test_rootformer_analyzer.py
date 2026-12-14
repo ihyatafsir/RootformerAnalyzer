@@ -21,7 +21,7 @@ def _norm(r: str) -> str:
 
 
 def test_version():
-    assert __version__ == "5.6.0"
+    assert __version__ == "5.6.1"
 
 
 def test_hollow_weak_hamzated_and_geminate_roots():

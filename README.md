@@ -54,14 +54,19 @@ rootformer-analyze "يستقيمون في ملكوت الله ويعالجون �
 rootformer-analyze "قد من الله على محدث العالم بالاختيار" --sentence
 ```
 
-### `<5 ms` Layer-0 Arabic OpenAI Proxy (Zero-PyTorch, Powered by `v5.6.0`)
-Drop `rootformer-layer0-proxy` in front of any `llama-server`, `vLLM`, or `Ollama` endpoint to inject Khalīlian `(root, wazn)`, contextual *Ṣarfī* active/passive voice, and 6-Pillar Classical *Ḥudūd* locks on Arabic prompts while passing English/code/`KhalilSWE` traffic through untouched (`0.0 ms` overhead; `<2 ms` on Arabic sentences, `20.35 ms` median on full multi-paragraph Classical passages on 1 CPU core):
+### `<5 ms` Layer-0 Arabic OpenAI Proxy (Zero-PyTorch, High-Concurrency `vLLM` / `llama-server`, `v5.6.1`)
+Drop `rootformer-layer0-proxy` in front of any `vllm serve`, `llama-server`, or `Ollama` endpoint to inject Khalīlian `(root, wazn)`, contextual *Ṣarfī* active/passive voice, and 6-Pillar Classical *Ḥudūd* locks on Arabic prompts while passing English/code/`KhalilSWE` traffic through untouched (`0.0 ms` overhead, `128`-backlog thread-safe HTTP server tested under 16–24 concurrent workers):
 ```bash
-rootformer-layer0-proxy --upstream http://127.0.0.1:8000 --port 8001
+# Pair directly with lossless BF16 vLLM (or llama-server / Ollama):
+vllm serve enver/rootformer-omni-v25-arabic-code-27b --dtype bfloat16 --language-model-only --port 18000
+rootformer-layer0-proxy --upstream http://127.0.0.1:18000 --port 18001
+# Optional surgical mode (inject ONLY when a Sarfi active/passive homograph fires, <0.6 ms):
+rootformer-layer0-proxy --upstream http://127.0.0.1:18000 --port 18001 --sarfi-only
 ```
-**Verified `24 GB` GPU `llama-server` Lift (`Ṣarfī-24` Minimal Pairs):**
-- `enver/rootformer-omni-v25-arabic-code-27b-GGUF` (`Q4_K_M`): `18/24 (75.0%)` → **`23/24 (95.8%)`** (`+20.8 pp`)
-- `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` (`IQ3_XXS`): `17/24 (70.8%)` → **`20/24 (83.3%)`** (`+12.5 pp`)
+**Verified Live GPU Lift (`Ṣarfī-24` Minimal Pairs + Coding Bypass):**
+- **Lossless BF16 `vLLM` (`1× A100 80GB`):** `enver/rootformer-omni-v25-arabic-code-27b` (`bfloat16`): `17/24 (70.83%)` → **`23/24 (95.83%)`** (**`+25.00 pp`**, exact paired McNemar `+6/-0`, $p = 0.03125$, `1.77 ms` median CPU overhead, `170.1 tok/s`, **`5/5`** coding/`KhalilSWE` `0.0 ms` exact-match bypass; `Rijāl/ʿAlam` `5/7 → 7/7`, `Adab` `61.55 → 66.67 chrF++`, verbatim Arabic anchors `24 → 108`; honest note: aggregate `Classical-8` `chrF++` trades `-0.70` [`64.73 → 64.03`] against unglossed references due to `4.5×` richer Arabic parenthetical anchoring)
+- **4-Bit GGUF `llama-server` (`24 GB` GPU):** `enver/rootformer-omni-v25-arabic-code-27b-GGUF` (`Q4_K_M`): `18/24 (75.0%)` → **`23/24 (95.8%)`** (`+20.8 pp`)
+- **3-Bit GGUF `llama-server` (`24 GB` GPU):** `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` (`IQ3_XXS`): `17/24 (70.8%)` → **`20/24 (83.3%)`** (`+12.5 pp`)
 
 ### Reproduce the Full `67,736`-Word + `24`-Pair Benchmark Locally (`$0` CPU, `~11 s` Standalone)
 ```bash

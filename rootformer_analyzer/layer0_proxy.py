@@ -21,6 +21,7 @@ import argparse
 import copy
 import json
 import re
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -137,16 +138,46 @@ def should_inject_arabic_layer0(messages: List[Dict[str, Any]]) -> Tuple[bool, i
 class Layer0ArabicGrounder:
     """Pure-CPU (`<5 ms` on sentences, zero-PyTorch) Khalīlian + Sībawayhian + 6-Pillar *Ḥudūd* Grounder."""
 
-    def __init__(self, enable_hudud: bool = True, lexicon_path: Optional[Path] = None) -> None:
+    def __init__(
+        self,
+        enable_hudud: bool = True,
+        lexicon_path: Optional[Path] = None,
+        enable_contextual: bool = False,
+        sarfi_only: bool = False,
+    ) -> None:
+        self._lock = threading.Lock()
         self.rf_v5 = RootformerAnalyzerV5()
         self.sarfi = SarfiHomographDisambiguator()
-        self.hudud_lex: Optional[FastHududLexicon] = FastHududLexicon(lexicon_path) if enable_hudud else None
+        self.hudud_lex: Optional[FastHududLexicon] = (
+            FastHududLexicon(lexicon_path) if (enable_hudud and not sarfi_only) else None
+        )
+        self.enable_contextual = bool(enable_contextual)
+        self.sarfi_only = bool(sarfi_only)
+        # Warm up contextual engine eagerly so concurrent requests never race lazy init
+        if self.enable_contextual:
+            self.rf_v5.analyze_sentence("محدث العالم", sarfi_disambiguator=self.sarfi)
 
     def build_grounding_header(
         self,
         text: str,
         max_terms: int = 10,
         max_morph_tokens: int = 14,
+        max_context_cues: int = 6,
+    ) -> Tuple[str, Dict[str, Any]]:
+        with self._lock:
+            return self._build_grounding_header_unlocked(
+                text,
+                max_terms=max_terms,
+                max_morph_tokens=max_morph_tokens,
+                max_context_cues=max_context_cues,
+            )
+
+    def _build_grounding_header_unlocked(
+        self,
+        text: str,
+        max_terms: int = 10,
+        max_morph_tokens: int = 14,
+        max_context_cues: int = 6,
     ) -> Tuple[str, Dict[str, Any]]:
         t0 = time.perf_counter()
         norm_for_sarfi = TANWIN_FATH_ALIF_RE.sub(r"\1", text)
@@ -154,6 +185,7 @@ class Layer0ArabicGrounder:
 
         sarfi_lines: List[str] = []
         seen_sarfi = set()
+        seen_sarfi_surfaces = set()
         for r in s_res.get("resolutions", []):
             surf = r.get("surface_ar") or r.get("skeleton") or ""
             voc = r.get("vocalised_ar") or ""
@@ -162,11 +194,12 @@ class Layer0ArabicGrounder:
             key = (surf, voc, voice)
             if surf and key not in seen_sarfi:
                 seen_sarfi.add(key)
+                seen_sarfi_surfaces.add(surf)
                 tag = "ACTIVE participle (ism fāʿil)" if voice == "active" else "PASSIVE participle (ism mafʿūl)"
                 sarfi_lines.append(f"- «{surf}» -> `{voc}` = {tag} ({role_en})")
 
         term_lines: List[str] = []
-        if self.hudud_lex is not None:
+        if self.hudud_lex is not None and not self.sarfi_only:
             for t in self.hudud_lex.unpack(text)[:max_terms]:
                 surf = t.get("surface", "")
                 rt = t.get("root", "—")
@@ -175,32 +208,83 @@ class Layer0ArabicGrounder:
                     term_lines.append(f"- «{surf}» (root={rt}): {g_en}")
 
         morph_items: List[str] = []
+        ctx_lines: List[str] = []
         seen_words = set()
-        for w in ARABIC_WORD_RE.findall(text):
-            if w in seen_words or len(w) < 3:
-                continue
-            seen_words.add(w)
-            ar = self.rf_v5.analyze(w)
-            if not ar.get("abstain") and ar.get("root"):
-                morph_items.append(f"{w}({ar['root']}/{ar.get('wazn') or '-'})")
-                if len(morph_items) >= max_morph_tokens:
-                    break
+        if self.sarfi_only:
+            pass
+        elif self.enable_contextual:
+            # Cap full-sentence analysis window on very long passages for low CPU latency
+            raw_toks = ARABIC_TOK_RE.findall(norm_for_sarfi)
+            ctx_text = " ".join(raw_toks[:140]) if len(raw_toks) > 140 else norm_for_sarfi
+            s_ctx = self.rf_v5.analyze_sentence(ctx_text, sarfi_disambiguator=self.sarfi)
+            seen_ctx = set()
+            for tok in s_ctx.get("tokens", []):
+                w = tok.get("word") or ""
+                clean = tok.get("clean") or w
+                rule = tok.get("context_rule") or ""
+                if len(ctx_lines) < max_context_cues and rule:
+                    if rule.startswith("verbal_governor_homograph:"):
+                        gov = rule.split(":", 1)[1]
+                        ckey = ("vh", clean, gov)
+                        if ckey not in seen_ctx:
+                            seen_ctx.add(ckey)
+                            ctx_lines.append(
+                                f"- «{w}» after «{gov}» -> VERB (root={tok.get('root')}, lemma={tok.get('lemma')})"
+                            )
+                    elif rule.startswith("nominal_governor_homograph:"):
+                        gov = rule.split(":", 1)[1]
+                        ckey = ("nh", clean, gov)
+                        if ckey not in seen_ctx:
+                            seen_ctx.add(ckey)
+                            ctx_lines.append(
+                                f"- «{w}» after «{gov}» -> NOUN (root={tok.get('root')}, lemma={tok.get('lemma')})"
+                            )
+                    elif rule.startswith("taalluq_passive:") and w not in seen_sarfi_surfaces:
+                        prep = rule.split(":", 1)[1]
+                        ckey = ("tp", clean, prep)
+                        if ckey not in seen_ctx:
+                            seen_ctx.add(ckey)
+                            ctx_lines.append(
+                                f"- «{w} {prep}» -> PASSIVE participle (ism mafʿūl via prepositional taʿalluq)"
+                            )
+                if len(morph_items) < max_morph_tokens and len(clean) >= 3 and clean not in seen_words:
+                    seen_words.add(clean)
+                    if not tok.get("abstain") and tok.get("root"):
+                        lem = tok.get("lemma") or clean
+                        pos = tok.get("pos") or "-"
+                        morph_items.append(f"{w}({tok['root']}/{tok.get('wazn') or '-'}/{lem}:{pos})")
+        else:
+            for w in ARABIC_WORD_RE.findall(text):
+                if w in seen_words or len(w) < 3:
+                    continue
+                seen_words.add(w)
+                ar = self.rf_v5.analyze(w)
+                if not ar.get("abstain") and ar.get("root"):
+                    morph_items.append(f"{w}({ar['root']}/{ar.get('wazn') or '-'})")
+                    if len(morph_items) >= max_morph_tokens:
+                        break
 
         sections = ["[ROOTFORMER LAYER-0 KHALĪLIAN & SĪBAWAYHIAN GROUNDING]"]
         if sarfi_lines:
             sections.append("Contextual *Ṣarfī* Voice:\n" + "\n".join(sarfi_lines))
+        if ctx_lines:
+            sections.append("Contextual *Naḥw* Disambiguation:\n" + "\n".join(ctx_lines))
         if term_lines:
             sections.append("Classical Scholastic *Ḥudūd* & Polysemy Locks:\n" + "\n".join(term_lines))
         if morph_items:
-            sections.append("Root/Wazn: " + ", ".join(morph_items))
+            lbl = "Root/Wazn/Lemma: " if self.enable_contextual else "Root/Wazn: "
+            sections.append(lbl + ", ".join(morph_items))
 
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         meta = {
             "injected": len(sections) > 1,
             "latency_ms": elapsed_ms,
             "sarfi_count": len(sarfi_lines),
+            "context_count": len(ctx_lines),
             "terms_count": len(term_lines),
             "morph_count": len(morph_items),
+            "contextual": self.enable_contextual,
+            "sarfi_only": self.sarfi_only,
         }
         return ("\n".join(sections) if len(sections) > 1 else ""), meta
 
@@ -323,21 +407,35 @@ def make_proxy_handler(upstream_base: str, grounder: Layer0ArabicGrounder):
     return Layer0ProxyHandler
 
 
+class HighConcurrencyLayer0HTTPServer(ThreadingHTTPServer):
+    """High-backlog HTTP server suitable for concurrent vLLM batch clients (avoids listen(5) resets)."""
+
+    allow_reuse_address = True
+    daemon_threads = True
+    request_queue_size = 128
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Rootformer <5ms Layer-0 Arabic OpenAI Proxy")
     ap.add_argument("--upstream", default="http://127.0.0.1:8000", help="Upstream llama-server / vLLM / Ollama base URL")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8001)
     ap.add_argument("--no-hudud", action="store_true", help="Disable Classical Hudud termbase (Sarfi + Root/Wazn only)")
+    ap.add_argument("--contextual", action="store_true", help="Enable v5.6 contextual analyze_sentence() lemmas & Nahw cues")
+    ap.add_argument("--sarfi-only", action="store_true", help="Surgical mode: inject ONLY when contextual Sarfi voice homographs fire")
     args = ap.parse_args()
 
     t0 = time.perf_counter()
-    grounder = Layer0ArabicGrounder(enable_hudud=not args.no_hudud)
+    grounder = Layer0ArabicGrounder(
+        enable_hudud=not args.no_hudud,
+        enable_contextual=args.contextual,
+        sarfi_only=args.sarfi_only,
+    )
     boot_s = time.perf_counter() - t0
-    srv = ThreadingHTTPServer((args.host, args.port), make_proxy_handler(args.upstream, grounder))
+    srv = HighConcurrencyLayer0HTTPServer((args.host, args.port), make_proxy_handler(args.upstream, grounder))
     print(
         f"[Rootformer Layer-0 Proxy] Ready on http://{args.host}:{args.port}/v1 -> {args.upstream} "
-        f"(boot={boot_s:.2f}s, hudud={grounder.hudud_lex is not None})",
+        f"(boot={boot_s:.2f}s, hudud={grounder.hudud_lex is not None}, contextual={grounder.enable_contextual}, sarfi_only={grounder.sarfi_only})",
         flush=True,
     )
     srv.serve_forever()

@@ -73,3 +73,60 @@ def test_http_proxy_roundtrip():
     finally:
         prx.shutdown()
         up.shutdown()
+
+
+def test_contextual_mode_lemmas_and_nahw_cues():
+    g = Layer0ArabicGrounder(enable_contextual=True)
+    hdr, meta = g.build_grounding_header("قد من الله على العباد، وهذا المعنى المختلف فيه واضح")
+    assert meta["injected"] is True and meta["contextual"] is True
+    assert "Root/Wazn/Lemma:" in hdr
+    assert "VERB (root=منن" in hdr
+    assert "PASSIVE participle" in hdr
+
+
+def test_sarfi_only_surgical_mode_and_24_thread_concurrency():
+    import concurrent.futures
+    from rootformer_analyzer.layer0_proxy import HighConcurrencyLayer0HTTPServer
+
+    g_surg = Layer0ArabicGrounder(sarfi_only=True)
+    hdr_plain, m_plain = g_surg.build_grounding_header("ذهب زيد إلى المسجد وكتب رسالة")
+    assert hdr_plain == "" and m_plain["injected"] is False
+    hdr_sarfi, m_sarfi = g_surg.build_grounding_header("المؤثر فيه هو الأثر المفعول الحادث")
+    assert m_sarfi["injected"] is True and "PASSIVE participle" in hdr_sarfi and "Root/Wazn:" not in hdr_sarfi
+
+    class FastMock(BaseHTTPRequestHandler):
+        def log_message(self, fmt, *args):
+            return
+
+        def do_POST(self):
+            _ = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            resp = b'{"choices":[{"message":{"role":"assistant","content":"ok"}}]}'
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(resp)))
+            self.end_headers()
+            self.wfile.write(resp)
+
+    up = HighConcurrencyLayer0HTTPServer(("127.0.0.1", 0), FastMock)
+    threading.Thread(target=up.serve_forever, daemon=True).start()
+    g_ctx = Layer0ArabicGrounder(enable_contextual=True)
+    prx = HighConcurrencyLayer0HTTPServer(("127.0.0.1", 0), make_proxy_handler(f"http://127.0.0.1:{up.server_address[1]}", g_ctx))
+    threading.Thread(target=prx.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{prx.server_address[1]}/v1/chat/completions"
+        payload = json.dumps({"model": "m", "messages": [{"role": "user", "content": "قد من الله على محدث العالم"}]}).encode()
+
+        def _req(_i):
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return json.loads(r.read().decode())
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=24) as ex:
+            outs = list(ex.map(_req, range(24)))
+        assert len(outs) == 24
+        assert all(o["rootformer_layer0"]["injected"] is True for o in outs)
+    finally:
+        prx.shutdown()
+        up.shutdown()
+
+

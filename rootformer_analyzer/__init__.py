@@ -21,7 +21,7 @@ import os
 import sys
 from pathlib import Path
 
-__version__ = "5.6.0"
+__version__ = "5.6.1"
 
 _PKG_DIR = Path(__file__).resolve().parent
 os.environ.setdefault("ROOTFORMER_VALIDATED_SEG", "2")
